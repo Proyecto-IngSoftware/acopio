@@ -1337,6 +1337,10 @@ de la web y tapa los fallos reales.
 `textContent()`) y omitirse con un «omite» cuando ninguno tiene jornadas, o el recorrido debería
 crear su propia jornada con cupos.
 
+---
+
+## Resueltos
+
 ### P-097 · Etiquetas de 10 px en la barra inferior y en el aviso «sin dinero»
 
 **Fecha:** 2026-11-30 · **Propuesto por:** Claude, en la revisión del PR 201
@@ -1351,12 +1355,8 @@ columnas, cada pestaña tiene unos 66 px, y
 «Voluntariado» en `label-caps` mediría cerca de 86 px según una estimación, sin medir en el
 navegador.
 
-**Estado:** ABIERTO. Joseph decide entre dejar los 10 px de Stitch, subir a 12 px con otra
-etiqueta más corta o quitar el espaciado de `label-caps` en la barra.
-
----
-
-## Resueltos
+**Estado:** RESUELTO el 2026-11-30. Joseph decidió dejar los 10 px de Stitch: hasta ahora no
+han causado problemas. Quedan como excepción escrita en el `DESIGN.md`.
 
 ### P-095 · Lo que falta del aviso de giro: foco, hojas abiertas y dos pruebas
 
