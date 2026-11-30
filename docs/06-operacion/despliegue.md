@@ -3,7 +3,7 @@ title: "Despliegue"
 type: operacion
 tags: [operacion]
 estado: vigente
-actualizado: 2026-11-27
+actualizado: 2026-11-29
 ---
 
 # Despliegue
@@ -303,6 +303,17 @@ Configuración que se hace una sola vez:
   dirección del panel, `DOKPLOY_TOKEN` una API key creada en Settings, Profile de
   Dokploy, y `DOKPLOY_COMPOSE_ID` el id del servicio, que aparece en la URL de su
   página.
+- En Cloudflare, el Bot Fight Mode apagado en las dos zonas: `maisonharmony.com`, donde está
+  el panel de Dokploy, y `josephqaz.dev`, donde está Acopio. Encendido, responde 403 a las IPs
+  de los runners de GitHub: primero falla `desplegar` en la llamada a `compose.deploy`, y
+  después `comprobar` en `/api/salud`. En la zona del panel hay además una regla personalizada
+  que salta la limitación de tasa, las reglas administradas, Super Bot Fight Mode y los
+  controles de agente, integridad, nivel de seguridad y bloqueo de zona, solo para
+  `dok.maisonharmony.com` y la ruta `/api/compose.deploy`. La ruta sigue pidiendo la API key.
+
+Todo esto quedó configurado el 2026-11-29, y la entrega de `v1.0.0`
+([run 46343068471](https://github.com/Proyecto-IngSoftware/acopio/actions/runs/46343068471))
+pasó de punta a punta.
 
 ### Volver a una versión anterior
 

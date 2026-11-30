@@ -3,7 +3,7 @@ title: "Avance 6 · Sprint 3: pruebas, entrega y despliegue"
 type: entrega
 tags: [entrega, is1, sprint-3]
 estado: borrador
-actualizado: 2026-11-27
+actualizado: 2026-11-29
 ---
 
 # Avance 6 · Sprint 3: pruebas, entrega y despliegue
@@ -19,10 +19,8 @@ la fuente del Word: lo que va desde «## 1. Incremento funcional» lo vuelca
 
 Cada punto dice quién lo hace y dónde queda.
 
-- **Joseph:** configurar el environment `produccion` en GitHub y la rama `produccion` en
-  Dokploy ([despliegue](../../06-operacion/despliegue.md#entrega-de-una-versión)), crear la
-  etiqueta `v1.0.0`, aprobar el despliegue y guardar la captura del run de `entrega.yml` en
-  `evidencia/entrega.png`.
+- **Joseph:** guardar la captura del run de `entrega.yml` en `evidencia/entrega.png`. La
+  entrega de `v1.0.0` ya pasó el 29 de noviembre.
 - **Joseph y el equipo:** reunión de seguimiento antes del 4 de diciembre. Se llena la tabla de
   3b con lo que diga cada uno y se guarda la captura en `evidencia/seguimiento.png`. En la misma
   reunión se ajusta la retrospectiva.
@@ -38,19 +36,19 @@ Cada punto dice quién lo hace y dónde queda.
 | Pide | Estado | Dónde |
 |---|:-:|---|
 | 1. Incremento ligado a historias, con lo terminado, lo parcial y lo pendiente | ✅ | §1 |
-| 1. Versión o etiqueta del repositorio | 🟡 | `v1.0.0` en `package.json` y `/api/salud`; falta crear la etiqueta |
+| 1. Versión o etiqueta del repositorio | ✅ | Etiqueta `v1.0.0`, versión en `package.json` y en `/api/salud` |
 | 2a. Suite unitaria: 5 escenarios con caso válido, rechazado y de frontera | ✅ | §2a, tabla de escenarios |
 | 2a. Dos o más pruebas de integración | ✅ | §2a |
 | 2a. Recorrido completo de una funcionalidad | ✅ | §2a, recorridos de Playwright |
 | 2b. Rendimiento con prueba de carga y gráfico del codo | ✅ | §2b, `evidencia/carga/` |
 | 2b. Seguridad o fiabilidad | ✅ | §2b, `evidencia/restauracion/` |
 | 2b. Usabilidad con usuarios reales | ❌ | §2b; pendiente la sesión con personas |
-| 2c. CI/CD con verificación, evidencia, versión, despliegue manual y comprobación | 🟡 | §2c; falta el primer run de `entrega.yml` |
+| 2c. CI/CD con verificación, evidencia, versión, despliegue manual y comprobación | ✅ | §2c; falta solo la captura del run |
 | 3a. Sprint Planning con captura del tablero | 🟡 | §3a; falta la captura |
 | 3b. Daily Scrum con evidencia | ❌ | §3b; pendiente la reunión |
 | 3c. Review y retrospectiva | 🟡 | §3c; falta validar en la reunión |
 | 4. Vista de componentes y conectores con ADR-003 | ✅ | §4, ADR-0026 |
-| 5. Despliegue y diagrama | 🟡 | §5; la versión desplegada se confirma con el run de entrega |
+| 5. Despliegue y diagrama | ✅ | §5 |
 
 ## 1. Incremento funcional
 
@@ -60,7 +58,7 @@ que ya estaba construido y deja una versión que se puede verificar y desplegar 
 reproducible. Es la versión **1.0.0**, la de `apps/api/package.json` y `apps/web/package.json`,
 y la API la informa en `GET /api/salud` (`{"estado":"ok","base":"ok","version":"1.0.0"}`).
 
-Pendiente: crear la etiqueta v1.0.0 sobre el commit cca65b6 de main y aprobar su despliegue.
+La etiqueta `v1.0.0` está sobre el commit `78218ca` de `main`, y es la que se desplegó.
 
 ### 1a. Qué entró en el sprint
 
@@ -204,6 +202,16 @@ Dos workflows en `.github/workflows/`:
 | Despliegue con etapa manual | El job `desplegar` usa el environment `produccion`, que pide la aprobación de Joseph. Al aprobar, mueve la rama `produccion` al commit verificado y le pide el despliegue a Dokploy |
 | Comprobación posterior | El job `comprobar` consulta `/api/salud` hasta que responda la versión de la etiqueta, y después carga la portada |
 
+La primera entrega, la de `v1.0.0`, corrió el 29 de noviembre
+([run 46343068471](https://github.com/Proyecto-IngSoftware/acopio/actions/runs/46343068471)).
+Pasaron la verificación y la identificación, Joseph aprobó, la rama `produccion` quedó en
+`78218ca`, Dokploy aceptó el despliegue y `comprobar` vio la versión 1.0.0 en el intento 8,
+con la portada en 0,11 s. Antes de eso, `desplegar` falló dos veces con 403. Lo respondía el
+Bot Fight Mode de Cloudflare, que bloquea las IPs de los runners de GitHub, y se resolvió
+apagándolo en las dos zonas. Mientras tanto, la misma llamada hecha a mano desde el equipo de
+Joseph desplegó la rama `produccion`, que es el procedimiento manual documentado para cuando
+falle el workflow.
+
 La versión verificada y la desplegada se relacionan así: etiqueta, commit, versión de
 `package.json` y campo `version` de `/api/salud`. Los pasos manuales y la vuelta atrás están en
 [despliegue](../../06-operacion/despliegue.md#entrega-de-una-versión).
@@ -311,8 +319,6 @@ La aplicación corre en un servidor de pruebas propio: un VPS con Docker y Dokpl
 | Ubicación de datos persistentes | Volúmenes de Docker en el VPS: `pgdata` (PostgreSQL), `garagemeta` y `garagedata` (fotos en Garage) y `llaves`. Las cuentas están en Supabase Auth. Respaldo diario con `pg_dump` y `rclone` |
 | Comprobación posterior | El job `comprobar` espera a que `/api/salud` responda la versión de la etiqueta y carga la portada. Después se corre `validacion-general.mjs` contra el servidor |
 | Recuperación o retorno | Correr `entrega.yml` sobre la etiqueta anterior. Si la versión retirada aplicó una migración, antes se restaura el respaldo de la base, con el procedimiento probado en §2b |
-
-Pendiente: confirmar la versión 1.0.0 en el servidor después del primer run de entrega.yml.
 
 Desde Internet solo se llega a Traefik, por el puerto 443. La base, Garage y la API no publican
 puertos, y las fotos llegan al navegador a través de la API (ADR-0017).

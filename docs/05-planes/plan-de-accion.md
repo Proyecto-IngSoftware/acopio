@@ -3,7 +3,7 @@ title: "Plan de acción del proyecto"
 type: plan
 tags: [plan, seguimiento, cronograma]
 estado: vigente
-actualizado: 2026-11-22
+actualizado: 2026-11-29
 ---
 
 # Plan de acción del proyecto
@@ -84,7 +84,7 @@ La pieza E no se recorta porque completa HU-01, que es Must.
 |---|---|---|---|---|
 | 16 | RNF y escenarios de calidad verificados, cada uno con su prueba. Carga local del RNF-05 medida con k6. El 27 de noviembre, rampa hasta 1300 peticiones por segundo con el codo entre 900 y 1000, y restauración del respaldo en una base vacía. Falta la carga contra los recursos del servidor ([P-090](../01-requerimientos/pendientes.md#p-090--validar-la-carga-en-preproducción-aislada)) y la prueba de usabilidad con personas | #25 | 2026-12-03 | 🟡 |
 | 17 | Revisión final del ADR-001 y su matriz de riesgos | #24 | 2026-11-29 | ⬜ |
-| 18 | Despliegue: validar la conexión y entrega de Hostinger desde la API en Dokploy y decidir cómo se lee Garage en producción (P-041). [Plan de remediación](2026-11-18-remediacion-main-y-hostinger.md). Desde el PR 197 el despliegue pasa por `entrega.yml` con aprobación; falta que Joseph configure el environment `produccion` y la rama `produccion` en Dokploy, y crear la etiqueta `v1.0.0` | #26 | 2026-12-01 | 🟡 |
+| 18 | Despliegue: validar la conexión y entrega de Hostinger desde la API en Dokploy y decidir cómo se lee Garage en producción (P-041). [Plan de remediación](2026-11-18-remediacion-main-y-hostinger.md). Desde el PR 197 el despliegue pasa por `entrega.yml` con aprobación. El 29 de noviembre quedó configurado (environment, rama `produccion`, Cloudflare) y la entrega de `v1.0.0` pasó de punta a punta. Quedan el correo de Hostinger y P-041 | #26 | 2026-12-01 | 🟡 |
 | 19 | Congelamiento, recorridos contra el servidor, Word final, ensayo y sustentación final | #52 | 2026-12-06 | ⬜ |
 
 ## Se vigila sin fecha
@@ -117,6 +117,8 @@ Sprint 3.
 | Contenedor para renderizar los Word de los avances, `render.Dockerfile` (PR 133) | | 2026-10-18 | ✅ |
 
 ## Registro de cambios
+
+- 2026-11-29. Primera entrega con `entrega.yml`: `v1.0.0` desplegada con aprobación y comprobada en el servidor, después de apagar el Bot Fight Mode de Cloudflare. Fila 18 al día. [Informe](../06-operacion/sesiones/2026-11-29-entrega-v1-0-0.md)
 
 - 2026-11-27. Versión 1.0.0 con entrega versionada y aprobada (PR 197), vista de componentes y despliegue con ADR-0026, carga con gráfico del codo, restauración probada y Avance 6 en borrador. Filas 7, 11, 16 y 18 al día; P-092 resuelto y P-093 nuevo. [Informe](../06-operacion/sesiones/2026-11-27-sprint-3-entrega.md)
 
