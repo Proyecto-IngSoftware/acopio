@@ -120,6 +120,7 @@ Sprint 3.
 
 - 2026-11-29. Primera entrega con `entrega.yml`: `v1.0.0` desplegada con aprobación y comprobada en el servidor, después de apagar el Bot Fight Mode de Cloudflare. Fila 18 al día. [Informe](../06-operacion/sesiones/2026-11-29-entrega-v1-0-0.md)
 
+- 2026-11-30. Correcciones bajas de la auditoría de diseño, P-095 resuelto y `DESIGN.md` en la raíz. [Informe](../06-operacion/sesiones/2026-11-30-design-md.md)
 - 2026-11-30. Tablero del Project al día con el Sprint 3 y su figura en el Avance 6; auditoría de diseño con tres arreglos, el #41 resuelto (fila 15) y el aviso de giro del teléfono (P-094). Fila 7 al día. [Informe](../06-operacion/sesiones/2026-11-30-cierre-sprint-3.md)
 - 2026-11-27. Versión 1.0.0 con entrega versionada y aprobada (PR 197), vista de componentes y despliegue con ADR-0026, carga con gráfico del codo, restauración probada y Avance 6 en borrador. Filas 7, 11, 16 y 18 al día; P-092 resuelto y P-093 nuevo. [Informe](../06-operacion/sesiones/2026-11-27-sprint-3-entrega.md)
 

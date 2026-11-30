@@ -62,8 +62,8 @@ export function hora(fecha: string): string {
   );
 }
 
-/** «8:00 a. m. – 12:00 p. m.» */
-export const rangoHoras = (inicio: string, fin: string) => `${hora(inicio)} – ${hora(fin)}`;
+/** «8:00 a. m. a 12:00 p. m.» */
+export const rangoHoras = (inicio: string, fin: string) => `${hora(inicio)} a ${hora(fin)}`;
 
 /** `2026-10-21`: el día de Colombia en que cae un instante. */
 export function diaBogota(fecha: string | Date): string {

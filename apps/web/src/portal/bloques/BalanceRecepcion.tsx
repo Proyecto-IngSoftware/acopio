@@ -121,7 +121,7 @@ function Faltan({ filas }: { filas: Filas }) {
             >
               <span className="flex items-baseline justify-between gap-space-sm">
                 <span className="text-label-md font-bold text-on-surface">{f.categoria}</span>
-                <span className="shrink-0 text-[13px] font-semibold text-primary-container">
+                <span className="shrink-0 text-body-sm font-semibold text-primary-container">
                   Falta en {acopios(f.acopios)}
                 </span>
               </span>

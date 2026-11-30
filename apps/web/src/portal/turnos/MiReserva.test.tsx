@@ -42,7 +42,7 @@ it('muestra el código, el lugar con cómo llegar, la hora y qué llevar', async
   const { container } = pantalla();
   expect(await screen.findByText('K7QM4XPA')).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Tu cupo está reservado');
-  expect(screen.getByText('8:00 a. m. – 12:00 p. m.')).toBeInTheDocument();
+  expect(screen.getByText('8:00 a. m. a 12:00 p. m.')).toBeInTheDocument();
   expect(screen.getByText('Guantes, agua y ropa cómoda')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Cómo llegar/ })).toHaveAttribute(
     'href',

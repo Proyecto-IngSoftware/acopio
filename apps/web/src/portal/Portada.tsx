@@ -48,7 +48,7 @@ export function Portada() {
               alElegir={(id) => fijarParametros({ emergencia: id }, { replace: true })}
             />
             <div className="relative flex flex-col gap-2.5">
-              <p className="flex items-center gap-space-xs text-[13px] text-primary-fixed">
+              <p className="flex items-center gap-space-xs text-body-sm text-primary-fixed">
                 <span aria-hidden="true" className="latido h-2 w-2 rounded-full bg-primary-fixed" />
                 Datos de los acopios
               </p>

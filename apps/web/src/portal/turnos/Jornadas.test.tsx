@@ -161,7 +161,7 @@ it('muestra la hora de Bogotá aunque el navegador esté en otra zona', async ()
   try {
     responderSegun({ 'GET /api/turnos/jornadas': [jornadaDe()] });
     render(envolver(<Jornadas />, '/voluntariado?vista=lista'));
-    expect(await screen.findByText('8:00 a. m. – 12:00 p. m.')).toBeInTheDocument();
+    expect(await screen.findByText('8:00 a. m. a 12:00 p. m.')).toBeInTheDocument();
   } finally {
     process.env.TZ = zona;
   }

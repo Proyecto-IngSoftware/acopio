@@ -366,7 +366,7 @@ function VerFactura({ folio, alCerrar }: { folio: string; alCerrar: () => void }
           src={urlFactura(folio)}
           alt={`Factura de ${folio}`}
           onError={() => setFallo(true)}
-          className="w-full rounded-lg border border-outline-variant"
+          className="aspect-[3/4] w-full rounded-lg border border-outline-variant bg-surface-container object-contain"
         />
       )}
     </Hoja>

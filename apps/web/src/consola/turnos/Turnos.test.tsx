@@ -46,7 +46,7 @@ it('cada fila dice su estado, su fecha y los cupos reservados', async () => {
   expect(within(fila).getByText(/3 de 10 cupos reservados · 2 sin reserva/)).toBeInTheDocument();
   // La fecha va en el bloque de la izquierda; el horario queda en texto
   expect(within(fila).getByText('Miércoles 21 de octubre')).toHaveClass('sr-only');
-  expect(within(fila).getByText('8:00 a. m. – 12:00 p. m.')).toBeInTheDocument();
+  expect(within(fila).getByText('8:00 a. m. a 12:00 p. m.')).toBeInTheDocument();
   expect(fila.querySelector('.bg-primary-fixed')).not.toBeNull();
   const cerrada = screen.getByRole('button', { name: /Clasificar ropa/ });
   expect(within(cerrada).getByText('Cerrada')).toBeInTheDocument();

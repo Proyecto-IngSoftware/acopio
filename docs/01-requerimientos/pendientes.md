@@ -1321,6 +1321,43 @@ reemplaza por las de una corrida con otros datos.
 `CAPTURAS=si`. Mientras tanto, `recorridos.md` puede pedir `CAPTURAS=no` cuando la corrida es
 para evidencia.
 
+### P-096 · `portal-turnos` falla cuando todas las jornadas de la demo están llenas
+
+**Fecha:** 2026-11-30 · **Propuesto por:** Claude, al correr los recorridos
+
+**Qué:** el paso «P7 en Mapa filtra con los chips» busca el chip «Falta gente» o «Con cupos».
+Los chips con 0 no se dibujan, y después de varias corridas en el día todas las jornadas de la
+demo quedan llenas: solo aparecen «Todas» y «Llena». El paso espera 30 s un botón que no existe
+y falla, aunque la pantalla esté bien.
+
+**Por qué:** un fallo que depende de cuántas veces se corrió el recorrido ese día no dice nada
+de la web y tapa los fallos reales.
+
+**Estado:** ABIERTO. El paso debería contar los chips antes de leerlos (`count()` en vez de
+`textContent()`) y omitirse con un «omite» cuando ninguno tiene jornadas, o el recorrido debería
+crear su propia jornada con cupos.
+
+### P-097 · Etiquetas de 10 px en la barra inferior y en el aviso «sin dinero»
+
+**Fecha:** 2026-11-30 · **Propuesto por:** Claude, en la revisión del PR 201
+
+**Qué:** `BarraNavegacion` y `AvisoSinDinero` usan `text-[0.65rem]`, unos 10 px, que vienen del
+HTML de Stitch del 30 de septiembre. El sistema de diseño pone el mínimo en 12 px
+(`label-caps`).
+
+**Por qué:** es el texto más pequeño de la app, y la barra inferior se lee en cada pantalla.
+Subirla a 12 px puede no caber: a 360 px de ancho, con el margen de 16 px a cada lado y cinco
+columnas, cada pestaña tiene unos 66 px, y
+«Voluntariado» en `label-caps` mediría cerca de 86 px según una estimación, sin medir en el
+navegador.
+
+**Estado:** ABIERTO. Joseph decide entre dejar los 10 px de Stitch, subir a 12 px con otra
+etiqueta más corta o quitar el espaciado de `label-caps` en la barra.
+
+---
+
+## Resueltos
+
 ### P-095 · Lo que falta del aviso de giro: foco, hojas abiertas y dos pruebas
 
 **Fecha:** 2026-11-30 · **Propuesto por:** Claude, en la revisión del PR 200
@@ -1334,12 +1371,10 @@ sin `screen.orientation` ni que el `inert` se quite al desmontar con el aviso ac
 **Por qué:** la app no ofrece ninguna acción mientras el aviso está a la vista y el caso es
 raro, pero la semántica del diálogo queda incompleta.
 
-**Estado:** ABIERTO. El arreglo es llevar el foco al aviso al montarlo, poner `inert` a todos los
-hijos de `body` salvo el aviso y sumar las dos pruebas.
-
----
-
-## Resueltos
+**Estado:** RESUELTO el 2026-11-30. El aviso recibe el foco al aparecer, y todos los hijos de
+`body` salvo el aviso quedan `inert` mientras se ve; al irse, solo se les quita a los que el
+aviso marcó. Las pruebas cubren el foco, una hoja en portal, el desmontaje y un navegador sin
+`screen.orientation`.
 
 ### P-094 · En el teléfono, Acopio se usa solo en vertical
 **Fecha:** 2026-11-30 · **Propuesto por:** Joseph

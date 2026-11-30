@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { Icono } from './Icono';
 
@@ -28,17 +28,29 @@ function suscribir(avisar: () => void) {
 /** Con el teléfono en horizontal tapa la app y pide girarlo; la app no tiene diseño apaisado. */
 export function AvisoGirar() {
   const girado = useSyncExternalStore(suscribir, telefonoGirado, () => false);
+  const aviso = useRef<HTMLDivElement>(null);
 
+  // Todo lo demás de body queda inerte, también las hojas y el escáner, que van por portal
   useEffect(() => {
-    const raiz = document.getElementById('raiz');
-    raiz?.toggleAttribute('inert', girado);
-    return () => raiz?.removeAttribute('inert');
+    if (!girado) return;
+    const tapados = [...document.body.children].filter(
+      (e) => e !== aviso.current && !e.hasAttribute('inert'),
+    );
+    const antes = document.activeElement;
+    for (const e of tapados) e.setAttribute('inert', '');
+    aviso.current?.focus();
+    return () => {
+      for (const e of tapados) e.removeAttribute('inert');
+      if (antes instanceof HTMLElement) antes.focus();
+    };
   }, [girado]);
 
   if (!girado) return null;
 
   return createPortal(
     <div
+      ref={aviso}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="aviso-girar-titulo"

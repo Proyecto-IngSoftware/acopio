@@ -41,7 +41,7 @@ export function ComoApoyar() {
             </span>
             <span className="flex flex-col">
               <span className="text-[15px] font-bold text-on-surface">{texto}</span>
-              <span className="text-[13px] text-on-surface-variant">{detalle}</span>
+              <span className="text-body-sm text-on-surface-variant">{detalle}</span>
             </span>
           </span>
           <Icono nombre="chevron_right" className="avanza text-[20px] text-outline" />
