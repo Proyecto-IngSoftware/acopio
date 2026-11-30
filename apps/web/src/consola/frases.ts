@@ -288,10 +288,10 @@ export function iconoDe(r: RegistroBitacora): string {
 }
 
 function valor(v: unknown): string {
-  if (v === null || v === undefined) return '—';
+  if (v === null || v === undefined) return 'Sin dato';
   if (typeof v === 'boolean') return v ? 'Sí' : 'No';
   if (Array.isArray(v))
-    return v.length === 0 ? '—' : `${v.length} elemento${v.length === 1 ? '' : 's'}`;
+    return v.length === 0 ? 'Ninguno' : `${v.length} elemento${v.length === 1 ? '' : 's'}`;
   if (typeof v === 'object') return JSON.stringify(v);
   if (typeof v === 'string' && ISO.test(v)) return fecha(v);
   return String(v);

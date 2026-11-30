@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter } from 'react-router';
 import { reintentarConsulta } from './api/cliente';
+import { AvisoGirar } from './componentes/AvisoGirar';
 import { opcionesAcopiosPublicos } from './api/red';
 import { SubirAlNavegar } from './componentes/SubirAlNavegar';
 import { filtroDelMapa } from './portal/mapa/filtro';
@@ -29,6 +30,7 @@ export function App() {
           <Sincronizador />
           <Rutas />
           <AvisoVersion />
+          <AvisoGirar />
         </SesionProveedor>
       </BrowserRouter>
     </QueryClientProvider>

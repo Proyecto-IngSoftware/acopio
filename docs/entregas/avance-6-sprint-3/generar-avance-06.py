@@ -419,7 +419,8 @@ captura_o_recuadro("entrega.png", "Run de entrega.yml: verificación, aprobació
 # 3. Registro documental del Sprint
 salto_pagina()
 volcar_md(parte("## 3. Registro documental del Sprint 3", "### 3b."))
-captura_o_recuadro("tablero.png", "Tablero del Project con las historias del Sprint 3.",
+captura_o_recuadro("tablero.png", "Tablero del Project filtrado al Sprint 3, generado desde la API de GitHub "
+                   "con generar-tablero.mjs el 30 de noviembre.",
                    "captura del tablero del Project con la vista del Sprint 3 (evidencia/tablero.png).")
 volcar_md(parte("### 3b.", "### 3c."), nivel_base=1)
 captura_o_recuadro("seguimiento.png", "Reunión de seguimiento del Sprint 3.",

@@ -3,7 +3,7 @@ title: "Avance 6 · Sprint 3: pruebas, entrega y despliegue"
 type: entrega
 tags: [entrega, is1, sprint-3]
 estado: borrador
-actualizado: 2026-11-29
+actualizado: 2026-11-30
 ---
 
 # Avance 6 · Sprint 3: pruebas, entrega y despliegue
@@ -19,16 +19,15 @@ la fuente del Word: lo que va desde «## 1. Incremento funcional» lo vuelca
 
 Cada punto dice quién lo hace y dónde queda.
 
-- **Joseph:** guardar la captura del run de `entrega.yml` en `evidencia/entrega.png`. La
-  entrega de `v1.0.0` ya pasó el 29 de noviembre.
 - **Joseph y el equipo:** reunión de seguimiento antes del 4 de diciembre. Se llena la tabla de
   3b con lo que diga cada uno y se guarda la captura en `evidencia/seguimiento.png`. En la misma
   reunión se ajusta la retrospectiva.
 - **Joseph:** prueba de usabilidad con 3 a 5 personas según el
   [guion](usabilidad/guion-de-usabilidad.md), con las respuestas en
   [registro.csv](usabilidad/registro.csv). Claude calcula el SUS y completa la tabla de 2b.
-- **Joseph:** captura del tablero del Project con la vista del Sprint 3 en
-  `evidencia/tablero.png`, y capturas de la versión 1.0.0 en el servidor para la Review.
+- **Joseph:** en el Project, corregir el filtro de la vista «Sprint 3», que hoy dice
+  `sprint:"Sprint 2"`; la API de GitHub no edita vistas. Y las capturas de la versión 1.0.0 en
+  el servidor para la Review.
 - Al final, `generar-avance-06.py`, `unificar-avances.py` y subir el Word a OneDrive.
 
 ## Qué pide la guía y dónde está
@@ -43,8 +42,8 @@ Cada punto dice quién lo hace y dónde queda.
 | 2b. Rendimiento con prueba de carga y gráfico del codo | ✅ | §2b, `evidencia/carga/` |
 | 2b. Seguridad o fiabilidad | ✅ | §2b, `evidencia/restauracion/` |
 | 2b. Usabilidad con usuarios reales | ❌ | §2b; pendiente la sesión con personas |
-| 2c. CI/CD con verificación, evidencia, versión, despliegue manual y comprobación | ✅ | §2c; falta solo la captura del run |
-| 3a. Sprint Planning con captura del tablero | 🟡 | §3a; falta la captura |
+| 2c. CI/CD con verificación, evidencia, versión, despliegue manual y comprobación | ✅ | §2c, con la captura del run |
+| 3a. Sprint Planning con captura del tablero | ✅ | §3a, tablero generado desde la API |
 | 3b. Daily Scrum con evidencia | ❌ | §3b; pendiente la reunión |
 | 3c. Review y retrospectiva | 🟡 | §3c; falta validar en la reunión |
 | 4. Vista de componentes y conectores con ADR-003 | ✅ | §4, ADR-0026 |
@@ -222,7 +221,10 @@ La versión verificada y la desplegada se relacionan así: etiqueta, commit, ver
 
 La Planning del Sprint 3, prevista para el 2 de noviembre, no se hizo como reunión. Este registro
 la reconstruye a partir de los issues y los pull requests del sprint, y se valida en la reunión
-de seguimiento.
+de seguimiento. El 30 de noviembre se puso al día el tablero del Project: los pull requests del
+sprint entraron con Sprint 3 en Done, los issues cerrados pasaron a Done y el de las ceremonias
+quedó en In Progress hasta la reunión. La figura la dibuja
+[generar-tablero.mjs](generar-tablero.mjs) con lo que devuelve la API de GitHub.
 
 | Elemento | Descripción |
 |---|---|

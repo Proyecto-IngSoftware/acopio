@@ -3,7 +3,7 @@ title: "Sistema de diseño"
 type: diseno
 tags: [diseno]
 estado: vigente
-actualizado: 2026-10-21
+actualizado: 2026-11-30
 ---
 
 # Sistema de diseño
@@ -277,6 +277,11 @@ centrado. Está al alcance del pulgar y se cierra deslizando.
 
 ### Movimiento
 
+Diales de antislop, leídos de este documento el 2026-11-30: ENERGY 1 (serio, claro y rápido,
+§8), RHYTHM 2 (la portada respira y la consola trabaja, §7) y MOTION 2 (entradas, hojas y
+desplegables que responden a un toque; las listas escalonadas de la tabla son lo único de
+nivel 3). Joseph los puede cambiar; mientras tanto, nada se anima por fuera de esta tabla.
+
 El movimiento responde a lo que hace la persona ([ADR-0022](../02-arquitectura/adr/ADR-0022-linea-visual-con-movimiento-e-ilustracion.md)).
 Las clases están en `apps/web/src/estilos.css` y la curva común es `cubic-bezier(.2,.8,.2,1)`.
 
@@ -291,8 +296,16 @@ Las clases están en `apps/web/src/estilos.css` y la curva común es `cubic-bezi
 | Lista al filtrar | Tira de días, píldoras | Cada fila entra 60 ms después de la anterior, hasta la sexta |
 | Sello | Confirmaciones | El círculo crece, el aro se dibuja y el check se traza en 500 ms |
 | Punto en vivo | Franja de la Portada | Late cada 2 s; es lo único que se repite solo |
+| Giro | Aviso de giro (`AvisoGirar`) | El teléfono pasa de horizontal a vertical una vez, en 700 ms |
 
 Con «reducir movimiento» todo se apaga y cada elemento aparece en su estado final.
+
+### Orientación
+
+En el teléfono la app se usa en vertical ([P-094](../01-requerimientos/pendientes.md)). Si la
+persona lo gira, un aviso en `inverse-surface` tapa la pantalla con el ícono `screen_rotation` y
+el texto «Gira el teléfono», y la app queda `inert` detrás. Las tabletas y los computadores no
+lo ven.
 
 ### Escáner
 

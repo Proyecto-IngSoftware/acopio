@@ -360,3 +360,15 @@ it('rechazar es un botón ocupado mientras envía', async () => {
   await userEvent.click(boton);
   expect(llamadas).toBe(1);
 });
+
+it('una categoría que aún no se cuenta dice «Sin confirmar»', async () => {
+  pantalla({
+    'GET /api/comprobantes/*/conciliacion': {
+      ...DETALLE,
+      lineas: [linea('l1', 'Arroz', { cantidadConfirmada: null })],
+      entradas: [],
+    },
+  });
+  await screen.findByRole('table', { name: 'Por categoría' });
+  expect(fila('Arroz')).toHaveTextContent('Sin confirmar');
+});

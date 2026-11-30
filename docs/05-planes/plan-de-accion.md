@@ -3,7 +3,7 @@ title: "Plan de acción del proyecto"
 type: plan
 tags: [plan, seguimiento, cronograma]
 estado: vigente
-actualizado: 2026-11-29
+actualizado: 2026-11-30
 ---
 
 # Plan de acción del proyecto
@@ -66,7 +66,7 @@ La pieza E no se recorta porque completa HU-01, que es Must.
 
 | # | Qué | Issue | Fecha | Estado |
 |---|---|---|---|---|
-| 7 | Planning del Sprint 3. No se hizo como reunión; el 27 de noviembre se reconstruyó desde los issues y los PR en el [Avance 6](../entregas/avance-6-sprint-3/avance-06-sprint3.md#3a-sprint-planning), y se valida en el seguimiento antes del 4 de diciembre | #51 | 2026-12-03 | 🟡 |
+| 7 | Planning del Sprint 3. No se hizo como reunión; el 27 de noviembre se reconstruyó desde los issues y los PR en el [Avance 6](../entregas/avance-6-sprint-3/avance-06-sprint3.md#3a-sprint-planning), y se valida en el seguimiento antes del 4 de diciembre. El 30 de noviembre se puso al día el tablero del Project y su figura entró al Word | #51 | 2026-12-03 | 🟡 |
 | 8 | Pieza E, lo que queda: las cuatro casillas de RF-RED-011 (P-076), los menores de la revisión final (P-077) y las fotos de cuatro plataformas (P-078). Va antes de prender la lectura programada | P-076 | 2026-11-15 | ⬜ |
 | 9 | Pieza D: contenido del home, páginas legales y Open Graph, con su ADR. El balance de la portada (P-073) ya quedó hecho. Joseph la une a la pieza E: el Open Graph de la ficha del acopio, referenciado u operado, sigue a la ficha de la fila 8d | #50 | 2026-11-15 | ⬜ |
 | 10 | Escáner probado con un teléfono y un código real contra el servidor. El 20, en Android con Chrome, abría y no leía: pedía 640 × 480. Ahora pide 1920 × 1080 y enfoque continuo ([P-037](../01-requerimientos/pendientes.md)). Joseph repitió la prueba en el teléfono antes del 30 y leyó el código | #40 | 2026-10-30 | ✅ |
@@ -75,7 +75,7 @@ La pieza E no se recorta porque completa HU-01, que es Must.
 | 12 | Bloque 6: bitácora enriquecida, transparencia y publicaciones. Es lo primero que se recorta | #37 | 2026-11-22 | ⬜ |
 | 13 | Deuda de las revisiones: menores de los bloques 1 a 3 (P-034, P-038 y los del Bloque 3) y la imagen que falta en Garage (P-058). Los del cierre del Bloque 5 (P-070, P-071, #129) quedaron hechos el 18 de octubre. De la ronda por rol del 19: los datos de inventario de más de 6 horas (#151), el «no recibir» de un acopio ajeno (#152), estos dos hechos el 20 de octubre, y la frase de la bitácora para un cambio de fecha (#153). De la revisión de la entrada única, el correo de una cuenta activa y su credencial (P-080) quedó hecho el 19 de octubre | #43, #153 | 2026-11-22 | 🟡 |
 | 14 | P5 de Stitch con el filtro viejo | #39 | 2026-11-22 | ⬜ |
-| 15 | Íconos que se ven como texto mientras baja su fuente | #41 | 2026-11-22 | ⬜ |
+| 15 | Íconos que se ven como texto mientras baja su fuente. Desde el 30 de noviembre cada ícono mide `1em` y recorta su nombre; sin la fuente, el más ancho de la portada bajó de 184 a 24 px | #41 | 2026-11-30 | ✅ |
 | 22 | Línea visual ([ADR-0022](../02-arquitectura/adr/ADR-0022-linea-visual-con-movimiento-e-ilustracion.md)): fechas en bloque, botones, estados desactivados y vacíos con ilustración, y movimiento al tocar, en portal y consola. Fase 1, las piezas base y el movimiento global ([plan](2026-10-21-linea-visual-fase-1.md)), se fusionó el 21 con el PR 178, a pedido de Joseph, y Dokploy la despliega en el servidor. La fase 2, el portal ([plan](2026-10-21-linea-visual-fase-2.md)), se fusionó el 21 con el PR 179, también a pedido de Joseph; sus recorridos esperan al Compose. La fase 3, la consola ([plan](2026-10-21-linea-visual-fase-3.md)), se fusionó el 21 con el PR 180, y el 181 corrigió el contraste que encontraron los recorridos en el servidor. Pasaron allá los cuatro que no gastan la demo; faltan las `construida.png` nuevas, `consola-turnos` (dato de `operador1` en el servidor) y los que gastan la demo, para el 24 | #177 | 2026-11-15 | 🟡 |
 
 ## Cierre: del 23 de noviembre al 6 de diciembre
@@ -120,6 +120,7 @@ Sprint 3.
 
 - 2026-11-29. Primera entrega con `entrega.yml`: `v1.0.0` desplegada con aprobación y comprobada en el servidor, después de apagar el Bot Fight Mode de Cloudflare. Fila 18 al día. [Informe](../06-operacion/sesiones/2026-11-29-entrega-v1-0-0.md)
 
+- 2026-11-30. Tablero del Project al día con el Sprint 3 y su figura en el Avance 6; auditoría de diseño con tres arreglos, el #41 resuelto (fila 15) y el aviso de giro del teléfono (P-094). Fila 7 al día. [Informe](../06-operacion/sesiones/2026-11-30-cierre-sprint-3.md)
 - 2026-11-27. Versión 1.0.0 con entrega versionada y aprobada (PR 197), vista de componentes y despliegue con ADR-0026, carga con gráfico del codo, restauración probada y Avance 6 en borrador. Filas 7, 11, 16 y 18 al día; P-092 resuelto y P-093 nuevo. [Informe](../06-operacion/sesiones/2026-11-27-sprint-3-entrega.md)
 
 - 2026-11-22. Las entregas quedaron en una carpeta cada una y las guías del curso en `docs/entregas/guias/`. Entra P-092: los Word de los avances 4 y 5 traen texto que no está en las notas ni en el unificado. [Informe](../06-operacion/sesiones/2026-11-22-organizar-docs-y-entregas.md)
