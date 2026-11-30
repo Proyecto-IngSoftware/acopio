@@ -51,10 +51,16 @@ Joseph fija los diales; un cambio se escribe aquí.
 - **Rangos.** Se escriben con «a»: «8:00 a. m. a 12:00 p. m.».
 - **Tamaños.** 16 px para todo dato operativo, 14 px (`body-sm`, `label-md`) para lo
   secundario y 12 px solo en `label-caps`. El texto usa los tokens de la escala. Los íconos sí
-  llevan su tamaño suelto (`text-[20px]` en `Icono`, P-086). Quedan textos fuera de la escala,
-  todos del lienzo aprobado de ADR-0022: el día de la semana a 12 px y el número del día a 19,
-  21 y 26 px en `BloqueFecha` y `TiraDias`, y los títulos de 15 px de `FilaJornada` y «Cómo
-  apoyar». No se agregan nuevos.
+  llevan su tamaño suelto (`text-[20px]` en `Icono`, P-086). Quedan textos fuera de la escala:
+  - de la línea visual (PR 178 y 179, ADR-0022): el día de la semana a 12 px y el número del
+    día a 19, 21 y 26 px en `BloqueFecha` y `TiraDias`, y los títulos de 15 px de `FilaJornada`
+    y «Cómo apoyar»;
+  - del HTML de Stitch del 30 de septiembre: las etiquetas de la barra inferior y el aviso
+    «sin dinero» a 0,65 rem (unos 10 px), por debajo del mínimo de 12 px
+    ([P-097](docs/01-requerimientos/pendientes.md));
+  - del Bloque 5: el código de la reserva en `MiReserva`, a 2 rem.
+
+  No se agregan nuevos.
 - **Translucidez.** Solo la cabecera y la barra inferior llevan fondo translúcido con
   desenfoque.
 - **Unidades.** `px` y `rem` desde los tokens; no hay `zoom` ni escalado por tramos.

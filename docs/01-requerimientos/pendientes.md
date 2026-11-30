@@ -1337,6 +1337,22 @@ de la web y tapa los fallos reales.
 `textContent()`) y omitirse con un «omite» cuando ninguno tiene jornadas, o el recorrido debería
 crear su propia jornada con cupos.
 
+### P-097 · Etiquetas de 10 px en la barra inferior y en el aviso «sin dinero»
+
+**Fecha:** 2026-11-30 · **Propuesto por:** Claude, en la revisión del PR 201
+
+**Qué:** `BarraNavegacion` y `AvisoSinDinero` usan `text-[0.65rem]`, unos 10 px, que vienen del
+HTML de Stitch del 30 de septiembre. El sistema de diseño pone el mínimo en 12 px
+(`label-caps`).
+
+**Por qué:** es el texto más pequeño de la app, y la barra inferior se lee en cada pantalla.
+Subirla a 12 px puede no caber: cada pestaña tiene 72 px a 360 px de ancho, y
+«Voluntariado» en `label-caps` mediría cerca de 86 px según una estimación, sin medir en el
+navegador.
+
+**Estado:** ABIERTO. Joseph decide entre dejar los 10 px de Stitch, subir a 12 px con otra
+etiqueta más corta o quitar el espaciado de `label-caps` en la barra.
+
 ---
 
 ## Resueltos
