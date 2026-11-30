@@ -1346,7 +1346,8 @@ HTML de Stitch del 30 de septiembre. El sistema de diseño pone el mínimo en 12
 (`label-caps`).
 
 **Por qué:** es el texto más pequeño de la app, y la barra inferior se lee en cada pantalla.
-Subirla a 12 px puede no caber: cada pestaña tiene 72 px a 360 px de ancho, y
+Subirla a 12 px puede no caber: a 360 px de ancho, con el margen de 16 px a cada lado y cinco
+columnas, cada pestaña tiene unos 66 px, y
 «Voluntariado» en `label-caps` mediría cerca de 86 px según una estimación, sin medir en el
 navegador.
 
