@@ -17,7 +17,7 @@ personas: la reunión de seguimiento y la prueba de usabilidad.
 
 | PR o commit | Qué trae |
 |---|---|
-| PR_CIERRE | Aviso de giro, arreglos de la auditoría, íconos sin fuente (#41), tablero del Sprint 3 en el Avance 6 y Word regenerado |
+| #200 | Aviso de giro, arreglos de la auditoría, íconos sin fuente (#41), tablero del Sprint 3 en el Avance 6 y Word regenerado |
 
 En el Project «Acopio · Product Backlog», fuera del repositorio:
 
