@@ -22,13 +22,14 @@ const { items } = JSON.parse(
     { encoding: 'utf8' },
   ),
 );
-const delSprint = items.filter((i) => i.sprint === SPRINT);
+// Solo lo que cae en una columna, así el total del encabezado cuadra con las tarjetas
+const delSprint = items.filter((i) => i.sprint === SPRINT && COLUMNAS.includes(i.status));
 const hoy = new Date().toISOString().slice(0, 10);
 
 const escapar = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const tarjeta = (i) => {
-  const tipo = i.content.type === 'PullRequest' ? 'PR' : 'Issue';
-  return `<li><span class="num">${tipo} #${i.content.number}</span>${escapar(i.title)}</li>`;
+  const tipo = { PullRequest: `PR #${i.content.number}`, Issue: `Issue #${i.content.number}` }[i.content.type] ?? 'Borrador';
+  return `<li><span class="num">${tipo}</span>${escapar(i.title)}</li>`;
 };
 const columnas = COLUMNAS.map((c) => {
   const suyas = delSprint.filter((i) => i.status === c);

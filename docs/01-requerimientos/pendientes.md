@@ -1321,6 +1321,22 @@ reemplaza por las de una corrida con otros datos.
 `CAPTURAS=si`. Mientras tanto, `recorridos.md` puede pedir `CAPTURAS=no` cuando la corrida es
 para evidencia.
 
+### P-095 · Lo que falta del aviso de giro: foco, hojas abiertas y dos pruebas
+
+**Fecha:** 2026-11-30 · **Propuesto por:** Claude, en la revisión del PR 200
+
+**Qué:** `AvisoGirar` declara `aria-modal` pero no lleva el foco al aviso, así que el lector de
+pantalla no lo anuncia hasta que la persona navega. El `inert` cae solo sobre `#raiz`, y `Hoja` y
+el escáner van por portal a `body`: con una hoja abierta al girar, Tab llega a sus controles
+tapados, Escape la cierra y el escáner sigue con la cámara. Las pruebas no cubren un navegador
+sin `screen.orientation` ni que el `inert` se quite al desmontar con el aviso activo.
+
+**Por qué:** la app no ofrece ninguna acción mientras el aviso está a la vista y el caso es
+raro, pero la semántica del diálogo queda incompleta.
+
+**Estado:** ABIERTO. El arreglo es llevar el foco al aviso al montarlo, poner `inert` a todos los
+hijos de `body` salvo el aviso y sumar las dos pruebas.
+
 ---
 
 ## Resueltos

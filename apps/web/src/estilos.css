@@ -43,9 +43,10 @@ body {
     letter-spacing: normal;
     text-transform: none;
     display: inline-block;
-    /* Mientras baja la fuente, el nombre del ícono no ensancha la fila (P-039) */
+    /* Mientras baja la fuente, el nombre del ícono no ensancha la fila (P-039); clip y no
+       hidden, que movería la línea base del ícono junto al texto */
     width: 1em;
-    overflow: hidden;
+    overflow: clip;
     white-space: nowrap;
     word-wrap: normal;
     direction: ltr;

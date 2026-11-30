@@ -94,6 +94,9 @@ El Compose no levantó entero porque el puerto 3900 lo ocupa el Garage de otro p
   [plan de acción](../../05-planes/plan-de-accion.md)).
 - Prueba de usabilidad con 3 a 5 personas, con las respuestas en `usabilidad/registro.csv`
   ([#25](https://github.com/Proyecto-IngSoftware/acopio/issues/25), fila 16 del plan).
+- De la revisión del PR 200: el foco del aviso de giro, el `inert` sobre las hojas abiertas y dos
+  pruebas más ([P-095](../../01-requerimientos/pendientes.md)). El cambio de `overflow: hidden` a
+  `overflow: clip` en los íconos sí entró: `hidden` bajaba 4 px un ícono en línea con texto.
 - Las filas 8, 9, 12, 13, 14, 20 y 22 del [plan de acción](../../05-planes/plan-de-accion.md)
   tienen la fecha vencida. Joseph decide si entran antes del 4 de diciembre o quedan fuera.
 
