@@ -56,8 +56,8 @@ Joseph fija los diales; un cambio se escribe aquí.
     día a 19, 21 y 26 px en `BloqueFecha` y `TiraDias`, y los títulos de 15 px de `FilaJornada`
     y «Cómo apoyar»;
   - del HTML de Stitch del 30 de septiembre: las etiquetas de la barra inferior y el aviso
-    «sin dinero» a 0,65 rem (unos 10 px), por debajo del mínimo de 12 px
-    ([P-097](docs/01-requerimientos/pendientes.md));
+    «sin dinero» a 0,65 rem (unos 10 px), por debajo del mínimo de 12 px. Joseph decidió
+    dejarlas así el 2026-11-30 ([P-097](docs/01-requerimientos/pendientes.md));
   - del Bloque 5: el código de la reserva en `MiReserva`, a 2 rem.
 
   No se agregan nuevos.
