@@ -79,6 +79,19 @@ describe('AvisoGirar, foco y lo que queda detrás', () => {
     expect(document.getElementById('raiz')).not.toHaveAttribute('inert');
   });
 
+  it('al volver a vertical devuelve el foco a donde estaba', () => {
+    const orientacion = simularPantalla('landscape-primary', 780, 360);
+    const boton = document.querySelector<HTMLButtonElement>('#hoja-abierta button')!;
+    boton.focus();
+    render(<AvisoGirar />);
+    expect(screen.getByRole('dialog')).toHaveFocus();
+    act(() => {
+      orientacion.type = 'portrait-primary';
+      orientacion.dispatchEvent(new Event('change'));
+    });
+    expect(boton).toHaveFocus();
+  });
+
   it('sin screen.orientation no aparece', () => {
     vi.stubGlobal('screen', { width: 780, height: 360 });
     render(<AvisoGirar />);

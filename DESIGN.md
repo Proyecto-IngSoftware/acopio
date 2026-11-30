@@ -50,9 +50,11 @@ Joseph fija los diales; un cambio se escribe aquí.
   raya.
 - **Rangos.** Se escriben con «a»: «8:00 a. m. a 12:00 p. m.».
 - **Tamaños.** 16 px para todo dato operativo, 14 px (`body-sm`, `label-md`) para lo
-  secundario. Los 12 px van en `label-caps` y en una sola excepción: el día de la semana
-  dentro de `BloqueFecha` y `TiraDias`, como en el lienzo aprobado de ADR-0022. No se
-  escriben tamaños sueltos como `text-[13px]`.
+  secundario y 12 px solo en `label-caps`. El texto usa los tokens de la escala. Los íconos sí
+  llevan su tamaño suelto (`text-[20px]` en `Icono`, P-086). Quedan textos fuera de la escala,
+  todos del lienzo aprobado de ADR-0022: el día de la semana a 12 px y el número del día a 19,
+  21 y 26 px en `BloqueFecha` y `TiraDias`, y los títulos de 15 px de `FilaJornada` y «Cómo
+  apoyar». No se agregan nuevos.
 - **Translucidez.** Solo la cabecera y la barra inferior llevan fondo translúcido con
   desenfoque.
 - **Unidades.** `px` y `rem` desde los tokens; no hay `zoom` ni escalado por tramos.

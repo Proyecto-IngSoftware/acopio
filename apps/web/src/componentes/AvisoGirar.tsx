@@ -36,10 +36,12 @@ export function AvisoGirar() {
     const tapados = [...document.body.children].filter(
       (e) => e !== aviso.current && !e.hasAttribute('inert'),
     );
+    const antes = document.activeElement;
     for (const e of tapados) e.setAttribute('inert', '');
     aviso.current?.focus();
     return () => {
       for (const e of tapados) e.removeAttribute('inert');
+      if (antes instanceof HTMLElement) antes.focus();
     };
   }, [girado]);
 
