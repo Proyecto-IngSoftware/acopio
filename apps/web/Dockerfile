@@ -2,17 +2,24 @@
 # Web de Acopio: Bun construye el build de Vite y nginx lo sirve, con /api hacia la API.
 # Contexto de construcción: la raíz del monorepo.
 
+FROM oven/bun:1.3 AS manifiestos-sin-version
+WORKDIR /app
+COPY apps/api/package.json apps/api/
+COPY apps/web/package.json apps/web/
+RUN bun -e 'for (const ruta of Bun.argv.slice(1)) { const manifiesto = await Bun.file(ruta).json(); delete manifiesto.version; await Bun.write(ruta, JSON.stringify(manifiesto)); }' \
+  apps/api/package.json apps/web/package.json
+
 FROM oven/bun:1.3 AS construccion
 WORKDIR /app
-COPY package.json bun.lock tsconfig.base.json ./
-COPY apps/api/package.json apps/api/
+COPY package.json bun.lock ./
+COPY --from=manifiestos-sin-version /app/apps/ apps/
 COPY packages/shared/package.json packages/shared/
 COPY packages/ui-tokens/package.json packages/ui-tokens/
-COPY apps/web/package.json apps/web/
 RUN bun install --frozen-lockfile
+COPY tsconfig.base.json ./
 COPY packages/shared packages/shared
 COPY packages/ui-tokens packages/ui-tokens
-COPY apps/web apps/web
+COPY --exclude=package.json apps/web apps/web
 # Vacío: la web llama a la API en su mismo origen (ADR-0014)
 ARG VITE_API_URL=
 ENV VITE_API_URL=$VITE_API_URL

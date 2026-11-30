@@ -19,6 +19,7 @@ en otro lugar.
 
 | Fecha | Informe | Tema |
 |---|---|---|
+| 2026-11-30 | [2026-11-30-optimizar-imagenes-docker](2026-11-30-optimizar-imagenes-docker.md) | Caché de las entregas y reducción de la imagen de la API |
 | 2026-11-29 | [2026-11-29-entrega-v1-0-0](2026-11-29-entrega-v1-0-0.md) | Primera entrega de `v1.0.0` con `entrega.yml`, aprobación y Cloudflare |
 | 2026-11-30 | [2026-11-30-design-md](2026-11-30-design-md.md) | Correcciones de diseño de la auditoría, foco del aviso de giro y `DESIGN.md` |
 | 2026-11-30 | [2026-11-30-cierre-sprint-3](2026-11-30-cierre-sprint-3.md) | Cierre del Sprint 3: tablero del Project, auditoría de diseño y aviso de giro del teléfono |

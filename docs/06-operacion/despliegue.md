@@ -3,7 +3,7 @@ title: "Despliegue"
 type: operacion
 tags: [operacion]
 estado: vigente
-actualizado: 2026-11-29
+actualizado: 2026-11-30
 ---
 
 # Despliegue
@@ -260,6 +260,16 @@ Garage no arranca con un `GARAGE_RPC_SECRET` más corto (`Invalid RPC secret key
 32 bytes of random hex`). Si las dos llaves de S3 no sirven, la API no levanta y su log dice qué respondió Garage.
 Si la API se reinicia en bucle, su log empieza por `Variables de entorno inválidas:` y
 nombra la que falta.
+
+En el log de Dokploy, los pasos hasta `Image ... Built` corresponden a la construcción
+y exportación de las imágenes. Para medir el arranque, mira el log del contenedor de la API
+desde las migraciones hasta que `/api/salud` responde con la versión esperada.
+
+Los Dockerfile preparan los manifiestos de API y web sin el campo `version` para que BuildKit
+pueda reutilizar las capas de instalación y compilación cuando solo sube la versión. La imagen
+final de la API recibe el manifiesto original para `/api/salud`. Esa imagen instala solo las
+dependencias de producción de `@acopio/api` y conserva Prisma y `dotenv` para migraciones y seed.
+El primer build con estos Dockerfile crea las capas nuevas.
 
 ## Entrega de una versión
 
