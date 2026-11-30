@@ -151,3 +151,13 @@ it('las acciones del motor y de las remisiones se leen en español, no como cód
   );
   expect(crudas).toEqual([]);
 });
+
+it('un valor vacío se lee como texto, no como una raya', () => {
+  const filas = cambios({
+    ...base,
+    datos_antes: { nota: null, fotos: ['a'] },
+    datos_despues: { nota: 'Llegó mojado', fotos: [] },
+  } as unknown as Parameters<typeof cambios>[0]);
+  expect(filas.find((f) => f.campo === 'nota')!.antes).toBe('Sin dato');
+  expect(filas.find((f) => f.campo === 'fotos')!.despues).toBe('Ninguno');
+});

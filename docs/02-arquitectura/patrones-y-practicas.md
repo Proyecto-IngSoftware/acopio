@@ -3,7 +3,7 @@ title: "Patrones y prácticas de código"
 type: arquitectura
 tags: [arquitectura, patrones, buenas-practicas]
 estado: vigente
-actualizado: 2026-10-30
+actualizado: 2026-11-30
 ---
 
 # Patrones y prácticas de código
@@ -140,6 +140,7 @@ Servicios de otros módulos que se usan desde cualquier parte: `BitacoraService.
 
 | Archivo en `apps/web/src/` | Qué ofrece |
 |---|---|
+| `componentes/AvisoGirar.tsx` | `AvisoGirar`: con el teléfono en horizontal tapa la app, la deja `inert` y pide girarlo (P-094); se monta una sola vez, en `App` |
 | `componentes/Barra.tsx` | `Barra`: medidor delgado (`role="meter"`) que se llena al aparecer, con tono `aviso` en ámbar (cupos, balance) |
 | `componentes/BloqueFecha.tsx` | `BloqueFecha`: recuadro «jue / 22» de un día de agenda, o con el mes si está a más de una semana; `apagado` lo pone en gris (ADR-0022) |
 | `componentes/Boton.tsx` | `Boton`, `EnlaceBoton`, con `ocupado` (ícono que gira, inhabilitado y `aria-busy`) y `tamano="compacto"` de 40 px |

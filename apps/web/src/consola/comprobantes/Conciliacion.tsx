@@ -188,7 +188,7 @@ export function Conciliacion() {
                   <td
                     className={`p-space-sm text-right ${f.llego !== null && f.llego !== f.declarado ? 'font-bold' : ''}`}
                   >
-                    {f.llego === null ? '—' : formatearCantidad(f.llego, f.unidad)}
+                    {f.llego === null ? 'Sin confirmar' : formatearCantidad(f.llego, f.unidad)}
                   </td>
                   <td className="p-space-sm text-right">
                     {formatearCantidad(f.entradas, f.unidad)}

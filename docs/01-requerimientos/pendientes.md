@@ -3,7 +3,7 @@ title: "Pendientes — bandeja de entrada"
 type: pendientes
 tags: [requerimientos, pendientes]
 estado: vigente
-actualizado: 2026-11-27
+actualizado: 2026-11-30
 ---
 
 # Pendientes — bandeja de entrada
@@ -1321,9 +1321,39 @@ reemplaza por las de una corrida con otros datos.
 `CAPTURAS=si`. Mientras tanto, `recorridos.md` puede pedir `CAPTURAS=no` cuando la corrida es
 para evidencia.
 
+### P-095 · Lo que falta del aviso de giro: foco, hojas abiertas y dos pruebas
+
+**Fecha:** 2026-11-30 · **Propuesto por:** Claude, en la revisión del PR 200
+
+**Qué:** `AvisoGirar` declara `aria-modal` pero no lleva el foco al aviso, así que el lector de
+pantalla no lo anuncia hasta que la persona navega. El `inert` cae solo sobre `#raiz`, y `Hoja` y
+el escáner van por portal a `body`: con una hoja abierta al girar, Tab llega a sus controles
+tapados, Escape la cierra y el escáner sigue con la cámara. Las pruebas no cubren un navegador
+sin `screen.orientation` ni que el `inert` se quite al desmontar con el aviso activo.
+
+**Por qué:** la app no ofrece ninguna acción mientras el aviso está a la vista y el caso es
+raro, pero la semántica del diálogo queda incompleta.
+
+**Estado:** ABIERTO. El arreglo es llevar el foco al aviso al montarlo, poner `inert` a todos los
+hijos de `body` salvo el aviso y sumar las dos pruebas.
+
 ---
 
 ## Resueltos
+
+### P-094 · En el teléfono, Acopio se usa solo en vertical
+**Fecha:** 2026-11-30 · **Propuesto por:** Joseph
+**Qué:** con el teléfono en horizontal, la app no se reacomoda: un aviso tapa la pantalla y pide
+girarlo, con el dibujo de un teléfono que vuelve a vertical.
+**Por qué:** las pantallas se diseñaron para 360 × 640 en vertical. Hacer una versión apaisada
+de cada una no entra antes de la sustentación, y bloquear la rotación desde la web no se puede
+sin pantalla completa (`screen.orientation.lock` la exige y la app no tiene manifiesto).
+**Estado:** RESUELTO el 2026-11-30. `AvisoGirar` (`apps/web/src/componentes/`) cubre la app y la
+deja `inert` cuando `screen.orientation` dice horizontal, el puntero es táctil y el lado corto
+de la pantalla mide menos de 600 px. Una tableta o un computador siguen usándola girada. No se
+usa la consulta `(orientation: landscape)` porque el teclado abierto en vertical achica el
+viewport hasta dejarlo apaisado y el aviso taparía el campo. Queda en el §6 del
+[sistema de diseño](../03-diseno/sistema-diseno.md).
 
 ### P-086 · Íconos de 24 px y la clase `text-label-sm`
 **Fecha:** 2026-10-20 · **Propuesto por:** Claude, al construir el mapa de necesidades

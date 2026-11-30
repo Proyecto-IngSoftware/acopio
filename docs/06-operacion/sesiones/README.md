@@ -3,7 +3,7 @@ title: "Informes de sesión — índice"
 type: moc
 tags: [moc, operacion, sesion]
 estado: vigente
-actualizado: 2026-11-22
+actualizado: 2026-11-30
 ---
 
 # Informes de sesión
@@ -20,6 +20,7 @@ en otro lugar.
 | Fecha | Informe | Tema |
 |---|---|---|
 | 2026-11-29 | [2026-11-29-entrega-v1-0-0](2026-11-29-entrega-v1-0-0.md) | Primera entrega de `v1.0.0` con `entrega.yml`, aprobación y Cloudflare |
+| 2026-11-30 | [2026-11-30-cierre-sprint-3](2026-11-30-cierre-sprint-3.md) | Cierre del Sprint 3: tablero del Project, auditoría de diseño y aviso de giro del teléfono |
 | 2026-11-27 | [2026-11-27-sprint-3-entrega](2026-11-27-sprint-3-entrega.md) | Sprint 3: versión 1.0.0 con entrega aprobada, componentes y despliegue, carga y restauración, y Avance 6 |
 | 2026-11-22 | [2026-11-22-organizar-docs-y-entregas](2026-11-22-organizar-docs-y-entregas.md) | Una carpeta por entrega, guías del curso junto a las entregas e índices completos |
 | 2026-11-22 | [2026-11-22-proyecto-integrador-en-ingles](2026-11-22-proyecto-integrador-en-ingles.md) | Proyecto integrador en inglés, guion del video y presentación con Copi en inglés y en español |
