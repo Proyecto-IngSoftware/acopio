@@ -277,10 +277,8 @@ centrado. Está al alcance del pulgar y se cierra deslizando.
 
 ### Movimiento
 
-Diales de antislop, leídos de este documento el 2026-11-30: ENERGY 1 (serio, claro y rápido,
-§8), RHYTHM 2 (la portada respira y la consola trabaja, §7) y MOTION 2 (entradas, hojas y
-desplegables que responden a un toque; las listas escalonadas de la tabla son lo único de
-nivel 3). Joseph los puede cambiar; mientras tanto, nada se anima por fuera de esta tabla.
+Los diales de antislop (MOTION 2) están en el [DESIGN.md](../../DESIGN.md) de la raíz. Nada se
+anima por fuera de esta tabla.
 
 El movimiento responde a lo que hace la persona ([ADR-0022](../02-arquitectura/adr/ADR-0022-linea-visual-con-movimiento-e-ilustracion.md)).
 Las clases están en `apps/web/src/estilos.css` y la curva común es `cubic-bezier(.2,.8,.2,1)`.
