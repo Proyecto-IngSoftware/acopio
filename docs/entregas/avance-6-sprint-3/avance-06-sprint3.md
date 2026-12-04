@@ -3,7 +3,7 @@ title: "Avance 6 · Sprint 3: pruebas, entrega y despliegue"
 type: entrega
 tags: [entrega, is1, sprint-3]
 estado: borrador
-actualizado: 2026-11-30
+actualizado: 2026-12-03
 ---
 
 # Avance 6 · Sprint 3: pruebas, entrega y despliegue
@@ -26,8 +26,9 @@ Cada punto dice quién lo hace y dónde queda.
   [guion](usabilidad/guion-de-usabilidad.md), con las respuestas en
   [registro.csv](usabilidad/registro.csv). Claude calcula el SUS y completa la tabla de 2b.
 - **Joseph:** en el Project, corregir el filtro de la vista «Sprint 3», que hoy dice
-  `sprint:"Sprint 2"`; la API de GitHub no edita vistas. Y las capturas de la versión 1.0.0 en
-  el servidor para la Review.
+  `sprint:"Sprint 2"`; la API de GitHub no edita vistas. Con el filtro corregido, la captura de
+  esa vista va a `evidencia/tablero.png`. Y las capturas del servidor para la Review, que hoy
+  sirve la 1.1.1.
 - Al final, `generar-avance-06.py`, `unificar-avances.py` y subir el Word a OneDrive.
 
 ## Qué pide la guía y dónde está
@@ -43,7 +44,7 @@ Cada punto dice quién lo hace y dónde queda.
 | 2b. Seguridad o fiabilidad | ✅ | §2b, `evidencia/restauracion/` |
 | 2b. Usabilidad con usuarios reales | ❌ | §2b; pendiente la sesión con personas |
 | 2c. CI/CD con verificación, evidencia, versión, despliegue manual y comprobación | ✅ | §2c, con la captura del run |
-| 3a. Sprint Planning con captura del tablero | ✅ | §3a, tablero generado desde la API |
+| 3a. Sprint Planning con captura del tablero | 🟡 | §3a; falta la captura del Project |
 | 3b. Daily Scrum con evidencia | ❌ | §3b; pendiente la reunión |
 | 3c. Review y retrospectiva | 🟡 | §3c; falta validar en la reunión |
 | 4. Vista de componentes y conectores con ADR-003 | ✅ | §4, ADR-0026 |
@@ -223,8 +224,7 @@ La Planning del Sprint 3, prevista para el 2 de noviembre, no se hizo como reuni
 la reconstruye a partir de los issues y los pull requests del sprint, y se valida en la reunión
 de seguimiento. El 30 de noviembre se puso al día el tablero del Project: los pull requests del
 sprint entraron con Sprint 3 en Done, los issues cerrados pasaron a Done y el de las ceremonias
-quedó en In Progress hasta la reunión. La figura la dibuja
-[generar-tablero.mjs](generar-tablero.mjs) con lo que devuelve la API de GitHub.
+quedó en In Progress hasta la reunión.
 
 | Elemento | Descripción |
 |---|---|
@@ -259,7 +259,7 @@ Compose con la misma versión y de los recorridos de §2a.
 | HU-04 Registrar sin frenar la fila | Sí | La cola sin conexión ya no envía entradas de otro usuario del mismo teléfono (`cola.test.ts`) |
 | HU-01 Saber qué comprar antes de salir | Sí | El criterio 2 se cumple con el importador de RedAcopio: la ficha muestra la fuente, su enlace y su antigüedad. Quedan cuatro casillas de RF-RED-011 que no son de esta historia (P-076) |
 
-Pendiente: capturas de la versión 1.0.0 en el servidor para la Review.
+Pendiente: capturas del servidor para la Review (hoy sirve la versión 1.1.1).
 
 #### Retrospectiva
 
@@ -310,17 +310,28 @@ del repositorio, porque los números 0001 a 0025 ya estaban usados.
 
 ## 5. Despliegue
 
-La aplicación corre en un servidor de pruebas propio: un VPS con Docker y Dokploy.
+La aplicación corre en un servidor de pruebas propio: un VPS con Docker y Dokploy. Hoy sirve la
+versión 1.1.1. De la 1.0.0 a la 1.1.1 cambiaron pantallas de la web y los dos Dockerfile, pero no
+los componentes, los contenedores ni la red, así que la vista de §4 y el diagrama de abajo valen
+para las dos.
 
 | Elemento | Contenido |
 |---|---|
 | Dirección de acceso | <https://acopio.josephqaz.dev> |
-| Versión desplegada | 1.0.0, comprobable con `curl https://acopio.josephqaz.dev/api/salud` |
+| Versión desplegada | 1.1.1, comprobada en `/api/salud` el 30 de noviembre de 2026 |
 | Instrucciones y credenciales de prueba | Hay una cuenta de la demo por rol (Administrador, Operador, Auditor, Receptor y Donador). Las contraseñas se entregan al docente por el chat del curso y no se escriben en este documento ni en el repositorio. Qué probar con cada rol está en [escenarios por rol](../../06-operacion/escenarios-por-rol.md). |
 | Procedimiento de despliegue | Etiqueta `vX.Y.Z` → `entrega.yml` verifica y construye → Joseph aprueba en el environment `produccion` → la rama `produccion` pasa al commit verificado → Dokploy construye y levanta el Compose de `infra/docker-compose.yml` |
 | Ubicación de datos persistentes | Volúmenes de Docker en el VPS: `pgdata` (PostgreSQL), `garagemeta` y `garagedata` (fotos en Garage) y `llaves`. Las cuentas están en Supabase Auth. Respaldo diario con `pg_dump` y `rclone` |
 | Comprobación posterior | El job `comprobar` espera a que `/api/salud` responda la versión de la etiqueta y carga la portada. Después se corre `validacion-general.mjs` contra el servidor |
 | Recuperación o retorno | Correr `entrega.yml` sobre la etiqueta anterior. Si la versión retirada aplicó una migración, antes se restaura el respaldo de la base, con el procedimiento probado en §2b |
+
+Según los tiempos registrados por Joseph en Dokploy, el despliegue pasó de **4 min 23 s** con
+la versión 1.1.0 a **2 min 19 s** con la 1.1.1. El ahorro fue de **2 min 4 s (47 %)**.
+La actualización permite reutilizar la caché de Docker cuando solo cambia el número de
+versión y reduce la imagen de la API al instalar las dependencias de producción.
+GitHub Actions confirmó la versión 1.1.1 en `/api/salud` y que la portada respondió HTTP 200.
+[PR #205](https://github.com/Proyecto-IngSoftware/acopio/pull/205) ·
+[Entrega v1.1.1](https://github.com/Proyecto-IngSoftware/acopio/actions/runs/46410259594).
 
 Desde Internet solo se llega a Traefik, por el puerto 443. La base, Garage y la API no publican
 puertos, y las fotos llegan al navegador a través de la API (ADR-0017).

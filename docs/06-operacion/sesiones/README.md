@@ -3,7 +3,7 @@ title: "Informes de sesión — índice"
 type: moc
 tags: [moc, operacion, sesion]
 estado: vigente
-actualizado: 2026-11-30
+actualizado: 2026-12-03
 ---
 
 # Informes de sesión
@@ -19,6 +19,7 @@ en otro lugar.
 
 | Fecha | Informe | Tema |
 |---|---|---|
+| 2026-12-03 | [2026-12-03-avance-6-formato](2026-12-03-avance-6-formato.md) | Formato del Word del Avance 6 y recuadro para la captura del tablero |
 | 2026-11-30 | [2026-11-30-optimizar-imagenes-docker](2026-11-30-optimizar-imagenes-docker.md) | Caché de las entregas y reducción de la imagen de la API |
 | 2026-11-29 | [2026-11-29-entrega-v1-0-0](2026-11-29-entrega-v1-0-0.md) | Primera entrega de `v1.0.0` con `entrega.yml`, aprobación y Cloudflare |
 | 2026-11-30 | [2026-11-30-design-md](2026-11-30-design-md.md) | Correcciones de diseño de la auditoría, foco del aviso de giro y `DESIGN.md` |

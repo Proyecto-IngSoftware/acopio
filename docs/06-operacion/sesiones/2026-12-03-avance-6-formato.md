@@ -1,0 +1,72 @@
+---
+title: "Sesión 2026-12-03 · Formato del Word del Avance 6"
+type: informe
+tags: [operacion, sesion, entrega]
+estado: vigente
+actualizado: 2026-12-03
+---
+
+# Sesión 2026-12-03 · Formato del Word del Avance 6
+
+Joseph había corregido a mano el Word del Avance 6 (fuente y alineación) y pidió que el
+generador lo hiciera solo, que no quedaran huecos y que el tablero dejara de ser una imagen
+dibujada por Claude. El Word sale ahora en 12 páginas en lugar de 14.
+
+## Qué cambió
+
+| PR o commit | Qué trae |
+|---|---|
+| PR de la rama `docs/avance-6-formato` | Generador con Arial, encabezados de tabla centrados, filas que pueden partirse entre páginas, figuras que dejan sitio a su título y sin los comentarios de la plantilla. Se quita el tablero generado y queda un recuadro para la captura de Joseph. §5 aclara la versión 1.1.1 |
+
+Antes de regenerar se comparó el Word editado a mano con el último generado, en texto y en
+estilos. Joseph había cambiado tres cosas: la fuente de Normal a Arial, la alineación de todos
+los párrafos a la izquierda y el centrado del encabezado de una tabla. También había borrado
+los comentarios. El texto no tenía cambios propios: el párrafo de los tiempos de Dokploy ya
+estaba en la nota. La alineación a la izquierda no se pasó al generador, porque pisaba el
+justificado del estilo y descentraba imágenes, pies y recuadros, que era justo lo que Joseph
+señaló.
+
+En la nota del avance: la fila 3a del cuadro de la guía queda en 🟡, «Lo que falta» pide la
+captura de la vista «Sprint 3» en `evidencia/tablero.png` y §5 dice que hoy se sirve la 1.1.1.
+Entre `v1.0.0` y `v1.1.1` solo cambiaron pantallas de la web y los dos Dockerfile (`git diff
+--stat v1.0.0 v1.1.1` sobre `infra/`, `apps/api/src/` y `prisma/`), así que los diagramas de §4
+y §5 siguen valiendo.
+
+## Pruebas
+
+Cada versión del Word se exportó a PDF con Word (COM desde WSL) y se miraron las páginas. La
+final tiene 12 páginas, imágenes y pies centrados, texto justificado, encabezados de tabla
+centrados y ningún comentario. Quedan dos huecos de media página, antes del cambio a hoja
+horizontal (página 8) y antes del diagrama de despliegue (página 11). Para quitarlos habría
+que achicar los diagramas hasta que no se lean.
+
+## Decisiones
+
+- Joseph decidió quitar la imagen del tablero dibujada desde la API y dejar un recuadro hasta
+  tener su captura del Project. Se borraron `generar-tablero.mjs` y `evidencia/tablero.png`.
+- El incremento del sprint sigue siendo la 1.0.0. La 1.1.1 se menciona en §5 como la versión
+  que corre hoy en el servidor.
+
+## Errores y correcciones
+
+La primera regeneración volvió a meter los comentarios de la plantilla del Avance 1, que Joseph
+había borrado. El generador ahora quita esas relaciones antes de guardar.
+
+El informe del 30 de noviembre (`2026-11-30-cierre-sprint-3.md`) enlaza `generar-tablero.mjs`,
+que ya no existe. Se deja así porque cuenta lo que se hizo ese día.
+
+## Pendiente
+
+- Reunión de seguimiento con su captura, la tabla del Daily y la retrospectiva
+  ([#51](https://github.com/Proyecto-IngSoftware/acopio/issues/51), fila 11 del
+  [plan de acción](../../05-planes/plan-de-accion.md)).
+- Prueba de usabilidad con 3 a 5 personas; `usabilidad/registro.csv` sigue vacío
+  ([#25](https://github.com/Proyecto-IngSoftware/acopio/issues/25), fila 16 del plan).
+- Captura del tablero y capturas de la versión en el servidor para la Review
+  ([«Lo que falta» del Avance 6](../../entregas/avance-6-sprint-3/avance-06-sprint3.md#lo-que-falta),
+  fila 7 del plan).
+
+## Depende de Joseph
+
+Corregir el filtro de la vista «Sprint 3» del Project, que dice `sprint:"Sprint 2"`, y guardar
+la captura en `evidencia/tablero.png`. Los tres pendientes de arriba también dependen de él.

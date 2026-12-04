@@ -72,6 +72,8 @@ def nueva_seccion(horizontal):
 
 
 orientar(doc.sections[-1], False)
+# Joseph cambió la fuente a Arial en el Word del 30 de noviembre
+doc.styles["Normal"].font.name = "Arial"
 
 # ── Texto con formato en línea: **negrita**, *cursiva*, `código`, [enlace](url) ──
 TOKEN = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|<https?://[^>]+>|\*[^*\s][^*]*\*)")
@@ -154,7 +156,7 @@ def tabla(filas, anchos, centradas=(), tam=8, relleno_fila=None):
             celda.width = Cm(anchos[j])
             p = celda.paragraphs[0]
             p.paragraph_format.space_after = Pt(2)
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER if j in centradas else WD_ALIGN_PARAGRAPH.LEFT
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER if i == 0 or j in centradas else WD_ALIGN_PARAGRAPH.LEFT
             if i == 0:
                 sombrear(celda, MARCA)
                 escribir(p, texto, tam=tam, color=BLANCO, negrita=True)
@@ -162,10 +164,6 @@ def tabla(filas, anchos, centradas=(), tam=8, relleno_fila=None):
                 escribir(p, texto, tam=tam)
                 if relleno_fila and relleno_fila(i):
                     sombrear(celda, "E6F4F4")
-    for fila in t.rows:  # una fila nunca se parte entre dos páginas
-        partir = OxmlElement("w:cantSplit")
-        partir.set(qn("w:val"), "true")
-        fila._tr.get_or_add_trPr().append(partir)
     encabezado = t.rows[0]._tr.get_or_add_trPr()
     repetir = OxmlElement("w:tblHeader")
     repetir.set(qn("w:val"), "true")
@@ -203,7 +201,7 @@ def figura(ruta, pie, alto_max=None):
     n_figura += 1
     w, h = tam_png(ruta)
     ancho_util, alto_util = util(doc.sections[-1])
-    alto_max = alto_max or alto_util - 3.2
+    alto_max = alto_max or alto_util - 4.5  # deja sitio al título y al párrafo que la presentan
     ancho = min(ancho_util, alto_max * w / h)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -253,10 +251,10 @@ def galeria(imagenes, por_fila=3):
         doc.add_paragraph().paragraph_format.space_after = Pt(4)
 
 
-def captura_o_recuadro(nombre, pie, falta):
+def captura_o_recuadro(nombre, pie, falta, alto_max=None):
     ruta = EVIDENCIA / nombre
     if ruta.exists():
-        figura(ruta, pie)
+        figura(ruta, pie, alto_max)
     else:
         recuadro(f"Pendiente: {falta}")
 
@@ -414,13 +412,12 @@ salto_pagina()
 # 1. Incremento funcional y 2. Pruebas de software
 volcar_md(parte("## 1. Incremento funcional", "## 3. Registro documental del Sprint 3"))
 captura_o_recuadro("entrega.png", "Run de entrega.yml: verificación, aprobación, despliegue y comprobación.",
-                   "captura del primer run de entrega.yml (evidencia/entrega.png).")
+                   "captura del primer run de entrega.yml (evidencia/entrega.png).", alto_max=8)
 
 # 3. Registro documental del Sprint
 salto_pagina()
 volcar_md(parte("## 3. Registro documental del Sprint 3", "### 3b."))
-captura_o_recuadro("tablero.png", "Tablero del Project filtrado al Sprint 3, generado desde la API de GitHub "
-                   "con generar-tablero.mjs el 30 de noviembre.",
+captura_o_recuadro("tablero.png", "Tablero del Project con la vista del Sprint 3.",
                    "captura del tablero del Project con la vista del Sprint 3 (evidencia/tablero.png).")
 volcar_md(parte("### 3b.", "### 3c."), nivel_base=1)
 captura_o_recuadro("seguimiento.png", "Reunión de seguimiento del Sprint 3.",
@@ -435,6 +432,10 @@ volcar_md(parte("### ADR-003", "## 5. Despliegue"))
 nueva_seccion(True)
 volcar_md(parte("## 5. Despliegue"))
 
+# Los comentarios de la plantilla no van; Joseph los borró a mano en el Word
+for rid, rel in list(doc.part.rels.items()):
+    if rel.reltype.endswith(("/comments", "/commentsExtended", "/commentsIds", "/commentsExtensible", "/people")):
+        doc.part.drop_rel(rid)
 doc.core_properties.title = "Avance de proyecto #6 · Sprint 3"
 doc.core_properties.subject = "Acopio · Ingeniería de Software I · ETITC"
 doc.save(str(SALIDA))
