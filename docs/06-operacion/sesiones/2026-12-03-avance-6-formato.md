@@ -79,6 +79,8 @@ Se actualizaron P-091, el plan de remediación y la fila 18 del plan de acción,
 - Captura del tablero y capturas de la versión en el servidor para la Review
   ([«Lo que falta» del Avance 6](../../entregas/avance-6-sprint-3/avance-06-sprint3.md#lo-que-falta),
   fila 7 del plan).
+- Probar la entrega a un buzón real desde el servidor, con un registro o una reserva con un
+  correo propio ([P-091](../../01-requerimientos/pendientes.md#p-091--remediación-de-la-revisión-de-main-y-hostinger)).
 - Que los recordatorios de la demo dejen de rebotar
   ([P-098](../../01-requerimientos/pendientes.md#p-098--los-recordatorios-de-las-reservas-de-la-demo-rebotan-en-hostinger)).
 
