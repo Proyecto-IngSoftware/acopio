@@ -1375,8 +1375,8 @@ cambios. Si ellos entienden qué hace la plataforma y completan el proceso, cual
 plataforma y completa el proceso, cualquier persona puede.
 
 **Consecuencias:** la guía pide usuarios reales, así que la 2b lo dice y queda en 🟡. No hay SUS,
-porque los agentes no contestan un cuestionario de satisfacción. El guion se conserva para una
-prueba con personas más adelante.
+porque los agentes no contestan un cuestionario de satisfacción. El guion queda disponible si se
+hace una prueba con personas.
 
 **Estado:** DECIDIDO el 2026-12-04. Siete recorridos el 3 y el 4 de diciembre, en
 [registro.csv](../entregas/avance-6-sprint-3/usabilidad/registro.csv).
@@ -1385,7 +1385,8 @@ prueba con personas más adelante.
 
 **Fecha:** 2026-12-04 · **Propuesto por:** los recorridos con agentes de P-099
 
-**Qué:** lo que frenó a los agentes, con quién lo vio. El detalle de cada uno está en su fila de
+**Qué:** lo que frenó a los agentes, con quién lo vio. Los nombres son los de los perfiles y las
+cuentas de la demo (Joseph, Alejandra y Michael son agentes, no los integrantes del equipo). El detalle de cada uno está en su fila de
 [registro.csv](../entregas/avance-6-sprint-3/usabilidad/registro.csv).
 
 - Paso 2 de la donación: «cerrado ahora» sin horario ni aviso de si se puede entregar igual, y el
@@ -1418,7 +1419,7 @@ prueba con personas más adelante.
 - Los textos de `seed:demo` («Causa de ejemplo para la demostración», «Dato ficticio de la demo»)
   le restan confianza a quien prueba en el servidor (Claudia, Alejandra).
 
-**Estado:** ABIERTO. Se corrigen antes de una prueba con personas.
+**Estado:** ABIERTO.
 
 ---
 

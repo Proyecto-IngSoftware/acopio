@@ -11,7 +11,7 @@ actualizado: 2026-12-04
 El 4 de diciembre Joseph decidió que la usabilidad del Avance 6 se evalúa con agentes de IA y no
 con personas ([P-099](../../../01-requerimientos/pendientes.md#p-099--la-usabilidad-del-avance-6-se-evalúa-con-agentes-de-ia)).
 Los agentes siguieron las tareas de este guion y, los de la consola, las de su rol. El guion queda
-para una prueba con personas más adelante.
+disponible si se hace una prueba con personas.
 
 La guía del Sprint 3 pide un escenario de usabilidad con usuarios reales. Este guion lo corre
 Joseph con 3 a 5 personas que no conozcan Acopio, una a la vez, en
