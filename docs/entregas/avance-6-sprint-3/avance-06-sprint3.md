@@ -22,10 +22,6 @@ Cada punto dice quién lo hace y dónde queda.
 - **Joseph y el equipo:** reunión de seguimiento antes del 4 de diciembre. Se llena la tabla de
   3b con lo que diga cada uno y se guarda la captura en `evidencia/seguimiento.png`. En la misma
   reunión se ajusta la retrospectiva.
-- **Joseph:** en el Project, corregir el filtro de la vista «Sprint 3», que hoy dice
-  `sprint:"Sprint 2"`; la API de GitHub no edita vistas. Con el filtro corregido, la captura de
-  esa vista va a `evidencia/tablero.png`. Y las capturas del servidor para la Review, que hoy
-  sirve la 1.1.1.
 - Al final, `generar-avance-06.py`, `unificar-avances.py` y subir el Word a OneDrive.
 
 ## Qué pide la guía y dónde está
@@ -41,7 +37,7 @@ Cada punto dice quién lo hace y dónde queda.
 | 2b. Seguridad o fiabilidad | ✅ | §2b, `evidencia/restauracion/` |
 | 2b. Usabilidad con usuarios reales | 🟡 | §2b; evaluada con siete agentes de IA y no con personas (P-099) |
 | 2c. CI/CD con verificación, evidencia, versión, despliegue manual y comprobación | ✅ | §2c, con la captura del run |
-| 3a. Sprint Planning con captura del tablero | 🟡 | §3a; falta la captura del Project |
+| 3a. Sprint Planning con captura del tablero | ✅ | §3a, vista «Sprint 3» del Project |
 | 3b. Daily Scrum con evidencia | ❌ | §3b; pendiente la reunión |
 | 3c. Review y retrospectiva | 🟡 | §3c; falta validar en la reunión |
 | 4. Vista de componentes y conectores con ADR-003 | ✅ | §4, ADR-0026 |
@@ -280,7 +276,15 @@ servidor.
 | HU-04 Registrar sin frenar la fila | Sí | La cola sin conexión ya no envía entradas de otro usuario del mismo teléfono (`cola.test.ts`) |
 | HU-01 Saber qué comprar antes de salir | Sí | El criterio 2 se cumple con el importador de RedAcopio: la ficha muestra la fuente, su enlace y su antigüedad. Quedan cuatro casillas de RF-RED-011 que no son de esta historia (P-076) |
 
-Pendiente: capturas del servidor para la Review (hoy sirve la versión 1.1.1).
+Capturas del servidor de pruebas del 4 de diciembre, en un teléfono de 360 × 640, con la versión
+1.1.2 desplegada. Ninguna creó datos: la donación es un folio que ya existía en la demo.
+
+![Versión 1.1.2 en /api/salud](evidencia/review/salud.png)
+![HU-01: ficha de un punto de RedAcopio con su fuente, su enlace y su antigüedad](evidencia/review/review-hu01-ficha-redacopio.png)
+![HU-07: registro del Donador, con el captcha al enviar](evidencia/review/review-hu07-registro-donador.png)
+![HU-07: seguimiento del folio ACO-2026-DEMB2, ya conciliado](evidencia/review/review-hu07-seguimiento.png)
+![HU-05: inventario con el aviso de más de 6 horas sin movimientos](evidencia/review/review-hu05-inventario.png)
+![HU-04: Entrada rápida del Operador](evidencia/review/review-hu04-entrada.png)
 
 #### Retrospectiva
 

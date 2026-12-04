@@ -4,7 +4,7 @@
 El texto sale de avance-06-sprint3.md, desde «## 1. Incremento funcional» hasta el
 final; lo de antes es el tablero de trabajo y no va al Word. Las imágenes del Markdown
 (`![pie](ruta)`) entran como figuras y un párrafo que empieza con «Pendiente:» sale como
-recuadro. Además usa evidencia/tablero.png, seguimiento.png y entrega.png si existen
+recuadro. Además usa evidencia/backlog.png, seguimiento.png y entrega.png si existen
 (capturas del equipo; mientras falten, el Word deja un recuadro que dice qué va ahí).
 Usa «Avance 1 - Sprint 0 - Acopio.docx» como plantilla: estilos, márgenes y pie.
 
@@ -416,8 +416,8 @@ captura_o_recuadro("entrega.png", "Run de entrega.yml: verificación, aprobació
 
 # 3. Registro documental del Sprint
 volcar_md(parte("## 3. Registro documental del Sprint 3", "### 3b."))
-captura_o_recuadro("tablero.png", "Tablero del Project con la vista del Sprint 3.",
-                   "captura del tablero del Project con la vista del Sprint 3 (evidencia/tablero.png).")
+captura_o_recuadro("backlog.png", "Tablero del Project con la vista del Sprint 3.",
+                   "captura del tablero del Project con la vista del Sprint 3 (evidencia/backlog.png).")
 volcar_md(parte("### 3b.", "### 3c."), nivel_base=1)
 captura_o_recuadro("seguimiento.png", "Reunión de seguimiento del Sprint 3.",
                    "captura o foto de la reunión de seguimiento (evidencia/seguimiento.png).")
