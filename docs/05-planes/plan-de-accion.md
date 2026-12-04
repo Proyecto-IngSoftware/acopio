@@ -3,7 +3,7 @@ title: "Plan de acción del proyecto"
 type: plan
 tags: [plan, seguimiento, cronograma]
 estado: vigente
-actualizado: 2026-11-30
+actualizado: 2026-12-03
 ---
 
 # Plan de acción del proyecto
@@ -66,7 +66,7 @@ La pieza E no se recorta porque completa HU-01, que es Must.
 
 | # | Qué | Issue | Fecha | Estado |
 |---|---|---|---|---|
-| 7 | Planning del Sprint 3. No se hizo como reunión; el 27 de noviembre se reconstruyó desde los issues y los PR en el [Avance 6](../entregas/avance-6-sprint-3/avance-06-sprint3.md#3a-sprint-planning), y se valida en el seguimiento antes del 4 de diciembre. El 30 de noviembre se puso al día el tablero del Project y su figura entró al Word | #51 | 2026-12-03 | 🟡 |
+| 7 | Planning del Sprint 3. No se hizo como reunión; el 27 de noviembre se reconstruyó desde los issues y los PR en el [Avance 6](../entregas/avance-6-sprint-3/avance-06-sprint3.md#3a-sprint-planning), y se valida en el seguimiento antes del 4 de diciembre. El 30 de noviembre se puso al día el tablero del Project. Falta la captura de Joseph de la vista «Sprint 3»; mientras tanto el Word deja un recuadro | #51 | 2026-12-03 | 🟡 |
 | 8 | Pieza E, lo que queda: las cuatro casillas de RF-RED-011 (P-076), los menores de la revisión final (P-077) y las fotos de cuatro plataformas (P-078). Va antes de prender la lectura programada | P-076 | 2026-11-15 | ⬜ |
 | 9 | Pieza D: contenido del home, páginas legales y Open Graph, con su ADR. El balance de la portada (P-073) ya quedó hecho. Joseph la une a la pieza E: el Open Graph de la ficha del acopio, referenciado u operado, sigue a la ficha de la fila 8d | #50 | 2026-11-15 | ⬜ |
 | 10 | Escáner probado con un teléfono y un código real contra el servidor. El 20, en Android con Chrome, abría y no leía: pedía 640 × 480. Ahora pide 1920 × 1080 y enfoque continuo ([P-037](../01-requerimientos/pendientes.md)). Joseph repitió la prueba en el teléfono antes del 30 y leyó el código | #40 | 2026-10-30 | ✅ |
@@ -118,6 +118,7 @@ Sprint 3.
 
 ## Registro de cambios
 
+- 2026-12-03. Formato del Word del Avance 6 (Arial, figuras y encabezados centrados, 12 páginas) y recuadro para la captura del tablero en lugar de la imagen generada. Fila 7 al día. [Informe](../06-operacion/sesiones/2026-12-03-avance-6-formato.md)
 - 2026-11-30. La fila 18 incluye la optimización de Docker para reducir el tamaño de la imagen de la API y reutilizar las capas al cambiar solo la versión. [Informe](../06-operacion/sesiones/2026-11-30-optimizar-imagenes-docker.md)
 
 - 2026-11-29. Primera entrega con `entrega.yml`: `v1.0.0` desplegada con aprobación y comprobada en el servidor, después de apagar el Bot Fight Mode de Cloudflare. Fila 18 al día. [Informe](../06-operacion/sesiones/2026-11-29-entrega-v1-0-0.md)
