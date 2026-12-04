@@ -121,6 +121,19 @@ prueba (que corre ahora `bun run test`), `AGENTS.md` para Codex, los informes de
 y la carpeta `docs/entregas/lab-joseph` fuera del repositorio. La etiqueta `v1.1.2` dispara
 `entrega.yml`, que espera la aprobación de Joseph en el environment `produccion`.
 
+## Tablero y capturas del servidor
+
+Joseph corrigió el filtro de la vista «Sprint 3» del Project y tomó su captura
+(`evidencia/backlog.png`), que entró en la 3a; el generador la busca con ese nombre. Para la
+Review se tomaron seis capturas del servidor con la versión 1.1.2, en un teléfono de 360 × 640:
+`/api/salud`, la ficha de un punto de RedAcopio (HU-01), el registro del Donador y el seguimiento
+de ACO-2026-DEMB2 (HU-07), el inventario de Chapinero con el aviso de 6 horas (HU-05) y la Entrada
+rápida (HU-04). Están en `evidencia/review/`. Ninguna creó datos: la donación es un folio que ya
+existía y en la consola solo se miraron pantallas. Las dos de la consola se tomaron con un script
+de Playwright que lee la contraseña de la demo del `.env`, para que no quedara escrita en la
+conversación. Joseph pidió no abrir PR hasta tener el documento final; esto queda en la rama
+`docs/avance-6-final`.
+
 ## Pendiente
 
 - Reunión de seguimiento con su captura, la tabla del Daily y la retrospectiva
@@ -129,9 +142,6 @@ y la carpeta `docs/entregas/lab-joseph` fuera del repositorio. La etiqueta `v1.1
 - Corregir los hallazgos de usabilidad de los recorridos con agentes
   ([P-100](../../01-requerimientos/pendientes.md#p-100--hallazgos-de-usabilidad-de-los-recorridos-con-agentes),
   [#25](https://github.com/Proyecto-IngSoftware/acopio/issues/25), fila 16 del plan).
-- Captura del tablero y capturas de la versión en el servidor para la Review
-  ([«Lo que falta» del Avance 6](../../entregas/avance-6-sprint-3/avance-06-sprint3.md#lo-que-falta),
-  fila 7 del plan).
 - Probar la entrega a un buzón real desde el servidor, con un registro o una reserva con un
   correo propio ([P-091](../../01-requerimientos/pendientes.md#p-091--remediación-de-la-revisión-de-main-y-hostinger)).
 - Que los recordatorios de la demo dejen de rebotar
@@ -139,5 +149,6 @@ y la carpeta `docs/entregas/lab-joseph` fuera del repositorio. La etiqueta `v1.1
 
 ## Depende de Joseph
 
-Corregir el filtro de la vista «Sprint 3» del Project, que dice `sprint:"Sprint 2"`, y guardar
-la captura en `evidencia/tablero.png`. Los tres pendientes de arriba también dependen de él.
+Guardar con «Save» el filtro de la vista «Sprint 3» del Project: la captura se tomó con el filtro
+corregido, pero sin guardar. La reunión de seguimiento y la prueba de entrega a un buzón real
+también dependen de él.

@@ -4,7 +4,7 @@
 El texto sale de avance-06-sprint3.md, desde «## 1. Incremento funcional» hasta el
 final; lo de antes es el tablero de trabajo y no va al Word. Las imágenes del Markdown
 (`![pie](ruta)`) entran como figuras y un párrafo que empieza con «Pendiente:» sale como
-recuadro. Además usa evidencia/tablero.png, seguimiento.png y entrega.png si existen
+recuadro. Además usa evidencia/backlog.png, seguimiento.png y entrega.png si existen
 (capturas del equipo; mientras falten, el Word deja un recuadro que dice qué va ahí).
 Usa «Avance 1 - Sprint 0 - Acopio.docx» como plantilla: estilos, márgenes y pie.
 
@@ -72,8 +72,23 @@ def nueva_seccion(horizontal):
 
 
 orientar(doc.sections[-1], False)
-# Joseph cambió la fuente a Arial en el Word del 30 de noviembre
-doc.styles["Normal"].font.name = "Arial"
+# Fija Arial y quita *Theme para que Word no sustituya la fuente (docx-extras §6)
+for nombre_estilo in ("Normal", "Title", "Heading 1", "Heading 2", "Heading 3", "Vineta", "Metadatos"):
+    if nombre_estilo in doc.styles:
+        st = doc.styles[nombre_estilo]
+        st.font.name = "Arial"
+        rPr = st._element.get_or_add_rPr()
+        rFonts = rPr.find(qn("w:rFonts"))
+        if rFonts is None:
+            rFonts = OxmlElement("w:rFonts")
+            rPr.insert(0, rFonts)
+        for attr in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:csTheme"):
+            rFonts.attrib.pop(qn(attr), None)
+        for attr in ("w:ascii", "w:hAnsi", "w:cs"):
+            rFonts.set(qn(attr), "Arial")
+doc.styles["Normal"].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+doc.styles["Normal"].paragraph_format.space_after = Pt(6)
+doc.styles["Vineta"].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
 # ── Texto con formato en línea: **negrita**, *cursiva*, `código`, [enlace](url) ──
 TOKEN = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|<https?://[^>]+>|\*[^*\s][^*]*\*)")
@@ -146,16 +161,68 @@ def sombrear(celda, color):
     tcPr.append(shd)
 
 
+def fijar_ancho_celda(celda, cm):
+    tcPr = celda._tc.get_or_add_tcPr()
+    for viejo in tcPr.findall(qn("w:tcW")):
+        tcPr.remove(viejo)
+    tcW = OxmlElement("w:tcW")
+    tcW.set(qn("w:w"), str(int(round(cm * 567))))
+    tcW.set(qn("w:type"), "dxa")
+    tcPr.append(tcW)
+
+
+def estilizar_tabla(t, anchos):
+    t.autofit = False
+    tblPr = t._tbl.tblPr
+    for tag in ("w:tblW", "w:tblLayout", "w:tblBorders", "w:tblCellMar"):
+        for viejo in tblPr.findall(qn(tag)):
+            tblPr.remove(viejo)
+    tblW = OxmlElement("w:tblW")
+    tblW.set(qn("w:w"), str(int(round(sum(anchos) * 567))))
+    tblW.set(qn("w:type"), "dxa")
+    tblPr.append(tblW)
+    layout = OxmlElement("w:tblLayout")
+    layout.set(qn("w:type"), "fixed")
+    tblPr.append(layout)
+    borders = OxmlElement("w:tblBorders")
+    for lado in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        b = OxmlElement(f"w:{lado}")
+        b.set(qn("w:val"), "single")
+        b.set(qn("w:sz"), "4")
+        b.set(qn("w:space"), "0")
+        b.set(qn("w:color"), "D6D3D1")
+        borders.append(b)
+    tblPr.append(borders)
+    mar = OxmlElement("w:tblCellMar")
+    for lado, val in (("top", "55"), ("bottom", "55"), ("left", "95"), ("right", "95")):
+        m = OxmlElement(f"w:{lado}")
+        m.set(qn("w:w"), val)
+        m.set(qn("w:type"), "dxa")
+        mar.append(m)
+    tblPr.append(mar)
+    tblGrid = t._tbl.tblGrid
+    for viejo in list(tblGrid):
+        tblGrid.remove(viejo)
+    for w in anchos:
+        col = OxmlElement("w:gridCol")
+        col.set(qn("w:w"), str(int(round(w * 567))))
+        tblGrid.append(col)
+
+
 def tabla(filas, anchos, centradas=(), tam=8, relleno_fila=None):
     t = doc.add_table(rows=len(filas), cols=len(filas[0]))
     t.style = "Table Grid"
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    estilizar_tabla(t, anchos)
     for i, fila in enumerate(filas):
+        trPr = t.rows[i]._tr.get_or_add_trPr()
+        trPr.append(OxmlElement("w:cantSplit"))
         for j, texto in enumerate(fila):
             celda = t.cell(i, j)
-            celda.width = Cm(anchos[j])
+            fijar_ancho_celda(celda, anchos[j])
             p = celda.paragraphs[0]
-            p.paragraph_format.space_after = Pt(2)
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(1)
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER if i == 0 or j in centradas else WD_ALIGN_PARAGRAPH.LEFT
             if i == 0:
                 sombrear(celda, MARCA)
@@ -164,26 +231,32 @@ def tabla(filas, anchos, centradas=(), tam=8, relleno_fila=None):
                 escribir(p, texto, tam=tam)
                 if relleno_fila and relleno_fila(i):
                     sombrear(celda, "E6F4F4")
+                elif i % 2 == 0:
+                    sombrear(celda, "F8FAFA")
     encabezado = t.rows[0]._tr.get_or_add_trPr()
-    repetir = OxmlElement("w:tblHeader")
-    repetir.set(qn("w:val"), "true")
-    encabezado.append(repetir)
-    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    encabezado.append(OxmlElement("w:tblHeader"))
+    p_sep = doc.add_paragraph()
+    p_sep.paragraph_format.space_before = Pt(0)
+    p_sep.paragraph_format.space_after = Pt(2)
     return t
 
 
 def recuadro(texto):
     """Lugar reservado para una captura que todavía no existe."""
+    ancho = util(doc.sections[-1])[0]
     t = doc.add_table(rows=1, cols=1)
     t.style = "Table Grid"
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    estilizar_tabla(t, [ancho])
     celda = t.cell(0, 0)
-    celda.width = Cm(util(doc.sections[-1])[0])
+    fijar_ancho_celda(celda, ancho)
     sombrear(celda, "FFF4E5")
     p = celda.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     escribir(p, texto, tam=9, negrita=True)
-    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    p_sep = doc.add_paragraph()
+    p_sep.paragraph_format.space_before = Pt(0)
+    p_sep.paragraph_format.space_after = Pt(2)
 
 
 # ── Figuras ──────────────────────────────────────────────────────────────────
@@ -339,18 +412,30 @@ def anchos_para(filas):
     n = len(filas[0])
     ancho = util(doc.sections[-1])[0]
     cab = " ".join(filas[0]).lower()
+    if n == 6 and "escenario" in cab:
+        return [2.35, 2.8, 2.8, 3.15, 3.15, ancho - 14.25]
     if n == 4 and "integrante" in cab:
-        return [2.4, (ancho - 2.4) * 0.4, (ancho - 2.4) * 0.35, (ancho - 2.4) * 0.25]
+        return [2.2, (ancho - 2.2) * 0.36, (ancho - 2.2) * 0.34, (ancho - 2.2) * 0.30]
+    if n == 4 and "cambio" in cab:
+        return [ancho - 8.4, 2.0, 4.2, 2.2]
+    if n == 4 and "suite" in cab:
+        return [ancho - 8.2, 4.2, 2.0, 2.0]
     if n == 3 and "historia" in cab:
-        return [4.2, 2.4, ancho - 6.6]
+        return [4.1, 2.0, ancho - 6.1]
+    if n == 3 and "recorrido" in cab:
+        return [3.5, ancho - 6.9, 3.4]
+    if n == 3 and "suite" in cab:
+        return [4.4, 4.1, ancho - 8.5]
     if n == 2:
-        return [4.0, ancho - 4.0]
+        col1 = 4.2 if ancho > 20 else 3.6
+        return [col1, ancho - col1]
     return [ancho / n] * n
 
 
-def volcar_md(md, nivel_base=1):
+def volcar_md(md, nivel_base=1, alto_img=None):
     """Vuelca Markdown. «## X» queda en el nivel `nivel_base`, «###» uno más abajo."""
     md = re.sub(r"<(https?://[^>]+)>", r"[\1](\1)", md)
+    bloques = bloques_md(md)
     capturas = []
 
     def soltar():
@@ -359,7 +444,8 @@ def volcar_md(md, nivel_base=1):
             galeria(capturas)
             capturas.clear()
 
-    for tipo, dato in bloques_md(md):
+    for idx, (tipo, dato) in enumerate(bloques):
+        siguiente = bloques[idx + 1][0] if idx + 1 < len(bloques) else None
         # Los diagramas y el gráfico del codo van solos y a todo el ancho
         if tipo == "img" and "assets/diagramas" not in dato[1] and "codo" not in dato[1]:
             capturas.append((dato[0], AQUI / dato[1]))
@@ -368,11 +454,15 @@ def volcar_md(md, nivel_base=1):
         if tipo in ("h2", "h3", "h4"):
             titulo(dato, min(3, nivel_base + int(tipo[1]) - 2))
         elif tipo == "img":
-            figura(AQUI / dato[1], dato[0])
+            figura(AQUI / dato[1], dato[0], alto_max=alto_img)
         elif tipo == "p" and dato.startswith("Pendiente:"):
             recuadro(dato)
         elif tipo == "p":
-            parrafo(dato)
+            p = parrafo(dato)
+            # Evita dejar un título de subsección o nota introductoria huérfana al final de página
+            anterior = bloques[idx - 1][0] if idx > 0 else None
+            if siguiente in ("tabla", "img") or (len(dato) < 120 and siguiente == "p" and (anterior in ("h2", "h3", "h4") or dato.startswith("**"))):
+                p.paragraph_format.keep_with_next = True
         elif tipo == "ul":
             for item in dato:
                 vineta(item)
@@ -381,7 +471,8 @@ def volcar_md(md, nivel_base=1):
                 vineta(item, f"{k}. ")
         elif tipo == "tabla":
             filas, centradas = filas_tabla(dato)
-            tabla(filas, anchos_para(filas), centradas)
+            tam = 7.5 if len(filas[0]) >= 6 else 8.5
+            tabla(filas, anchos_para(filas), centradas, tam=tam)
     soltar()
 
 
@@ -399,37 +490,42 @@ def parte(desde, hasta=None):
 # ═════════════════════════════════════════════════════════════════════════════
 # Portada
 # ═════════════════════════════════════════════════════════════════════════════
-doc.add_paragraph("Avance de proyecto #6 · Sprint 3: pruebas, entrega y despliegue", style="Title")
+p_titulo = doc.add_paragraph("Avance de proyecto #6 · Sprint 3: pruebas, entrega y despliegue", style="Title")
+p_titulo.paragraph_format.space_before = Pt(36)
 metadato("Asignatura", "Ingeniería de Software I")
 metadato("Docente", "Juan Pablo Bustamante Moreno")
 metadato("Institución", "Escuela Tecnológica Instituto Técnico Central (ETITC)")
 metadato("Integrantes", "Joseph · Brayan · Alejandra · Michael")
 metadato("Sprint", "3 · del 26 de octubre al 22 de noviembre de 2026; entrega el 4 de diciembre")
-metadato("Versión", "1.0.0")
+metadato("Versión", "1.1.2 (base del sprint: 1.0.0)")
 metadato("Repositorio", REPO)
 salto_pagina()
 
 # 1. Incremento funcional y 2. Pruebas de software
 volcar_md(parte("## 1. Incremento funcional", "## 3. Registro documental del Sprint 3"))
 captura_o_recuadro("entrega.png", "Run de entrega.yml: verificación, aprobación, despliegue y comprobación.",
-                   "captura del primer run de entrega.yml (evidencia/entrega.png).", alto_max=8)
+                   "captura del primer run de entrega.yml (evidencia/entrega.png).")
 
 # 3. Registro documental del Sprint
 volcar_md(parte("## 3. Registro documental del Sprint 3", "### 3b."))
-captura_o_recuadro("tablero.png", "Tablero del Project con la vista del Sprint 3.",
-                   "captura del tablero del Project con la vista del Sprint 3 (evidencia/tablero.png).")
+captura_o_recuadro("backlog.png", "Tablero del Project con la vista del Sprint 3.",
+                   "captura del tablero del Project con la vista del Sprint 3 (evidencia/backlog.png).")
 volcar_md(parte("### 3b.", "### 3c."), nivel_base=1)
 captura_o_recuadro("seguimiento.png", "Reunión de seguimiento del Sprint 3.",
                    "captura o foto de la reunión de seguimiento (evidencia/seguimiento.png).")
 volcar_md(parte("### 3c.", "## 4. Vista de componentes y conectores"), nivel_base=1)
 
-# 4 y 5 llevan diagramas anchos: van en secciones horizontales, como en el Avance 4
+# 4: diagrama ancho en página horizontal, ADR-003 en vertical
 nueva_seccion(True)
-volcar_md(parte("## 4. Vista de componentes y conectores", "### ADR-003"))
+volcar_md(parte("## 4. Vista de componentes y conectores", "### ADR-003"), alto_img=12.8)
 nueva_seccion(False)
 volcar_md(parte("### ADR-003", "## 5. Despliegue"))
+
+# 5: tabla y notas en su propia página vertical; diagrama de despliegue maximizado en horizontal
+salto_pagina()
+volcar_md(parte("## 5. Despliegue", "![Despliegue de Acopio"))
 nueva_seccion(True)
-volcar_md(parte("## 5. Despliegue"))
+volcar_md(parte("![Despliegue de Acopio"), alto_img=14.6)
 
 # Los comentarios de la plantilla no van; Joseph los borró a mano en el Word
 for rid, rel in list(doc.part.rels.items()):
