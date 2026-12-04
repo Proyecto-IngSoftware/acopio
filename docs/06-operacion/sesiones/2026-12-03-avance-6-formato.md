@@ -79,6 +79,20 @@ y la Review del Sprint 2 se hicieron el viernes 30 de octubre, y que el seguimie
 [#49](https://github.com/Proyecto-IngSoftware/acopio/issues/49) el 19 de octubre. Las filas 4 y
 6 del plan de acción quedaron en ✅ y se cerró el #47.
 
+## Ensayo del guion de usabilidad con agentes
+
+Joseph pidió un recorrido con tres agentes sin contexto de la aplicación, con perfiles distintos,
+para saber si cualquier persona puede hacer el proceso. Corrió en local (web en el puerto 5173 y
+API del Compose), uno a la vez porque comparten el navegador, con pantalla de 360 × 640. Las tres
+personas entendieron para qué sirve Acopio y terminaron sus tareas. Santiago necesitó ayuda una
+vez: la base local no tenía jornadas futuras y se volvió a correr `seed:demo`. Joseph decidió
+dejarlo como antecedentes en [registro.csv](../../entregas/avance-6-sprint-3/usabilidad/registro.csv),
+con `tipo` = `agente`, fuera del SUS. El guion lo explica.
+
+Para que el navegador de Playwright arrancara hubo que instalar Google Chrome. El instalador de
+Playwright no acepta Kali, así que Joseph instaló el `.deb` oficial con apt. La contraseña de la
+demo en local es la de desarrollo, no la del `.env`.
+
 ## Pendiente
 
 - Reunión de seguimiento con su captura, la tabla del Daily y la retrospectiva

@@ -3,7 +3,7 @@ title: "Prueba de usabilidad con personas · Sprint 3"
 type: entrega
 tags: [entregas, pruebas, usabilidad]
 estado: borrador
-actualizado: 2026-11-27
+actualizado: 2026-12-03
 ---
 
 # Prueba de usabilidad con personas · Sprint 3
@@ -80,3 +80,10 @@ primero?».
 
 Cada sesión es una fila de [registro.csv](registro.csv). Cuando estén todas, Claude calcula el
 SUS y las tasas, y redacta el resultado en el Avance 6.
+
+Las tres primeras filas (`IA-1` a `IA-3`, con `tipo` = `agente`) son antecedentes: un ensayo del
+guion del 3 de diciembre, en local, con tres agentes que hicieron de Marta (62 años, quiere
+llevar comida), Santiago (20 años, quiere ser voluntario) y Claudia (40 años, desconfía de las
+colectas). No contestaron el SUS y no entran en el cálculo ni en las tasas. Las filas de las
+personas llevan `tipo` = `persona`. Las columnas del final guardan la ayuda que se necesitó, si
+la persona entendió para qué sirve la página, lo que notó y sus sugerencias.
