@@ -112,6 +112,15 @@ conciliada y una rechazada, una reserva cancelada, el agua en «no recibir» en 
 reporte de falta resuelto en San Agustín, la invitación de Paula Prueba, un traslado aprobado y
 la jornada «Clasificación de ropa» del 5 de diciembre en Kennedy.
 
+## Versión 1.1.2
+
+Joseph pidió subir a `main` y a producción la versión más actualizada, directo y sin PR. La
+aplicación no cambia respecto de la 1.1.1: `main` solo sumaba documentación. La 1.1.2 lleva además
+el trabajo que otras sesiones habían dejado sin subir en la copia local: el hook de antislop con su
+prueba (que corre ahora `bun run test`), `AGENTS.md` para Codex, los informes de esas dos sesiones
+y la carpeta `docs/entregas/lab-joseph` fuera del repositorio. La etiqueta `v1.1.2` dispara
+`entrega.yml`, que espera la aprobación de Joseph en el environment `produccion`.
+
 ## Pendiente
 
 - Reunión de seguimiento con su captura, la tabla del Daily y la retrospectiva

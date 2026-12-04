@@ -118,6 +118,7 @@ Sprint 3.
 
 ## Registro de cambios
 
+- 2026-12-04. Versión 1.1.2 subida directo a `main` por pedido de Joseph, con el hook de antislop y `AGENTS.md` de otras sesiones; la aplicación no cambia respecto de la 1.1.1. [Informe](../06-operacion/sesiones/2026-12-03-avance-6-formato.md)
 - 2026-12-04. Fila 16: la usabilidad del Avance 6 se evaluó con siete agentes de IA (P-099) y sus hallazgos quedaron en P-100. [Informe](../06-operacion/sesiones/2026-12-03-avance-6-formato.md)
 - 2026-12-03. Filas 4 y 6 cerradas: Joseph confirmó la sustentación y la Review del Sprint 2 del 30 de octubre; el seguimiento de la semana 12 no se hizo. Se cierra #47. [Informe](../06-operacion/sesiones/2026-12-03-avance-6-formato.md)
 - 2026-12-03. Fila 18 cerrada: Joseph confirmó el envío por Hostinger desde Dokploy, P-041 ya estaba resuelto y se cierra #26. Los rebotes de la demo pasan a P-098. [Informe](../06-operacion/sesiones/2026-12-03-avance-6-formato.md)
