@@ -26,7 +26,7 @@ Quedó una de 14 láminas en
   `entrega.yml`, cuatro capturas de la Review y los diagramas de componentes y de despliegue.
 - Son 14 láminas porque el paisaje de la original tiene un objeto por parada. El script se
   detiene si las láminas, los globos de Copi y las paradas no coinciden, si una lámina nombra
-  una imagen que no declara o si aparece una raya (—, –) en el texto.
+  una imagen que no declara o si aparece una raya larga o media en el texto.
 - Las cifras salen del [informe del Avance 6](../../entregas/avance-6-sprint-3/avance-06-sprint3.md)
   y de su carpeta de evidencia; ninguna es nueva.
 - Índices al día: [entregas](../../entregas/README.md), fila 19 del
