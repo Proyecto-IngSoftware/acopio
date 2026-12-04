@@ -3,7 +3,7 @@ title: "Informes de sesión — índice"
 type: moc
 tags: [moc, operacion, sesion]
 estado: vigente
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # Informes de sesión
@@ -19,6 +19,7 @@ en otro lugar.
 
 | Fecha | Informe | Tema |
 |---|---|---|
+| 2026-12-04 | [2026-12-04-presentacion-avance-6](2026-12-04-presentacion-avance-6.md) | Presentación de la sustentación del Avance 6 y cierre del proyecto |
 | 2026-12-03 | [2026-12-03-avance-6-formato](2026-12-03-avance-6-formato.md) | Formato del Word del Avance 6 y recuadro para la captura del tablero |
 | 2026-11-30 | [2026-11-30-instrucciones-codex](2026-11-30-instrucciones-codex.md) | Guía de agentes de Acopio y preferencias globales de Codex en Windows y WSL |
 | 2026-11-18 | [2026-11-18-prueba-hook-antislop](2026-11-18-prueba-hook-antislop.md) | Prueba del hook `UserPromptSubmit` en la suite estándar |
