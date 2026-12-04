@@ -1,0 +1,324 @@
+<!-- Láminas de la sustentación del Avance 6. armar-presentacion.py las monta sobre la
+presentación final (fuentes, capturas, paisaje, Copi y navegación). Una imagen nueva se
+escribe src="@nombre" o url(@nombre) y se declara en IMAGENES del script. -->
+<style>
+/* avance 6: la caja de cartón de la original marca cada parada de una secuencia */
+.hitos,.tubo{list-style:none;padding:0;display:flex;border-top:10px solid var(--carton)}
+.hitos{margin-top:84px;width:1560px}.tubo{margin-top:76px;width:1700px}
+.hitos li,.tubo li{position:relative;padding:44px 28px 0 0;color:var(--gris)}
+.hitos li{width:390px;font-size:29px}.tubo li{width:284px;font-size:26px;line-height:1.3}
+.hitos li::before,.tubo li::before{content:"";position:absolute;left:0;top:-30px;width:50px;height:46px;border-radius:5px;background:linear-gradient(var(--carton-osc) 18%,transparent 0),linear-gradient(90deg,transparent 42%,var(--fixed) 0 58%,transparent 0) 0 0/100% 55% no-repeat,var(--carton)}
+.hitos strong,.tubo strong{display:block;color:var(--container)}.hitos strong{font-size:38px}.tubo strong{font-size:32px;margin-bottom:6px}
+.noche .tubo li{color:var(--dim)}.noche .tubo strong{color:var(--fixed)}
+.meta{margin-top:60px;width:1200px}.meta p{margin-bottom:14px}
+.hechos{list-style:none;padding:0;margin-top:30px;width:1040px}
+.hechos li{position:relative;padding:0 0 12px 58px;font-size:30px;line-height:1.3}
+.hechos li::before{content:"";position:absolute;left:0;top:4px;width:34px;height:34px;border-radius:6px;background:var(--container)}
+.hechos li::after{content:"";position:absolute;left:12px;top:8px;width:9px;height:18px;border:solid var(--fixed);border-width:0 5px 5px 0;transform:rotate(42deg)}
+.hechos small{font-size:26px;color:var(--gris);white-space:nowrap}
+.libreta li small{display:block;font-size:26px;color:var(--gris)}
+.marcas.cuatro{gap:90px}.marcas.cuatro p{font-size:30px;line-height:1.25}
+.nota{position:absolute;left:1350px;top:500px;width:460px;background:#fff;padding:28px 34px 30px;border-top:22px solid var(--container);transform:rotate(1.5deg)}
+.nota p{font-size:29px}.nota strong{display:block;margin-bottom:8px}
+.codo{position:absolute;left:112px;top:236px;margin:0}.codo img{display:block;border-radius:10px}
+.codo figcaption{margin-top:12px;width:1200px}
+.lecturas{position:absolute;left:1380px;top:236px;width:440px}.lecturas p{font-size:28px;margin-bottom:30px}
+.lecturas b{display:block;font-size:64px;letter-spacing:-2px;line-height:1.05;color:var(--container)}
+.dos{display:flex;gap:110px;margin-top:40px}.dos>div{width:800px}.dos .cifra{margin-bottom:6px}.dos .cifra b{font-size:80px}
+.dos p.extra{margin-top:12px;font-size:29px}
+.usabilidad .bajada{width:1040px}.usabilidad .libreta{top:330px}.usabilidad .libreta li{font-size:29px;padding:9px 0 9px 58px}.usabilidad .libreta li::before{top:13px}
+.perfiles{margin-top:34px;width:980px}.perfiles h3{margin-top:22px;margin-bottom:4px}.perfiles p{font-size:30px}
+.envio{position:absolute;left:1010px;top:490px;margin:0}.envio img{display:block;border:4px solid var(--carton);border-radius:10px}
+.cifras-envio{position:absolute;left:112px;top:490px;width:840px}.cifras-envio p{margin-bottom:16px;font-size:29px}.cifras-envio .cifra b{font-size:80px}
+.noche .cifra b{color:var(--carton)}
+.adr{position:absolute;left:112px;top:214px;width:660px}.adr.angosta{width:560px}.adr .aclara{margin-top:18px;font-size:24px}
+.adr h3{font-size:30px;margin:16px 0 2px}.adr p{font-size:26px;line-height:1.3}
+.diagrama{position:absolute;right:104px;top:222px;margin:0;background:#fff;padding:12px;border-radius:10px}.diagrama img{display:block}
+.tel img.img{display:block;object-fit:cover;object-position:top}
+.diario{display:grid;grid-template-columns:700px 900px;gap:110px;margin-top:34px}
+.diario dl{margin-top:6px}.diario dt{font-size:25px;font-weight:650;color:var(--gris);margin-top:16px}.diario dd{margin:2px 0 0;font-size:29px;line-height:1.3}
+.diario .aclara{margin-top:26px}
+.tres.cierre{margin-top:30px}.tres.cierre .recorte{height:220px}.tres.cierre figcaption{font-size:30px}
+.recorte.salud{display:grid;align-content:center;gap:14px;padding:0 26px;background:var(--fondo)}.recorte.salud p{font-size:24px;color:var(--gris)}
+.recorte.salud code{font:600 26px/1.35 ui-monospace,Consolas,monospace;color:var(--primary)}
+.sigue{margin-top:34px;width:1560px;font-size:30px}
+.gracias a{color:var(--fixed);text-underline-offset:6px}.gracias .ruta{white-space:nowrap;color:var(--dim)}
+@media (hover:hover) and (pointer:fine){.gracias a:hover{color:#fff}}
+.gracias a:focus-visible{outline:4px solid var(--carton);outline-offset:4px;border-radius:4px}
+</style>
+
+<section class="lamina noche portada" aria-label="Diapositiva 1 de 14: Acopio">
+  <h1>Acopio</h1>
+  <p class="lema">Avance 6: pruebas, entrega y despliegue de la versión 1.1.2</p>
+  <p class="firma">Brayan Yesid Jurado Gutierrez<br>Maria Alejandra Herrera Gonzalez<br>Michel Esteban Gutierrez Acosta<br>Joseph Daniel Rhomandt Bermudez</p>
+  <p class="datos">Escuela Tecnológica Instituto Técnico Central (ETITC)<br>Bogotá, 4 de diciembre de 2026</p>
+  <div class="tel atras"><img class="img" src="@hu01" width="330" height="587" alt="Ficha de un punto de RedAcopio en el servidor de pruebas"></div>
+  <div class="tel frente"><img class="img" src="@hu07-seguimiento" width="340" height="604" alt="Seguimiento de una donación por su folio en el servidor de pruebas"></div>
+</section>
+
+<section class="lamina dia sprint" aria-label="Diapositiva 2 de 14: El Sprint 3">
+  <p class="secc"><span>Sprint 3</span></p>
+  <h2>La meta: entregar una versión verificada y desplegada</h2>
+  <ol class="hitos">
+    <li style="--d:0.80s"><strong>26 de octubre</strong>Empieza el sprint</li>
+    <li style="--d:1.12s"><strong>22 de noviembre</strong>Cierra el sprint</li>
+    <li style="--d:1.44s"><strong>29 de noviembre</strong>La versión 1.0.0 llega al servidor con la entrega automática</li>
+    <li style="--d:1.76s"><strong>4 de diciembre</strong>El servidor corre la versión 1.1.2</li>
+  </ol>
+  <div class="meta" style="--d:2.30s">
+    <p><strong>Historias del sprint:</strong> HU-01, HU-04, HU-05 y HU-07.</p>
+    <p>Además: proteger el registro y las reservas contra bots, mantener los saldos bajo 200 ms y reunir la evidencia de calidad que pide la guía.</p>
+  </div>
+</section>
+
+<section class="lamina dia incremento" aria-label="Diapositiva 3 de 14: El incremento">
+  <p class="secc"><span>Incremento</span></p>
+  <h2>Ocho cambios terminados y dos pendientes anotados</h2>
+  <ul class="hechos">
+    <li style="--d:0.80s">Captcha en el registro y en las reservas sin cuenta <small>PR 189 y 190</small></li>
+    <li style="--d:0.95s">Cola de correo segura con varias instancias <small>PR 189</small></li>
+    <li style="--d:1.10s">Saldos del historial por bloques, con índices <small>PR 192</small></li>
+    <li style="--d:1.25s">SMTP de Hostinger y purga de correos de reservas <small>PR 193</small></li>
+    <li style="--d:1.40s">Cola sin conexión aislada por usuario <small>PR 194</small></li>
+    <li style="--d:1.55s">Versión en /api/salud, JUnit y entrega con aprobación <small>PR 197</small></li>
+    <li style="--d:1.70s">Ajustes visuales y caché de imágenes Docker <small>PR 201 a 205</small></li>
+    <li style="--d:1.85s">Diagramas, ADR-0026, carga y restauración <small>este avance</small></li>
+  </ul>
+  <div class="libreta">
+    <p><strong>Quedó anotado</strong></p>
+    <ul>
+      <li style="--d:2.40s">Lo que falta de RF-RED-011<small>P-076</small></li>
+      <li style="--d:2.80s">Pantalla para editar presentaciones<small>P-085</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="lamina dia funcionales" aria-label="Diapositiva 4 de 14: Pruebas funcionales">
+  <p class="secc"><span>Pruebas funcionales</span></p>
+  <h2>Ninguna suite falló al cerrar la versión 1.0.0</h2>
+  <div class="marcas cuatro">
+    <p style="--d:0.80s"><b>104</b>unitarias<br>de la API</p>
+    <p style="--d:1.10s"><b>116</b>unitarias del<br>motor compartido</p>
+    <p style="--d:1.40s"><b>1258</b>de la web,<br>con axe</p>
+    <p style="--d:1.70s"><b>567</b>de integración<br>con PostgreSQL</p>
+  </div>
+  <div class="alcance">
+    <p>Cinco escenarios unitarios, cada uno con un caso válido, uno rechazado y uno de frontera.</p>
+    <p>Recorridos en Chromium móvil: 57 de 57 pasos por rol y 7 de 7 del Donador.</p>
+    <p class="fuente">Run 45965859422 de GitHub Actions; recorridos del 27 de noviembre de 2026</p>
+  </div>
+  <div class="nota">
+    <p><strong>Un caso de integración</strong>20 salidas simultáneas de 1 unidad sobre un saldo de 12: pasan 12 y el saldo queda en 0.</p>
+  </div>
+</section>
+
+<section class="lamina dia rendimiento" aria-label="Diapositiva 5 de 14: Rendimiento">
+  <p class="secc"><span>Pruebas no funcionales</span></p>
+  <h2>La API atiende hasta 900 peticiones por segundo</h2>
+  <figure class="codo">
+    <img src="@codo" width="1200" height="458" alt="Gráfico del codo: la latencia se mantiene baja hasta 900 peticiones por segundo y salta a partir de 1000; el rendimiento logrado se estanca cerca de 950">
+    <figcaption class="aclara">Compose local con la versión 1.0.0 y k6, en 11 escalones de 50 a 1300 peticiones por segundo. El p95 alto del primer escalón es el arranque en frío.</figcaption>
+  </figure>
+  <div class="lecturas">
+    <p style="--d:1.40s"><b>3 a 23 ms</b>p95 hasta 900 peticiones por segundo</p>
+    <p style="--d:1.90s"><b>2,4 s</b>p95 desde 1000, sin errores HTTP</p>
+    <p style="--d:2.40s"><b>~120 %</b>de CPU en la API: el cuello está en Node</p>
+  </div>
+</section>
+
+<section class="lamina gris fiabilidad" aria-label="Diapositiva 6 de 14: Fiabilidad y seguridad">
+  <p class="secc"><span>Pruebas no funcionales</span></p>
+  <h2>Restauramos un respaldo y los datos quedaron iguales</h2>
+  <div class="dos">
+    <div>
+      <h3>Respaldo y restauración</h3>
+      <p class="cifra" style="--d:0.90s"><b>0,35 s</b> respaldo de 915 KB</p>
+      <p class="cifra" style="--d:1.20s"><b>0,89 s</b> restauración sin errores</p>
+      <p class="cifra" style="--d:1.50s"><b>6 de 6</b> métricas iguales</p>
+      <p class="extra">Tras restaurar, la API sigue sin poder cambiar la bitácora: al intentar UPDATE recibe «permission denied».</p>
+    </div>
+    <div>
+      <h3>Límite de intentos</h3>
+      <p class="cifra" style="--d:2.00s"><b>902</b> de 2703 peticiones rechazadas</p>
+      <p class="extra">Las 902 recibieron 429: venían a 120 peticiones por segundo desde una sola IP. Repartidas entre 1000 clientes, ninguna.</p>
+      <p class="extra">El sexto inicio de sesión en un minuto también recibe 429.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lamina dia usabilidad" aria-label="Diapositiva 7 de 14: Usabilidad">
+  <p class="secc"><span>Pruebas no funcionales</span></p>
+  <h2>Siete agentes de IA completaron las 25 tareas</h2>
+  <p class="bajada">No hubo personas (P-099): cada agente vio solo la pantalla, sin conocer Acopio.</p>
+  <div class="perfiles">
+    <h3>En el portal</h3>
+    <p>Una mujer de 62 años, un voluntario de 20 y una donante escéptica de 40 buscaron necesidades, prepararon donaciones y reservaron turnos.</p>
+    <h3>En la consola</h3>
+    <p>Un Operador, una Receptora, un Auditor y un Administrador hicieron las tareas de su rol con las cuentas de demostración.</p>
+  </div>
+  <div class="libreta">
+    <p><strong>Lo que encontraron</strong><br>Anotado en P-100</p>
+    <ul>
+      <li style="--d:1.60s">Acopios «cerrado ahora» sin horario</li>
+      <li style="--d:2.00s">Botones desactivados sin motivo</li>
+      <li style="--d:2.40s">Toque solo sobre el texto</li>
+      <li style="--d:2.80s">«No se pudo conciliar» al rechazar</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lamina noche entrega" aria-label="Diapositiva 8 de 14: Integración y entrega continuas">
+  <p class="secc"><span>CI/CD</span></p>
+  <h2>Una etiqueta dispara la entrega, y Joseph la aprueba</h2>
+  <ol class="tubo">
+    <li style="--d:0.80s"><strong>Etiqueta</strong>vX.Y.Z, igual a la versión de la API</li>
+    <li style="--d:1.00s"><strong>Verificar</strong>lint, tipos, unitarias e integración</li>
+    <li style="--d:1.20s"><strong>Construir</strong>las imágenes de la API y la web</li>
+    <li style="--d:1.40s"><strong>Aprobar</strong>Joseph, en el entorno produccion</li>
+    <li style="--d:1.60s"><strong>Desplegar</strong>Dokploy levanta la rama produccion</li>
+    <li style="--d:1.80s"><strong>Comprobar</strong>/api/salud responde la versión</li>
+  </ol>
+  <div class="cifras-envio">
+    <p class="cifra" style="--d:2.30s"><b>2 min 19 s</b> por despliegue</p>
+    <p>Antes eran 4 min 23 s; la caché de Docker y una imagen más liviana lo bajaron en la 1.1.1.</p>
+    <p>La 1.0.0 pasó en el intento 8: Cloudflare bloqueaba a GitHub Actions.</p>
+  </div>
+  <figure class="envio">
+    <img src="@entrega" width="790" height="398" alt="Run de entrega.yml en GitHub Actions para la v1.0.0, commit 78218ca: verificar, identificar la versión, desplegar y comprobar, todos en verde">
+  </figure>
+</section>
+
+<section class="lamina dia componentes" aria-label="Diapositiva 9 de 14: Componentes y ADR">
+  <p class="secc"><span>Arquitectura</span></p>
+  <h2>Cada servicio externo entra por una interfaz</h2>
+  <div class="adr">
+    <h3>Decisión (ADR-0026)</h3>
+    <p>Identidad, almacenamiento, geocodificación, RedAcopio y ubicaciones se usan por una interfaz inyectada. Ningún módulo importa un SDK externo.</p>
+    <h3>Descartado</h3>
+    <p>Llamar a los SDK con condiciones por entorno, o microservicios (ADR-0008).</p>
+    <h3>Lo que ganamos</h3>
+    <p>Pruebas sin red; cambiar de proveedor de identidad es cambiar AUTH_PROVEEDOR.</p>
+    <h3>Lo que cuesta</h3>
+    <p>Un registro que falta falla al arrancar, no al compilar.</p>
+  </div>
+  <figure class="diagrama">
+    <img src="@componentes" width="960" height="631" alt="Vista de componentes y conectores: los módulos de la API, sus interfaces ofrecidas y requeridas y los sistemas externos">
+  </figure>
+</section>
+
+<section class="lamina dia despliegue" aria-label="Diapositiva 10 de 14: Despliegue">
+  <p class="secc"><span>Despliegue</span></p>
+  <h2>La 1.1.2 corre en un VPS con Docker y Dokploy</h2>
+  <div class="adr angosta">
+    <h3>Dirección</h3>
+    <p>acopio.josephqaz.dev, con una cuenta de demostración por rol.</p>
+    <h3>Lo que se expone</h3>
+    <p>Solo Traefik, por el puerto 443. La base, Garage y la API no publican puertos.</p>
+    <h3>Datos</h3>
+    <p>Volúmenes de PostgreSQL y Garage, con respaldo diario.</p>
+    <h3>Volver atrás</h3>
+    <p>Correr la entrega sobre la etiqueta anterior.</p>
+    <p class="aclara">El diagrama nombra la 1.0.0; hasta la 1.1.2 no cambiaron contenedores ni red.</p>
+  </div>
+  <figure class="diagrama">
+    <img src="@despliegue" width="1060" height="601" alt="Diagrama de despliegue: el navegador entra por HTTPS 443 a Traefik en el VPS, que lleva a los contenedores web, api, db y storage en una red interna, con servicios externos debajo">
+  </figure>
+</section>
+
+<section class="lamina dia review" aria-label="Diapositiva 11 de 14: Sprint Review">
+  <p class="secc"><span>Sprint Review</span></p>
+  <h2>Las cuatro historias se cumplieron en el servidor</h2>
+  <div class="abanico">
+    <figure data-p="1">
+      <figcaption><strong>HU-01</strong>Ficha de RedAcopio</figcaption>
+      <div class="tel"><img class="img" src="@hu01" width="240" height="427" alt="Ficha de un punto de RedAcopio con su fuente, su enlace y su antigüedad"></div>
+    </figure>
+    <figure data-p="2">
+      <figcaption><strong>HU-07</strong>Donación con folio</figcaption>
+      <div class="tel"><img class="img" src="@hu07-seguimiento" width="240" height="427" alt="Seguimiento del folio ACO-2026-DEMB2, ya conciliado"></div>
+    </figure>
+    <figure data-p="3">
+      <figcaption><strong>HU-05</strong>Dato viejo avisado</figcaption>
+      <div class="tel"><img class="img" src="@hu05" width="240" height="427" alt="Inventario con el aviso de más de 6 horas sin movimientos"></div>
+    </figure>
+    <figure data-p="4">
+      <figcaption><strong>HU-04</strong>Entrada sin frenar</figcaption>
+      <div class="tel"><img class="img" src="@hu04" width="240" height="427" alt="Entrada rápida del Operador"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="lamina gris cierre-sprint" aria-label="Diapositiva 12 de 14: Daily y retrospectiva">
+  <p class="secc"><span>Daily y retrospectiva</span></p>
+  <h2>Lo que nos llevamos del sprint</h2>
+  <div class="diario">
+    <div>
+      <h3>Daily de Joseph</h3>
+      <dl>
+        <dt>Terminé</dt><dd>El correo de pruebas, consultas más rápidas y la protección contra bots y abuso de intentos.</dd>
+        <dt>Haré</dt><dd>Agentes que revisen la plataforma buscando errores.</dd>
+        <dt>Me frena</dt><dd>No hay personas disponibles para probar la aplicación.</dd>
+      </dl>
+      <p class="aclara">Daily y retrospectiva con los aportes de Joseph; el resto del equipo no los complementó.</p>
+    </div>
+    <div>
+      <h3>Retrospectiva</h3>
+      <dl>
+        <dt>Funcionó</dt><dd>La prueba de carga con k6 y sus gráficas.</dd>
+        <dt>Costó</dt><dd>Pasar de desplegar directo en Dokploy a desplegar desde GitHub.</dd>
+        <dt>Aprendimos</dt><dd>A leer un codo y a usar las pruebas de integración como filtro: atraparon 2 errores entre la 1.0.0 y la 1.1.0.</dd>
+        <dt>Haremos</dt><dd>Prueba de carga desde el primer producto mínimo, y respaldos automáticos.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="lamina dia cierre" aria-label="Diapositiva 13 de 14: Cierre del proyecto">
+  <p class="secc"><span>Cierre del proyecto</span></p>
+  <h2>Acopio queda desplegada, probada y documentada</h2>
+  <div class="tres cierre">
+    <figure style="--d:0.80s">
+      <div class="recorte" style="background-image:var(--c-aprobar);background-position:50% 100%"></div>
+      <figcaption>El sistema sugiere traslados y una persona los aprueba.</figcaption>
+    </figure>
+    <figure style="--d:1.50s">
+      <div class="recorte" style="background-image:url(@hu07-seguimiento);background-position:50% 50%"></div>
+      <figcaption>Cada donación se sigue por su folio hasta conciliarla.</figcaption>
+    </figure>
+    <figure style="--d:2.20s">
+      <div class="recorte salud"><p>acopio.josephqaz.dev/api/salud</p><code>{"estado":"ok","base":"ok",<br>"version":"1.1.2"}</code></div>
+      <figcaption>Cada versión se verifica, se aprueba y se comprueba en el servidor.</figcaption>
+    </figure>
+  </div>
+  <p class="sigue" style="--d:2.90s"><strong>Lo que sigue:</strong> probar con personas reales (P-099), corregir los hallazgos de usabilidad (P-100) y hacer una prueba de campo con organizaciones humanitarias.</p>
+</section>
+
+<section class="lamina noche gracias" aria-label="Diapositiva 14 de 14: Gracias">
+  <h2>Gracias</h2>
+  <div>
+    <p class="secc"><span>Para revisar</span></p>
+    <ul>
+      <li>La aplicación: <a href="https://acopio.josephqaz.dev">acopio.josephqaz.dev</a>. Las contraseñas de las cuentas de demostración van por el chat del curso.</li>
+      <li>La evidencia del sprint, en el repositorio:<br><span class="ruta">docs/entregas/avance-6-sprint-3/</span></li>
+      <li>Los casos de prueba por rol:<br><span class="ruta">docs/06-operacion/escenarios-por-rol.md</span></li>
+    </ul>
+    <p class="datos">Equipo Acopio. (2026). Avance 6: Sprint 3. ETITC.</p>
+  </div>
+</section>
+
+<script type="application/json" id="guion">[
+  {"tema": "noche", "pose": "saluda", "globo": "¡Hola otra vez! Soy Copi. Hoy cerramos el viaje de Acopio."},
+  {"tema": "dia", "pose": "senala", "globo": "El sprint duró cuatro semanas y terminó en el servidor."},
+  {"tema": "dia", "pose": "tabla", "globo": "Lo pendiente quedó anotado con su número."},
+  {"tema": "dia", "pose": "lupa", "globo": "Estas suites corren en cada pull request."},
+  {"tema": "dia", "pose": "senala", "globo": "Hasta 900 por segundo, la curva casi no se mueve."},
+  {"tema": "gris", "pose": "piensa", "globo": "Restauramos la copia en una base vacía y comparamos las cifras."},
+  {"tema": "dia", "pose": "lupa", "globo": "Los agentes solo veían la pantalla, como alguien que llega nuevo."},
+  {"tema": "noche", "pose": "senala", "globo": "Nada llega al servidor sin la aprobación de Joseph."},
+  {"tema": "dia", "pose": "tabla", "globo": "En las pruebas, los servicios externos se cambian por falsos."},
+  {"tema": "dia", "pose": "senala", "globo": "Desde Internet solo se entra por el puerto 443."},
+  {"tema": "dia", "pose": "senala", "globo": ["La ficha de RedAcopio muestra su fuente y su antigüedad.", "Con el folio, el Donador sigue su donación hasta conciliarla.", "Tras seis horas sin movimientos, el inventario avisa.", "Cada persona tiene su propia cola sin conexión."]},
+  {"tema": "gris", "pose": "piensa", "globo": "Lo aprendido va al siguiente proyecto."},
+  {"tema": "dia", "pose": "levanta", "globo": "¡Próxima parada: probar con personas reales!"},
+  {"tema": "noche", "pose": "saluda", "globo": "¡Gracias por acompañarme hasta el final!"}
+]</script>
