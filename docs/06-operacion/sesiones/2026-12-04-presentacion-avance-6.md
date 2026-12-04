@@ -29,6 +29,10 @@ Quedó una de 14 láminas en
   una imagen que no declara o si aparece una raya larga o media en el texto.
 - Las cifras salen del [informe del Avance 6](../../entregas/avance-6-sprint-3/avance-06-sprint3.md)
   y de su carpeta de evidencia; ninguna es nueva.
+- A pedido de Joseph, todos los textos de las láminas y de Copi pasaron por humanizer. Además de
+  pulir la redacción, se corrigieron dos datos: un hallazgo de usabilidad dice ahora que los
+  botones inactivos no indican qué falta, y la lámina 8 ya no confunde los reintentos de la
+  comprobación con las dos entregas de la 1.0.0 que fallaron por Cloudflare.
 - Índices al día: [entregas](../../entregas/README.md), fila 19 del
   [plan de acción](../../05-planes/plan-de-accion.md) y este informe.
 

@@ -26,7 +26,7 @@ escribe src="@nombre" o url(@nombre) y se declara en IMAGENES del script. -->
 .lecturas b{display:block;font-size:64px;letter-spacing:-2px;line-height:1.05;color:var(--container)}
 .dos{display:flex;gap:110px;margin-top:40px}.dos>div{width:800px}.dos .cifra{margin-bottom:6px}.dos .cifra b{font-size:80px}
 .dos p.extra{margin-top:12px;font-size:29px}
-.usabilidad .bajada{width:1040px}.usabilidad .libreta{top:330px}.usabilidad .libreta li{font-size:29px;padding:9px 0 9px 58px}.usabilidad .libreta li::before{top:13px}
+.usabilidad .bajada{width:1040px}.usabilidad .libreta{top:290px}.usabilidad .libreta li{font-size:29px;padding:9px 0 9px 58px}.usabilidad .libreta li::before{top:13px}
 .perfiles{margin-top:34px;width:980px}.perfiles h3{margin-top:22px;margin-bottom:4px}.perfiles p{font-size:30px}
 .envio{position:absolute;left:1010px;top:490px;margin:0}.envio img{display:block;border:4px solid var(--carton);border-radius:10px}
 .cifras-envio{position:absolute;left:112px;top:490px;width:840px}.cifras-envio p{margin-bottom:16px;font-size:29px}.cifras-envio .cifra b{font-size:80px}
@@ -67,7 +67,7 @@ escribe src="@nombre" o url(@nombre) y se declara en IMAGENES del script. -->
   </ol>
   <div class="meta" style="--d:2.30s">
     <p><strong>Historias del sprint:</strong> HU-01, HU-04, HU-05 y HU-07.</p>
-    <p>Además: proteger el registro y las reservas contra bots, mantener los saldos bajo 200 ms y reunir la evidencia de calidad que pide la guía.</p>
+    <p>La meta también pedía proteger el registro y las reservas contra bots, mantener los saldos bajo 200 ms y reunir la evidencia de calidad de la guía.</p>
   </div>
 </section>
 
@@ -140,7 +140,7 @@ escribe src="@nombre" o url(@nombre) y se declara en IMAGENES del script. -->
     <div>
       <h3>Límite de intentos</h3>
       <p class="cifra" style="--d:2.00s"><b>902</b> de 2703 peticiones rechazadas</p>
-      <p class="extra">Las 902 recibieron 429: venían a 120 peticiones por segundo desde una sola IP. Repartidas entre 1000 clientes, ninguna.</p>
+      <p class="extra">Las 902 recibieron 429: venían a 120 peticiones por segundo desde una sola IP. Con la misma carga repartida entre 1000 clientes no hubo rechazos.</p>
       <p class="extra">El sexto inicio de sesión en un minuto también recibe 429.</p>
     </div>
   </div>
@@ -160,8 +160,8 @@ escribe src="@nombre" o url(@nombre) y se declara en IMAGENES del script. -->
     <p><strong>Lo que encontraron</strong><br>Anotado en P-100</p>
     <ul>
       <li style="--d:1.60s">Acopios «cerrado ahora» sin horario</li>
-      <li style="--d:2.00s">Botones desactivados sin motivo</li>
-      <li style="--d:2.40s">Toque solo sobre el texto</li>
+      <li style="--d:2.00s">Botones inactivos sin decir qué falta</li>
+      <li style="--d:2.40s">Hay que tocar justo el texto</li>
       <li style="--d:2.80s">«No se pudo conciliar» al rechazar</li>
     </ul>
   </div>
@@ -181,7 +181,7 @@ escribe src="@nombre" o url(@nombre) y se declara en IMAGENES del script. -->
   <div class="cifras-envio">
     <p class="cifra" style="--d:2.30s"><b>2 min 19 s</b> por despliegue</p>
     <p>Antes eran 4 min 23 s; la caché de Docker y una imagen más liviana lo bajaron en la 1.1.1.</p>
-    <p>La 1.0.0 pasó en el intento 8: Cloudflare bloqueaba a GitHub Actions.</p>
+    <p>Dos entregas de la 1.0.0 fallaron porque Cloudflare bloqueaba a GitHub Actions.</p>
   </div>
   <figure class="envio">
     <img src="@entrega" width="790" height="398" alt="Run de entrega.yml en GitHub Actions para la v1.0.0, commit 78218ca: verificar, identificar la versión, desplegar y comprobar, todos en verde">
@@ -238,11 +238,11 @@ escribe src="@nombre" o url(@nombre) y se declara en IMAGENES del script. -->
       <div class="tel"><img class="img" src="@hu07-seguimiento" width="240" height="427" alt="Seguimiento del folio ACO-2026-DEMB2, ya conciliado"></div>
     </figure>
     <figure data-p="3">
-      <figcaption><strong>HU-05</strong>Dato viejo avisado</figcaption>
+      <figcaption><strong>HU-05</strong>Aviso de dato viejo</figcaption>
       <div class="tel"><img class="img" src="@hu05" width="240" height="427" alt="Inventario con el aviso de más de 6 horas sin movimientos"></div>
     </figure>
     <figure data-p="4">
-      <figcaption><strong>HU-04</strong>Entrada sin frenar</figcaption>
+      <figcaption><strong>HU-04</strong>Registro sin frenar la fila</figcaption>
       <div class="tel"><img class="img" src="@hu04" width="240" height="427" alt="Entrada rápida del Operador"></div>
     </figure>
   </div>
@@ -275,7 +275,7 @@ escribe src="@nombre" o url(@nombre) y se declara en IMAGENES del script. -->
 
 <section class="lamina dia cierre" aria-label="Diapositiva 13 de 14: Cierre del proyecto">
   <p class="secc"><span>Cierre del proyecto</span></p>
-  <h2>Acopio queda desplegada, probada y documentada</h2>
+  <h2>Acopio cierra funcionando en el servidor</h2>
   <div class="tres cierre">
     <figure style="--d:0.80s">
       <div class="recorte" style="background-image:var(--c-aprobar);background-position:50% 100%"></div>
@@ -311,14 +311,14 @@ escribe src="@nombre" o url(@nombre) y se declara en IMAGENES del script. -->
   {"tema": "dia", "pose": "senala", "globo": "El sprint duró cuatro semanas y terminó en el servidor."},
   {"tema": "dia", "pose": "tabla", "globo": "Lo pendiente quedó anotado con su número."},
   {"tema": "dia", "pose": "lupa", "globo": "Estas suites corren en cada pull request."},
-  {"tema": "dia", "pose": "senala", "globo": "Hasta 900 por segundo, la curva casi no se mueve."},
+  {"tema": "dia", "pose": "senala", "globo": "Hasta 900 peticiones por segundo, la latencia casi no cambia."},
   {"tema": "gris", "pose": "piensa", "globo": "Restauramos la copia en una base vacía y comparamos las cifras."},
   {"tema": "dia", "pose": "lupa", "globo": "Los agentes solo veían la pantalla, como alguien que llega nuevo."},
   {"tema": "noche", "pose": "senala", "globo": "Nada llega al servidor sin la aprobación de Joseph."},
   {"tema": "dia", "pose": "tabla", "globo": "En las pruebas, los servicios externos se cambian por falsos."},
   {"tema": "dia", "pose": "senala", "globo": "Desde Internet solo se entra por el puerto 443."},
   {"tema": "dia", "pose": "senala", "globo": ["La ficha de RedAcopio muestra su fuente y su antigüedad.", "Con el folio, el Donador sigue su donación hasta conciliarla.", "Tras seis horas sin movimientos, el inventario avisa.", "Cada persona tiene su propia cola sin conexión."]},
-  {"tema": "gris", "pose": "piensa", "globo": "Lo aprendido va al siguiente proyecto."},
+  {"tema": "gris", "pose": "piensa", "globo": "Esto sale del Daily y de la retrospectiva de Joseph."},
   {"tema": "dia", "pose": "levanta", "globo": "¡Próxima parada: probar con personas reales!"},
   {"tema": "noche", "pose": "saluda", "globo": "¡Gracias por acompañarme hasta el final!"}
 ]</script>
