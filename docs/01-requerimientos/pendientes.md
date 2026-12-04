@@ -3,7 +3,7 @@ title: "Pendientes — bandeja de entrada"
 type: pendientes
 tags: [requerimientos, pendientes]
 estado: vigente
-actualizado: 2026-11-30
+actualizado: 2026-12-03
 ---
 
 # Pendientes — bandeja de entrada
@@ -1284,7 +1284,13 @@ jornada y pasar a Compose las variables de RedAcopio. Validar Hostinger con
 una prueba de conexión y entrega desde el servidor.
 
 **Estado:** ABIERTO. Quedan la auditoría y el tratamiento del correo histórico
-en la base real, y la prueba de entrega desde Dokploy.
+en la base real, y probar la entrega a un buzón real desde el servidor (un
+registro o una reserva con un correo propio). El envío desde Dokploy ya está
+probado: Joseph cargó las variables de Hostinger en el panel y el 2026-12-03
+confirmó los rebotes de los recordatorios a las reservas de la demo. Los
+encabezados del rebote del 30 de noviembre muestran el envío autenticado y
+firmado con DKIM desde el servidor. Los rebotes siguen en
+[P-098](#p-098--los-recordatorios-de-las-reservas-de-la-demo-rebotan-en-hostinger).
 [Plan y criterios de aceptación](../05-planes/2026-11-18-remediacion-main-y-hostinger.md).
 
 ### P-092 · Pasar a las notas lo escrito a mano en los Word de los avances 4 y 5
@@ -1336,6 +1342,25 @@ de la web y tapa los fallos reales.
 **Estado:** ABIERTO. El paso debería contar los chips antes de leerlos (`count()` en vez de
 `textContent()`) y omitirse con un «omite» cuando ninguno tiene jornadas, o el recorrido debería
 crear su propia jornada con cupos.
+
+### P-098 · Los recordatorios de las reservas de la demo rebotan en Hostinger
+
+**Fecha:** 2026-12-03 · **Propuesto por:** Joseph, al recibir los rebotes en el servidor de pruebas
+
+**Qué:** `seed:demo` crea reservas de voluntariado con correos `voluntario<N>@demo.acopio.local`.
+Ese dominio no existe, y la tarea de recordatorios igual les escribe el día antes de cada jornada.
+El 30 de noviembre a las 13:01 UTC, el recordatorio «Mañana: Clasificar ropa donada (demo)» a
+`voluntario2@demo.acopio.local` salió por Hostinger, autenticado como `contacto@josephqaz.dev`
+y firmado con DKIM de `josephqaz.dev`. El relay de MailChannels lo devolvió con
+`554 5.4.4 Host or domain name not found`. El Donador de la demo (`donador1@demo.acopio.local`)
+y las cuentas de los roles (`joseph@acopio.co`…) tampoco tienen buzón; falta ver en
+`correo_saliente` si también les llegó algo.
+
+**Por qué:** cada rebote cuenta contra la reputación del remitente en Hostinger, y un buzón lleno
+de avisos de fallo esconde los errores de entrega que sí importan.
+
+**Estado:** ABIERTO. Hay que decidir entre no encolar correo a los dominios de la demo o crear
+las reservas de la demo sin correo real.
 
 ---
 
