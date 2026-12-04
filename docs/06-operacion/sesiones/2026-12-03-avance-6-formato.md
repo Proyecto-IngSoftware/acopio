@@ -69,6 +69,16 @@ con DKIM. Los rebotes quedaron en
 [P-098](../../01-requerimientos/pendientes.md#p-098--los-recordatorios-de-las-reservas-de-la-demo-rebotan-en-hostinger).
 Se actualizaron P-091, el plan de remediación y la fila 18 del plan de acción, y se cerró el #26.
 
+## Cierre del issue del Sprint 2
+
+El #47 seguía abierto con cuatro casillas. Joseph confirmó que la sustentación del segundo corte
+y la Review del Sprint 2 se hicieron el viernes 30 de octubre, y que el seguimiento de la semana
+12 no se hizo. La retrospectiva ya estaba escrita en el
+[Avance 5](../../entregas/avance-5-sprint-2/avance-05-sprint2.md#retrospectiva), y su acción
+(cargar los puntos de RedAcopio con el importador) se cumplió al cerrarse
+[#49](https://github.com/Proyecto-IngSoftware/acopio/issues/49) el 19 de octubre. Las filas 4 y
+6 del plan de acción quedaron en ✅ y se cerró el #47.
+
 ## Pendiente
 
 - Reunión de seguimiento con su captura, la tabla del Daily y la retrospectiva
