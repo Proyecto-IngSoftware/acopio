@@ -61,8 +61,9 @@ El #26 tenía dos casillas sin marcar, y ninguna seguía siendo trabajo pendient
 resuelto desde el 16 de octubre: la API entrega las imágenes y Garage no se publica (ADR-0017).
 La prueba del SMTP desde Supabase hablaba de la cuenta de Microsoft 365, que dejó de usarse
 cuando el correo pasó a Resend y después a Hostinger. Lo que faltaba era probar Hostinger desde
-el servidor, y Joseph lo confirmó: las variables están cargadas en Dokploy y el buzón recibió los
-rebotes de los recordatorios enviados a las reservas de la demo. Los encabezados de uno de esos
+el servidor. Joseph confirmó el envío: las variables están cargadas en Dokploy y el buzón recibió
+los rebotes de los recordatorios enviados a las reservas de la demo. La entrega a un buzón real
+no se probó y quedó en P-091, que sigue abierto. Los encabezados de uno de esos
 rebotes muestran el envío desde el servidor, autenticado como `contacto@josephqaz.dev` y firmado
 con DKIM. Los rebotes quedaron en
 [P-098](../../01-requerimientos/pendientes.md#p-098--los-recordatorios-de-las-reservas-de-la-demo-rebotan-en-hostinger).

@@ -1283,11 +1283,13 @@ sin conexión al cambiar de sesión, rearmar los recordatorios al mover una
 jornada y pasar a Compose las variables de RedAcopio. Validar Hostinger con
 una prueba de conexión y entrega desde el servidor.
 
-**Estado:** ABIERTO. Queda la auditoría y el tratamiento del correo histórico
-en la base real. La entrega desde Dokploy quedó probada con un rebote del 30 de
-noviembre, que Joseph confirmó el 2026-12-03. Joseph cargó las variables de Hostinger en el panel y el buzón recibió los avisos de
-fallo de los recordatorios enviados a las reservas de la demo. Los encabezados
-muestran el envío autenticado y firmado con DKIM desde el servidor. Los rebotes siguen en
+**Estado:** ABIERTO. Quedan la auditoría y el tratamiento del correo histórico
+en la base real, y probar la entrega a un buzón real desde el servidor (un
+registro o una reserva con un correo propio). El envío desde Dokploy ya está
+probado: Joseph cargó las variables de Hostinger en el panel y el 2026-12-03
+confirmó los rebotes de los recordatorios a las reservas de la demo. Los
+encabezados del rebote del 30 de noviembre muestran el envío autenticado y
+firmado con DKIM desde el servidor. Los rebotes siguen en
 [P-098](#p-098--los-recordatorios-de-las-reservas-de-la-demo-rebotan-en-hostinger).
 [Plan y criterios de aceptación](../05-planes/2026-11-18-remediacion-main-y-hostinger.md).
 
