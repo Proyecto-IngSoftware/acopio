@@ -86,4 +86,5 @@ guion del 3 de diciembre, en local, con tres agentes que hicieron de Marta (62 a
 llevar comida), Santiago (20 años, quiere ser voluntario) y Claudia (40 años, desconfía de las
 colectas). No contestaron el SUS y no entran en el cálculo ni en las tasas. Las filas de las
 personas llevan `tipo` = `persona`. Las columnas del final guardan la ayuda que se necesitó, si
-la persona entendió para qué sirve la página, lo que notó y sus sugerencias.
+la persona entendió para qué sirve la página, lo que notó y sus sugerencias. En las filas de agentes, una celda
+vacía es un dato que no se pidió o una tarea que no se le asignó a ese perfil.
