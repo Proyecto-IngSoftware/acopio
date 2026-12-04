@@ -27,8 +27,8 @@ Cada punto dice quién lo hace y dónde queda.
   [registro.csv](usabilidad/registro.csv). Claude calcula el SUS y completa la tabla de 2b.
 - **Joseph:** en el Project, corregir el filtro de la vista «Sprint 3», que hoy dice
   `sprint:"Sprint 2"`; la API de GitHub no edita vistas. Con el filtro corregido, la captura de
-  esa vista va a `evidencia/tablero.png`. Y las capturas de la versión 1.0.0 en el servidor para
-  la Review.
+  esa vista va a `evidencia/tablero.png`. Y las capturas del servidor para la Review, que hoy
+  sirve la 1.1.1.
 - Al final, `generar-avance-06.py`, `unificar-avances.py` y subir el Word a OneDrive.
 
 ## Qué pide la guía y dónde está
@@ -259,7 +259,7 @@ Compose con la misma versión y de los recorridos de §2a.
 | HU-04 Registrar sin frenar la fila | Sí | La cola sin conexión ya no envía entradas de otro usuario del mismo teléfono (`cola.test.ts`) |
 | HU-01 Saber qué comprar antes de salir | Sí | El criterio 2 se cumple con el importador de RedAcopio: la ficha muestra la fuente, su enlace y su antigüedad. Quedan cuatro casillas de RF-RED-011 que no son de esta historia (P-076) |
 
-Pendiente: capturas de la versión 1.0.0 en el servidor para la Review.
+Pendiente: capturas del servidor para la Review (hoy sirve la versión 1.1.1).
 
 #### Retrospectiva
 

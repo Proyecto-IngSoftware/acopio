@@ -16,7 +16,7 @@ dibujada por Claude. El Word sale ahora en 12 páginas en lugar de 14.
 
 | PR o commit | Qué trae |
 |---|---|
-| PR de la rama `docs/avance-6-formato` | Generador con Arial, encabezados de tabla centrados, filas que pueden partirse entre páginas, figuras que dejan sitio a su título y sin los comentarios de la plantilla. Sale el tablero generado y queda un recuadro para la captura de Joseph. §5 aclara la versión 1.1.1 |
+| PR de la rama `docs/avance-6-formato` | Generador con Arial, encabezados de tabla centrados, filas que pueden partirse entre páginas, figuras que dejan sitio a su título y sin los comentarios de la plantilla. Se quita el tablero generado y queda un recuadro para la captura de Joseph. §5 aclara la versión 1.1.1 |
 
 Antes de regenerar se comparó el Word editado a mano con el último generado, en texto y en
 estilos. Joseph había cambiado tres cosas: la fuente de Normal a Arial, la alineación de todos
