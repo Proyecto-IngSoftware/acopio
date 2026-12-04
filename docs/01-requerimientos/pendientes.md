@@ -1386,7 +1386,8 @@ hace una prueba con personas.
 **Fecha:** 2026-12-04 · **Propuesto por:** los recorridos con agentes de P-099
 
 **Qué:** lo que frenó a los agentes, con quién lo vio. Los nombres son los de los perfiles y las
-cuentas de la demo (Joseph, Alejandra y Michael son agentes, no los integrantes del equipo). El detalle de cada uno está en su fila de
+cuentas de la demo: Joseph, Alejandra y Michael son agentes, no los integrantes del equipo, y Laura
+es el perfil del agente que entró con la cuenta del Administrador. El detalle de cada uno está en su fila de
 [registro.csv](../entregas/avance-6-sprint-3/usabilidad/registro.csv).
 
 - Paso 2 de la donación: «cerrado ahora» sin horario ni aviso de si se puede entregar igual, y el
