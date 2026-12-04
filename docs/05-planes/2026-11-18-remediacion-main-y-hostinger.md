@@ -3,7 +3,7 @@ title: "Plan de remediación de main y cambio de correo a Hostinger"
 type: plan
 tags: [plan, turnos, inventario, correo, operacion]
 estado: vigente
-actualizado: 2026-11-18
+actualizado: 2026-12-03
 ---
 
 # Plan de remediación de main y cambio de correo a Hostinger
@@ -109,6 +109,11 @@ el interruptor.
 4. Registrar los resultados en el seguimiento de [#26](https://github.com/Proyecto-IngSoftware/acopio/issues/26).
    Si falla el cambio, restaurar la última configuración operativa disponible.
    Revisar la cola antes de reintentar mensajes para evitar duplicados.
+
+El 2026-12-03 Joseph confirmó los pasos 2 y 3 en el servidor de pruebas: las variables de
+Hostinger están cargadas en Dokploy y el buzón recibió los avisos de fallo de los recordatorios a
+las reservas de la demo. Esos rebotes quedaron en
+[P-098](../01-requerimientos/pendientes.md#p-098--los-recordatorios-de-las-reservas-de-la-demo-rebotan-en-hostinger).
 
 ## Cierre
 

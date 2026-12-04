@@ -55,6 +55,19 @@ había borrado. El generador ahora quita esas relaciones antes de guardar.
 El informe del 30 de noviembre (`2026-11-30-cierre-sprint-3.md`) enlaza `generar-tablero.mjs`,
 que ya no existe. Se deja así porque cuenta lo que se hizo ese día.
 
+## Cierre del issue de despliegue
+
+El #26 tenía dos casillas sin marcar, y ninguna seguía siendo trabajo pendiente. P-041 estaba
+resuelto desde el 16 de octubre: la API entrega las imágenes y Garage no se publica (ADR-0017).
+La prueba del SMTP desde Supabase hablaba de la cuenta de Microsoft 365, que dejó de usarse
+cuando el correo pasó a Resend y después a Hostinger. Lo que faltaba era probar Hostinger desde
+el servidor, y Joseph lo confirmó: las variables están cargadas en Dokploy y el buzón recibió los
+rebotes de los recordatorios enviados a las reservas de la demo. Los encabezados de uno de esos
+rebotes muestran el envío desde el servidor, autenticado como `contacto@josephqaz.dev` y firmado
+con DKIM. Los rebotes quedaron en
+[P-098](../../01-requerimientos/pendientes.md#p-098--los-recordatorios-de-las-reservas-de-la-demo-rebotan-en-hostinger).
+Se actualizaron P-091, el plan de remediación y la fila 18 del plan de acción, y se cerró el #26.
+
 ## Pendiente
 
 - Reunión de seguimiento con su captura, la tabla del Daily y la retrospectiva
@@ -65,6 +78,8 @@ que ya no existe. Se deja así porque cuenta lo que se hizo ese día.
 - Captura del tablero y capturas de la versión en el servidor para la Review
   ([«Lo que falta» del Avance 6](../../entregas/avance-6-sprint-3/avance-06-sprint3.md#lo-que-falta),
   fila 7 del plan).
+- Que los recordatorios de la demo dejen de rebotar
+  ([P-098](../../01-requerimientos/pendientes.md#p-098--los-recordatorios-de-las-reservas-de-la-demo-rebotan-en-hostinger)).
 
 ## Depende de Joseph
 

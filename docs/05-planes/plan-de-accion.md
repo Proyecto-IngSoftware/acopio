@@ -84,7 +84,7 @@ La pieza E no se recorta porque completa HU-01, que es Must.
 |---|---|---|---|---|
 | 16 | RNF y escenarios de calidad verificados, cada uno con su prueba. Carga local del RNF-05 medida con k6. El 27 de noviembre, rampa hasta 1300 peticiones por segundo con el codo entre 900 y 1000, y restauración del respaldo en una base vacía. Falta la carga contra los recursos del servidor ([P-090](../01-requerimientos/pendientes.md#p-090--validar-la-carga-en-preproducción-aislada)) y la prueba de usabilidad con personas | #25 | 2026-12-03 | 🟡 |
 | 17 | Revisión final del ADR-001 y su matriz de riesgos | #24 | 2026-11-29 | ⬜ |
-| 18 | Despliegue: validar la conexión y entrega de Hostinger desde la API en Dokploy y decidir cómo se lee Garage en producción (P-041). [Plan de remediación](2026-11-18-remediacion-main-y-hostinger.md). Desde el PR 197 el despliegue pasa por `entrega.yml` con aprobación. El 29 de noviembre quedó configurado (environment, rama `produccion`, Cloudflare) y la entrega de `v1.0.0` pasó de punta a punta. Quedan el correo de Hostinger, P-041 y medir en Dokploy la [optimización de las imágenes](../06-operacion/sesiones/2026-11-30-optimizar-imagenes-docker.md) durante la próxima entrega | #26 | 2026-12-01 | 🟡 |
+| 18 | Despliegue: validar la conexión y entrega de Hostinger desde la API en Dokploy y decidir cómo se lee Garage en producción (P-041). [Plan de remediación](2026-11-18-remediacion-main-y-hostinger.md). Desde el PR 197 el despliegue pasa por `entrega.yml` con aprobación. El 29 de noviembre quedó configurado (environment, rama `produccion`, Cloudflare) y la entrega de `v1.0.0` pasó de punta a punta. El 3 de diciembre Joseph confirmó el correo de Hostinger desde Dokploy, y la [optimización de las imágenes](../06-operacion/sesiones/2026-11-30-optimizar-imagenes-docker.md) ya se midió en la entrega de `v1.1.1`. P-041 estaba resuelto desde el 16 de octubre (ADR-0017). Los rebotes de los recordatorios de la demo siguen en [P-098](../01-requerimientos/pendientes.md#p-098--los-recordatorios-de-las-reservas-de-la-demo-rebotan-en-hostinger) | #26 | 2026-12-03 | ✅ |
 | 19 | Congelamiento, recorridos contra el servidor, Word final, ensayo y sustentación final | #52 | 2026-12-06 | ⬜ |
 
 ## Se vigila sin fecha
@@ -118,6 +118,7 @@ Sprint 3.
 
 ## Registro de cambios
 
+- 2026-12-03. Fila 18 cerrada: Joseph confirmó el correo de Hostinger desde Dokploy, P-041 ya estaba resuelto y se cierra #26. Los rebotes de la demo pasan a P-098. [Informe](../06-operacion/sesiones/2026-12-03-avance-6-formato.md)
 - 2026-12-03. Formato del Word del Avance 6 (Arial, figuras y encabezados centrados, 12 páginas) y recuadro para la captura del tablero en lugar de la imagen generada. Fila 7 al día. [Informe](../06-operacion/sesiones/2026-12-03-avance-6-formato.md)
 - 2026-11-30. La fila 18 incluye la optimización de Docker para reducir el tamaño de la imagen de la API y reutilizar las capas al cambiar solo la versión. [Informe](../06-operacion/sesiones/2026-11-30-optimizar-imagenes-docker.md)
 
