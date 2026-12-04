@@ -1284,8 +1284,8 @@ jornada y pasar a Compose las variables de RedAcopio. Validar Hostinger con
 una prueba de conexión y entrega desde el servidor.
 
 **Estado:** ABIERTO. Queda la auditoría y el tratamiento del correo histórico
-en la base real. La entrega desde Dokploy quedó probada el 2026-12-03: Joseph
-cargó las variables de Hostinger en el panel y el buzón recibió los avisos de
+en la base real. La entrega desde Dokploy quedó probada con un rebote del 30 de
+noviembre, que Joseph confirmó el 2026-12-03. Joseph cargó las variables de Hostinger en el panel y el buzón recibió los avisos de
 fallo de los recordatorios enviados a las reservas de la demo. Los encabezados
 muestran el envío autenticado y firmado con DKIM desde el servidor. Los rebotes siguen en
 [P-098](#p-098--los-recordatorios-de-las-reservas-de-la-demo-rebotan-en-hostinger).

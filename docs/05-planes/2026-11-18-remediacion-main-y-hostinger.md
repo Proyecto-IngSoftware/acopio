@@ -110,9 +110,10 @@ el interruptor.
    Si falla el cambio, restaurar la última configuración operativa disponible.
    Revisar la cola antes de reintentar mensajes para evitar duplicados.
 
-El 2026-12-03 Joseph confirmó los pasos 2 y 3 en el servidor de pruebas: las variables de
-Hostinger están cargadas en Dokploy y el buzón recibió los avisos de fallo de los recordatorios a
-las reservas de la demo. Esos rebotes quedaron en
+El 2026-12-03 Joseph confirmó que las variables de Hostinger están cargadas en Dokploy y que
+la entrega funciona: el buzón recibió los avisos de fallo de los recordatorios a
+las reservas de la demo. No consta que se revisaran el DNS y la cuota ni que se corriera
+`verify()`, pero un rebote autenticado y firmado con DKIM prueba el envío. Esos rebotes quedaron en
 [P-098](../01-requerimientos/pendientes.md#p-098--los-recordatorios-de-las-reservas-de-la-demo-rebotan-en-hostinger).
 
 ## Cierre
