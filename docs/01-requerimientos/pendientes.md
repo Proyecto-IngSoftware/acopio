@@ -1371,7 +1371,8 @@ las reservas de la demo sin correo real.
 sin conocimiento previo de Acopio, con perfiles distintos, que recorren la plataforma y sugieren
 cambios. Si ellos entienden qué hace la plataforma y completan el proceso, cualquier persona puede.
 
-**Por qué:** antes de la entrega del 4 de diciembre no hubo personas disponibles para la prueba.
+**Por qué:** según Joseph, si un agente que no sabe nada de la aplicación entiende qué hace la
+plataforma y completa el proceso, cualquier persona puede.
 
 **Consecuencias:** la guía pide usuarios reales, así que la 2b lo dice y queda en 🟡. No hay SUS,
 porque los agentes no contestan un cuestionario de satisfacción. El guion se conserva para una
