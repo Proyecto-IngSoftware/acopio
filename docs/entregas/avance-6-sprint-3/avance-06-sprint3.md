@@ -3,7 +3,7 @@ title: "Avance 6 · Sprint 3: pruebas, entrega y despliegue"
 type: entrega
 tags: [entrega, is1, sprint-3]
 estado: borrador
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # Avance 6 · Sprint 3: pruebas, entrega y despliegue
@@ -22,9 +22,6 @@ Cada punto dice quién lo hace y dónde queda.
 - **Joseph y el equipo:** reunión de seguimiento antes del 4 de diciembre. Se llena la tabla de
   3b con lo que diga cada uno y se guarda la captura en `evidencia/seguimiento.png`. En la misma
   reunión se ajusta la retrospectiva.
-- **Joseph:** prueba de usabilidad con 3 a 5 personas según el
-  [guion](usabilidad/guion-de-usabilidad.md), con las respuestas en
-  [registro.csv](usabilidad/registro.csv). Claude calcula el SUS y completa la tabla de 2b.
 - **Joseph:** en el Project, corregir el filtro de la vista «Sprint 3», que hoy dice
   `sprint:"Sprint 2"`; la API de GitHub no edita vistas. Con el filtro corregido, la captura de
   esa vista va a `evidencia/tablero.png`. Y las capturas del servidor para la Review, que hoy
@@ -42,7 +39,7 @@ Cada punto dice quién lo hace y dónde queda.
 | 2a. Recorrido completo de una funcionalidad | ✅ | §2a, recorridos de Playwright |
 | 2b. Rendimiento con prueba de carga y gráfico del codo | ✅ | §2b, `evidencia/carga/` |
 | 2b. Seguridad o fiabilidad | ✅ | §2b, `evidencia/restauracion/` |
-| 2b. Usabilidad con usuarios reales | ❌ | §2b; pendiente la sesión con personas |
+| 2b. Usabilidad con usuarios reales | 🟡 | §2b; evaluada con siete agentes de IA y no con personas (P-099) |
 | 2c. CI/CD con verificación, evidencia, versión, despliegue manual y comprobación | ✅ | §2c, con la captura del run |
 | 3a. Sprint Planning con captura del tablero | 🟡 | §3a; falta la captura del Project |
 | 3b. Daily Scrum con evidencia | ❌ | §3b; pendiente la reunión |
@@ -168,17 +165,40 @@ peticiones por segundo desde una sola IP, 902 de 2703 respondieron 429. Repartid
 clientes, ninguna. La prueba de integración `autenticacion.int.test.ts` cubre el caso del inicio
 de sesión: el sexto intento en un minuto recibe 429.
 
-**Usabilidad con personas.**
+**Usabilidad con agentes de IA.**
+
+La guía pide usuarios reales. Joseph decidió evaluar la usabilidad con agentes de IA
+([P-099](../../01-requerimientos/pendientes.md#p-099--la-usabilidad-del-avance-6-se-evalúa-con-agentes-de-ia)):
+siete agentes sin conocimiento previo de Acopio, cada uno con un perfil distinto, recorrieron la
+plataforma como lo haría esa persona. Si alguien que no sabe nada de la aplicación puede hacer el
+proceso completo, cualquier persona puede. No hay SUS, porque los agentes no contestan un
+cuestionario de satisfacción.
 
 | Elemento | Contenido |
 |---|---|
-| Atributo y riesgo | Usabilidad del portal y del flujo del Donador. Riesgo: que alguien que quiere ayudar no encuentre qué se necesita o abandone la donación. |
-| Condiciones | Servidor de pruebas, teléfono de cada persona, datos de la demo. De 3 a 5 personas que no conocen Acopio. |
-| Procedimiento | Cuatro tareas sin ayuda (encontrar una necesidad, preparar una donación, seguirla y reservar un turno) y el cuestionario SUS. [Guion](usabilidad/guion-de-usabilidad.md). |
-| Resultado | Pendiente. |
-| Evidencia | `usabilidad/registro.csv` y la foto o captura de una sesión. |
+| Atributo y riesgo | Usabilidad del portal, del flujo del Donador y de la consola de cada rol. Riesgo: que alguien que quiere ayudar no encuentre qué se necesita o abandone la donación, o que quien opera un acopio no sepa registrar lo que llega. |
+| Condiciones | API 1.0.0 en el Compose local, con la web en modo de desarrollo y los datos de `seed:demo`, pantalla de teléfono de 360 × 640, 3 y 4 de diciembre. Un agente a la vez, sin ver el código ni la API, solo la pantalla. |
+| Procedimiento | Portal: Marta (62 años, quiere llevar comida), Santiago (20 años, voluntario) y Claudia (40 años, desconfía de las colectas) hicieron las tareas del [guion](usabilidad/guion-de-usabilidad.md): encontrar una necesidad, preparar una donación, seguirla y reservar un turno. Consola: cuatro agentes entraron con las cuentas de la demo de cada rol y hicieron cuatro tareas de su rol: Joseph (Operador), Alejandra (Receptora), Michael (Auditor) y Laura (Administradora). Joseph, Alejandra y Michael son los nombres de esas cuentas, y Laura es el perfil que se le dio al agente que entró con la cuenta del Administrador; ningún integrante del equipo participó ni opinó. Si un agente se trababa, paraba y preguntaba. |
+| Resultado | Los siete entendieron para qué sirve la plataforma y terminaron sus 25 tareas. Solo una necesitó ayuda: la base local no tenía jornadas futuras y Santiago no tenía turno que reservar; con jornadas publicadas terminó solo. |
+| Evidencia | `usabilidad/registro.csv`, una fila por agente con lo que notó, sus errores, la ayuda que necesitó y sus sugerencias. |
 
-Pendiente: correr la prueba de usabilidad con personas y completar el resultado con el SUS.
+Los hallazgos que más se repitieron:
+
+- En el paso 2 de la donación, cada acopio dice «cerrado ahora» sin horario ni aviso de si se
+  puede entregar igual, y el acopio viene elegido sin que la persona lo toque (Marta y Claudia).
+- Los botones que se activan al completar un formulario quedan grises sin decir qué falta:
+  «Reservar», «Rechazar comprobante» y «Marcar 0 como resueltas» (Santiago, Michael, Alejandra).
+- Varios interruptores y opciones solo responden al tocar su texto, no el control: «No recibir»,
+  «Ya se resolvió» y la vista «Lista» (Joseph, Alejandra, Santiago).
+- Las acciones de la consola no confirman: registrar una entrada deja la cantidad en 0 y aprobar
+  un traslado no dice dónde queda la remisión (Joseph, Laura).
+- Un comprobante rechazado dice «No se pudo conciliar», y el Auditor creyó que el rechazo había
+  fallado (Michael).
+- «Verificada por el equipo de Acopio» no dice quién verificó ni qué se revisó (Claudia).
+
+Los hallazgos quedan en
+[P-100](../../01-requerimientos/pendientes.md#p-100--hallazgos-de-usabilidad-de-los-recorridos-con-agentes),
+para corregirlos.
 
 ### 2c. Flujo de CI/CD
 
@@ -249,8 +269,9 @@ captura de la videollamada o una foto de la reunión.
 
 ### 3c. Sprint Review y retrospectiva
 
-La Review se hace contra la versión 1.0.0. Hasta que esté desplegada, la evidencia viene del
-Compose con la misma versión y de los recorridos de §2a.
+La Review se hace contra la versión 1.0.0, que se desplegó en el servidor de pruebas el 29 de
+noviembre con `entrega.yml` (§2c). La evidencia son los recorridos de §2a y las capturas del
+servidor.
 
 | Historia | ¿Se cumplió? | Criterios pendientes, ajustes u observaciones |
 |---|---|---|
@@ -274,7 +295,8 @@ eso se corrigió antes de sacar conclusiones.
 **¿Qué dificultó el desarrollo, las pruebas o la entrega?** La Planning y la Review del sprint
 no se hicieron a tiempo, y el registro hubo que reconstruirlo al final. Durante casi todo el
 semestre el despliegue dependió de que alguien entrara al panel de Dokploy, sin una versión que
-dijera qué estaba corriendo. Y la prueba con usuarios reales quedó para la última semana.
+dijera qué estaba corriendo. Y la prueba de usabilidad se hizo con agentes de IA y no con
+personas.
 
 **¿Qué aprendimos?** Que una versión visible desde afuera (`/api/salud`) vuelve comprobable el
 despliegue, y que un respaldo solo cuenta cuando se ha restaurado alguna vez. También que el

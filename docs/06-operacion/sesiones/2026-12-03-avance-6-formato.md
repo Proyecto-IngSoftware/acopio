@@ -3,7 +3,7 @@ title: "Sesión 2026-12-03 · Formato del Word del Avance 6"
 type: informe
 tags: [operacion, sesion, entrega]
 estado: vigente
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # Sesión 2026-12-03 · Formato del Word del Avance 6
@@ -93,13 +93,33 @@ Para que el navegador de Playwright arrancara hubo que instalar Google Chrome. E
 Playwright no acepta Kali, así que Joseph instaló el `.deb` oficial con apt. La contraseña de la
 demo en local es la de desarrollo, no la del `.env`.
 
+## Usabilidad con agentes de IA
+
+El 4 de diciembre Joseph decidió que la usabilidad del Avance 6 se evalúa con agentes de IA y no
+con personas (P-099). A los tres recorridos del portal se sumaron cuatro de la consola, uno por
+rol: Operador, Receptora, Auditor y Administradora. Los siete terminaron sus 25 tareas y solo
+Santiago necesitó ayuda, por falta de jornadas en la base local. El Avance 6 cuenta el resultado
+en la 2b, y los hallazgos quedaron en
+[P-100](../../01-requerimientos/pendientes.md#p-100--hallazgos-de-usabilidad-de-los-recorridos-con-agentes).
+La 3c ya no dice que la 1.0.0 esté por desplegarse.
+
+Un hallazgo parecía un error y no lo es: después de rechazar ACO-2026-DEMA3, la consola decía «No
+se pudo conciliar». En la base el comprobante quedó `RECHAZADO`; es el nombre que la web le da a
+ese estado (`apps/web/src/api/donaciones.ts:19`).
+
+Los recorridos dejaron datos en la base local: dos donaciones preparadas, una recibida, una
+conciliada y una rechazada, una reserva cancelada, el agua en «no recibir» en Chapinero, un
+reporte de falta resuelto en San Agustín, la invitación de Paula Prueba, un traslado aprobado y
+la jornada «Clasificación de ropa» del 5 de diciembre en Kennedy.
+
 ## Pendiente
 
 - Reunión de seguimiento con su captura, la tabla del Daily y la retrospectiva
   ([#51](https://github.com/Proyecto-IngSoftware/acopio/issues/51), fila 11 del
   [plan de acción](../../05-planes/plan-de-accion.md)).
-- Prueba de usabilidad con 3 a 5 personas; `usabilidad/registro.csv` sigue vacío
-  ([#25](https://github.com/Proyecto-IngSoftware/acopio/issues/25), fila 16 del plan).
+- Corregir los hallazgos de usabilidad de los recorridos con agentes
+  ([P-100](../../01-requerimientos/pendientes.md#p-100--hallazgos-de-usabilidad-de-los-recorridos-con-agentes),
+  [#25](https://github.com/Proyecto-IngSoftware/acopio/issues/25), fila 16 del plan).
 - Captura del tablero y capturas de la versión en el servidor para la Review
   ([«Lo que falta» del Avance 6](../../entregas/avance-6-sprint-3/avance-06-sprint3.md#lo-que-falta),
   fila 7 del plan).

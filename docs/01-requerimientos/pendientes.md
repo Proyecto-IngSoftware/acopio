@@ -3,7 +3,7 @@ title: "Pendientes — bandeja de entrada"
 type: pendientes
 tags: [requerimientos, pendientes]
 estado: vigente
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # Pendientes — bandeja de entrada
@@ -1361,6 +1361,66 @@ de avisos de fallo esconde los errores de entrega que sí importan.
 
 **Estado:** ABIERTO. Hay que decidir entre no encolar correo a los dominios de la demo o crear
 las reservas de la demo sin correo real.
+
+### P-099 · La usabilidad del Avance 6 se evalúa con agentes de IA
+
+**Fecha:** 2026-12-04 · **Propuesto por:** Joseph
+
+**Qué:** la 2b del Avance 6 no se hace con 3 a 5 personas, como decía el
+[guion](../entregas/avance-6-sprint-3/usabilidad/guion-de-usabilidad.md). La hacen agentes de IA
+sin conocimiento previo de Acopio, con perfiles distintos, que recorren la plataforma y sugieren
+cambios. Si ellos entienden qué hace la plataforma y completan el proceso, cualquier persona puede.
+
+**Por qué:** según Joseph, si un agente que no sabe nada de la aplicación entiende qué hace la
+plataforma y completa el proceso, cualquier persona puede.
+
+**Consecuencias:** la guía pide usuarios reales, así que la 2b lo dice y queda en 🟡. No hay SUS,
+porque los agentes no contestan un cuestionario de satisfacción. El guion queda disponible si se
+hace una prueba con personas.
+
+**Estado:** DECIDIDO el 2026-12-04. Siete recorridos el 3 y el 4 de diciembre, en
+[registro.csv](../entregas/avance-6-sprint-3/usabilidad/registro.csv).
+
+### P-100 · Hallazgos de usabilidad de los recorridos con agentes
+
+**Fecha:** 2026-12-04 · **Propuesto por:** los recorridos con agentes de P-099
+
+**Qué:** lo que frenó a los agentes, con quién lo vio. Los nombres son los de los perfiles y las
+cuentas de la demo: Joseph, Alejandra y Michael son agentes, no los integrantes del equipo, y Laura
+es el perfil del agente que entró con la cuenta del Administrador. El detalle de cada uno está en su fila de
+[registro.csv](../entregas/avance-6-sprint-3/usabilidad/registro.csv).
+
+- Paso 2 de la donación: «cerrado ahora» sin horario ni aviso de si se puede entregar igual, y el
+  acopio viene elegido por defecto (Marta, Claudia).
+- Paso 1 de la donación: el campo dice «Categoría» y la ayuda «Busca: arroz…»; no hay sugerencias
+  hasta escribir ni cantidad sugerida (Marta, Claudia).
+- Botones grises que no dicen qué falta: «Reservar», «Rechazar comprobante», «Marcar 0 como
+  resueltas» (Santiago, Michael, Alejandra).
+- Controles que solo responden al tocar su texto: el interruptor «No recibir», la opción «Ya se
+  resolvió» y la vista «Lista» de Voluntariado (Joseph, Alejandra, Santiago).
+- Sin confirmación visible al registrar una entrada ni al aprobar un traslado, que tampoco dice
+  dónde queda la remisión (Joseph, Laura).
+- «No se pudo conciliar» como nombre del estado `RECHAZADO` en la consola del Auditor (Michael).
+- «Ver folio» y «Seguir» en la misma tarjeta de Mis donaciones (Marta).
+- Los chips de día de Voluntariado («Hoy 3», «vie 4») se leen como conteos (Santiago).
+- El diálogo de cancelar una reserva repite «Cancelar reserva» en el botón de confirmar (Santiago).
+- «Verificada por el equipo de Acopio» no dice quién ni qué se revisó; junto a «Acopio no los
+  verifica», de la sección de otras plataformas, la página suena contradictoria (Claudia).
+- El seguimiento de una donación preparada se ve vacío y dice «Lo que entró al acopio» (Claudia;
+  ya estaba en [#43](https://github.com/Proyecto-IngSoftware/acopio/issues/43)).
+- «Reportar necesidad» queda escondido en Más → Mi zona; «Lo que más falta» sigue mostrando una
+  categoría ya resuelta (Alejandra).
+- La lista de pendientes del Auditor no muestra el total (Michael).
+- El inventario muestra «Último movimiento hace 43 días» junto a «Más de 6 horas sin movimientos»
+  (Joseph).
+- El formulario de invitación pide un nombre de usuario sin ayuda; el motor no explica cómo se
+  combinan los pesos (Laura).
+- La barra inferior tapa la tarjeta de «Qué hace falta» en la portada y los campos de hora de
+  «Nueva jornada» (Santiago, Laura).
+- Los textos de `seed:demo` («Causa de ejemplo para la demostración», «Dato ficticio de la demo»)
+  le restan confianza a quien prueba en el servidor (Claudia, Alejandra).
+
+**Estado:** ABIERTO.
 
 ---
 
