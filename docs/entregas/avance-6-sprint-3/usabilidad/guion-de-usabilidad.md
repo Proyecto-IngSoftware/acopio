@@ -3,10 +3,15 @@ title: "Prueba de usabilidad con personas · Sprint 3"
 type: entrega
 tags: [entregas, pruebas, usabilidad]
 estado: borrador
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # Prueba de usabilidad con personas · Sprint 3
+
+El 4 de diciembre Joseph decidió que la usabilidad del Avance 6 se evalúa con agentes de IA y no
+con personas ([P-099](../../../01-requerimientos/pendientes.md#p-099--la-usabilidad-del-avance-6-se-evalúa-con-agentes-de-ia)).
+Los agentes siguieron las tareas de este guion y, los de la consola, las de su rol. El guion queda
+para una prueba con personas más adelante.
 
 La guía del Sprint 3 pide un escenario de usabilidad con usuarios reales. Este guion lo corre
 Joseph con 3 a 5 personas que no conozcan Acopio, una a la vez, en
@@ -81,10 +86,12 @@ primero?».
 Cada sesión es una fila de [registro.csv](registro.csv). Cuando estén todas, Claude calcula el
 SUS y las tasas, y redacta el resultado en el Avance 6.
 
-Las tres primeras filas (`IA-1` a `IA-3`, con `tipo` = `agente`) son antecedentes: un ensayo del
-guion del 3 de diciembre, en local, con tres agentes que hicieron de Marta (62 años, quiere
-llevar comida), Santiago (20 años, quiere ser voluntario) y Claudia (40 años, desconfía de las
-colectas). No contestaron el SUS y no entran en el cálculo ni en las tasas. Las filas de las
+Las filas `IA-1` a `IA-7` (`tipo` = `agente`) son los recorridos con agentes del 3 y el 4 de
+diciembre, en local. Las tres primeras siguieron este guion como Marta (62 años, quiere llevar
+comida), Santiago (20 años, quiere ser voluntario) y Claudia (40 años, desconfía de las
+colectas). Las cuatro siguientes hicieron tareas de su rol en la consola: Operador, Receptora,
+Auditor y Administradora; sus tareas y resultados están en `observaciones`. Ningún agente contestó
+el SUS, así que esas filas no entran en el cálculo ni en las tasas. Las filas de las
 personas llevan `tipo` = `persona`. Las columnas del final guardan la ayuda que se necesitó, si
 la persona entendió para qué sirve la página, lo que notó y sus sugerencias. En las filas de agentes, una celda
 vacía es un dato que no se pidió o una tarea que no se le asignó a ese perfil.

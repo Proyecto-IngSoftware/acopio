@@ -415,7 +415,6 @@ captura_o_recuadro("entrega.png", "Run de entrega.yml: verificación, aprobació
                    "captura del primer run de entrega.yml (evidencia/entrega.png).", alto_max=8)
 
 # 3. Registro documental del Sprint
-salto_pagina()
 volcar_md(parte("## 3. Registro documental del Sprint 3", "### 3b."))
 captura_o_recuadro("tablero.png", "Tablero del Project con la vista del Sprint 3.",
                    "captura del tablero del Project con la vista del Sprint 3 (evidencia/tablero.png).")
