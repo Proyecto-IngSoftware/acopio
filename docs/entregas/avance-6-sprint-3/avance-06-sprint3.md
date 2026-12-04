@@ -295,7 +295,8 @@ eso se corrigió antes de sacar conclusiones.
 **¿Qué dificultó el desarrollo, las pruebas o la entrega?** La Planning y la Review del sprint
 no se hicieron a tiempo, y el registro hubo que reconstruirlo al final. Durante casi todo el
 semestre el despliegue dependió de que alguien entrara al panel de Dokploy, sin una versión que
-dijera qué estaba corriendo. Y la prueba con usuarios reales quedó para la última semana.
+dijera qué estaba corriendo. Y no alcanzamos a conseguir personas para la prueba de usabilidad,
+que se hizo con agentes de IA.
 
 **¿Qué aprendimos?** Que una versión visible desde afuera (`/api/salud`) vuelve comprobable el
 despliegue, y que un respaldo solo cuenta cuando se ha restaurado alguna vez. También que el
