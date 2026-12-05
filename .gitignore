@@ -34,3 +34,6 @@ apps/api/.llaves/
 # Reportes JUnit que genera CI
 reportes/
 docs/entregas/lab-joseph
+
+# Caché de Python de los scripts de docs
+__pycache__/
