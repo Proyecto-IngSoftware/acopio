@@ -3,7 +3,7 @@ title: "Avance 5 — Sprint 2: interfaz funcional y patrones de diseño"
 type: entrega
 tags: [entrega, is1, sprint-2]
 estado: vigente
-actualizado: 2026-10-19
+actualizado: 2026-12-04
 ---
 
 # Avance 5 — Sprint 2: interfaz funcional y patrones de diseño
@@ -15,11 +15,14 @@ viernes 23 ([P-047](../../01-requerimientos/pendientes.md)). Esta nota es la fue
 que va desde «## 1. Incremento funcional» lo vuelca
 [generar-avance-05.py](generar-avance-05.py). Lo de antes es el tablero de trabajo.
 
-## Lo que falta
+## Estado final
 
-- Subir el Word unificado a OneDrive. Las capturas del tablero (`tablero.png`, vista «Sprint 2»
-  con solo las historias) y del seguimiento (`seguimiento.png`, la misma vista con los issues)
-  están desde el 2026-10-19.
+Entregado y sustentado el 2026-10-30. El 2026-12-04 el Word tomó el formato del Avance 6 y
+bajó de 16 a 14 páginas. Salieron del Word, no de esta nota, las pantallas que no son de los
+dos flujos (ahora en «Otras pantallas del incremento», más abajo), la tabla de tareas del
+Planning, que repetía la fila «Responsables iniciales», los modelos de datos de la red y de
+turnos, que están en la bóveda, y la sección «4. Repositorio y servidor», cuyas dos
+direcciones ya están en la portada y en §1.
 
 ## Qué pide la guía y dónde está
 
@@ -27,17 +30,38 @@ que va desde «## 1. Incremento funcional» lo vuelca
 |---|---|---|
 | Incremento | API con base de datos, Docker Compose reproducible con volumen, variables de entorno sin credenciales en el repositorio, manejo de errores y validaciones | [§1](#1-incremento-funcional) |
 | Colaboración | Commits, ramas, pull requests y revisión de cambios en GitHub | [§1](#1-incremento-funcional) |
-| Pantallas | Una o dos pantallas conectadas a la API, con datos reales, mensajes de confirmación, validación o error y un flujo completo, con capturas e historias relacionadas | [§1a a §1c](#1a-flujo-del-motor-de-la-sugerencia-a-la-recepción) |
-| Diagrama de paquetes | El del avance anterior, para la sustentación | [§1d](#1d-diagramas), al día |
+| Pantallas | Una o dos pantallas conectadas a la API, con datos reales, mensajes de confirmación, validación o error y un flujo completo, con capturas e historias relacionadas | [§1a y §1b](#1a-flujo-del-motor-de-la-sugerencia-a-la-recepción) |
+| Diagrama de paquetes | El del avance anterior, para la sustentación | [§1c](#1c-diagramas), al día |
 | DAO, DTO y patrones | DAO obligatorio, DTO si aplica, dos creacionales, dos estructurales y al menos uno de comportamiento | [§2](#2-patrones-de-diseño) |
 | Planning, Daily, Review y retrospectiva | El mismo registro del Sprint 1 | [§3](#3-registro-documental-del-sprint) |
-| Entrega | Enlace al repositorio público, patrones y registro en el documento de OneDrive | [§4](#4-repositorio-y-servidor) |
+| Entrega | Enlace al repositorio público, patrones y registro en el documento de OneDrive | Portada (repositorio) y [§1](#1-incremento-funcional) (servidor) |
 
 ## Reunión del viernes 9 de octubre
 
 La agenda de la reunión que cerraba el Sprint 1 y abría el Sprint 2 quedó en
 [#45](https://github.com/Proyecto-IngSoftware/acopio/issues/45) y
 [#47](https://github.com/Proyecto-IngSoftware/acopio/issues/47).
+
+## Otras pantallas del incremento
+
+El incremento tiene más pantallas que las de los dos flujos. Estas también leen la base de la
+demo; la portada ya muestra el balance de recepción con datos de inventario.
+
+![Portada (P1): el balance dice qué hace falta y qué no traer.](evidencia/portada-balance.png)
+
+![Mapa (P5): los acopios en verde y los puntos de RedAcopio en blanco, agrupados por tipo.](evidencia/otras-mapa-puntos.png)
+
+![Mapa (P5): una zona con necesidad y lo que reportó.](evidencia/otras-mapa-zona.png)
+
+![«Mi zona» del Receptor: lo que está por recibir.](evidencia/otras-mi-zona.png)
+
+![Voluntariado (P7): jornadas por día con sus cupos reservados.](evidencia/otras-voluntariado.png)
+
+![Reservar un cupo, con el consentimiento de los datos.](evidencia/otras-reservar.png)
+
+![La reserva (P8): código, jornada y cómo llegar.](evidencia/otras-mi-reserva.png)
+
+No van al Word desde el cierre del curso (2026-12-04): la guía pide una o dos pantallas, y las de los dos flujos de §1a y §1b ya las cubren.
 
 ## 1. Incremento funcional
 
@@ -133,40 +157,16 @@ Historias HU-02 Donar a una causa real y HU-15 No dirigir donantes a una estafa.
 
 ![Al final de Causas, otras plataformas que ayudan, con la foto de su sitio. Acopio no las verifica.](evidencia/causas-7-plataformas.png)
 
-### 1c. Otras pantallas del incremento
-
-El incremento tiene más pantallas que las de los dos flujos. Estas también leen la base de la
-demo; la portada ya muestra el balance de recepción con datos de inventario.
-
-![Portada (P1): el balance dice qué hace falta y qué no traer.](evidencia/portada-balance.png)
-
-![Mapa (P5): los acopios en verde y los puntos de RedAcopio en blanco, agrupados por tipo.](evidencia/otras-mapa-puntos.png)
-
-![Mapa (P5): una zona con necesidad y lo que reportó.](evidencia/otras-mapa-zona.png)
-
-![«Mi zona» del Receptor: lo que está por recibir.](evidencia/otras-mi-zona.png)
-
-![Voluntariado (P7): jornadas por día con sus cupos reservados.](evidencia/otras-voluntariado.png)
-
-![Reservar un cupo, con el consentimiento de los datos.](evidencia/otras-reservar.png)
-
-![La reserva (P8): código, jornada y cómo llegar.](evidencia/otras-mi-reserva.png)
-
-### 1d. Diagramas
+### 1c. Diagramas
 
 Los diagramas están al día con el código del 19 de octubre. El de paquetes es el que pide la
 sustentación; se dibuja a mano en `docs/02-arquitectura/diagramas/paquetes.html` y sus
-dependencias salen de dependency-cruiser. Los modelos de datos de la red y de turnos se
-generan con Mermaid desde la misma carpeta; el resto de los diagramas está en la bóveda,
-en `docs/02-arquitectura/`.
+dependencias salen de dependency-cruiser. Los modelos de datos de la red y de turnos, también
+al día, están con el resto de los diagramas en la bóveda, en `docs/02-arquitectura/`.
 
 ![Paquetes del monorepo: la web, la API y los paquetes compartidos.](../../assets/diagramas/arquitectura-03-paquetes-del-monorepo.png)
 
 ![Paquetes de la API: los módulos de dominio arriba, los transversales abajo. Incluye turnos e importacion.](../../assets/diagramas/arquitectura-04-paquetes-de-la-api.png)
-
-![Modelo de datos de la red: emergencias, zonas, entidades, acopios y causas.](../../assets/diagramas/er-02-red.png)
-
-![Modelo de datos de turnos: jornadas de acopio o de entidad y sus reservas.](../../assets/diagramas/er-06-turnos.png)
 
 ## 2. Patrones de diseño
 
@@ -243,27 +243,9 @@ El sprint va del 12 al 25 de octubre, con la Review en la validación de clase d
 | Sprint Goal | El administrador decide cada traslado con el ranking del motor y lo despacha con una remisión que la zona confirma al recibir, y el portal muestra solo causas de entidades verificadas |
 | Historias seleccionadas | Del Sprint 1, sin terminar: HU-10a Ver a dónde falta y de dónde sobra (8) y HU-10b Aprobar o descartar un traslado (5). Nuevas: HU-11 Despachar con un documento verificable (5), HU-12 Confirmar la llegada sin contar unidad por unidad (3) y HU-13 Contar lo que la fórmula no ve (3). Pendientes del Sprint 1: HU-02 Donar a una causa real (3) y HU-15 No dirigir donantes a una estafa (3). Suman 30 puntos. Los criterios de aceptación están en el [Avance 2](../avance-2-requisitos/avance-02-requisitos.md#historias) |
 | Tareas técnicas | DAO, DTO y patrones de diseño ([#59](https://github.com/Proyecto-IngSoftware/acopio/issues/59)). API de la etapa 2 del motor y simulador ([#46](https://github.com/Proyecto-IngSoftware/acopio/issues/46)). Contrato OpenAPI sin arreglos en los nullable ([#38](https://github.com/Proyecto-IngSoftware/acopio/issues/38)). Maquetas en Stitch de C10, C11 y las pantallas de remisión y recepción. Interfaz del motor en tres ciclos ([#35](https://github.com/Proyecto-IngSoftware/acopio/issues/35)). Pieza C del Bloque 1: verificación de entidades y causas ([#48](https://github.com/Proyecto-IngSoftware/acopio/issues/48)). Servidor de pruebas ([#26](https://github.com/Proyecto-IngSoftware/acopio/issues/26)) |
-| Responsables iniciales | Según los roles del Sprint 0 ([Avance 1, §5](../avance-1-sprint-0/avance-01-sprint0.md#5-roles-iniciales-y-acuerdos-de-trabajo)): Joseph, arquitectura, modelo de datos e integración; Brayan, requerimientos y diseño UI/UX; Alejandra, coordinación del sprint y documentación; Michael, calidad, pruebas y despliegue. El responsable hace el seguimiento de su área; la programación se reparte entre los cuatro. Detalle por tarea en la tabla de abajo |
+| Responsables iniciales | Según los roles del Sprint 0 ([Avance 1, §5](../avance-1-sprint-0/avance-01-sprint0.md#5-roles-iniciales-y-acuerdos-de-trabajo)): Joseph, arquitectura, modelo de datos e integración; Brayan, requerimientos y diseño UI/UX; Alejandra, coordinación del sprint y documentación; Michael, calidad, pruebas y despliegue. El responsable hace el seguimiento de su área; la programación se reparte entre los cuatro |
 | Dependencias o riesgos | La interfaz del motor depende de la API de la etapa 2 y de las maquetas aprobadas. El servidor de pruebas depende de decidir proveedor, dominio y remitente antes del 18 de octubre. Microsoft 365 retira el SMTP con contraseña a fines de 2026 (RTA-04) |
 | Definition of Done | La misma del Sprint 1 ([Avance 4](../avance-4-sprint-1/avance-04-sprint1.md#3a-sprint-planning)), con un punto más: el cambio entra por un pull request con el CI en verde, que Joseph revisa y fusiona ([P-051](../../01-requerimientos/pendientes.md)) |
-
-Cada tarea queda con quien tiene ese rol desde el Sprint 0. Una tarea con responsable no es
-de una sola persona: el responsable garantiza que avance y quede documentada.
-
-| Tarea | Responsable | Rol del Sprint 0 | Apoyo |
-|---|---|---|---|
-| Validar los criterios de aceptación de las siete historias antes de construir | Brayan | Análisis de requerimientos | Alejandra los deja en el tablero |
-| Maquetas en Stitch de C10, C11, remisión, recepción y P3 y P4 (causas) | Brayan | Diseño UI/UX | Joseph las aprueba antes de escribir código |
-| Modelo de datos y migraciones de la pieza C ([#48](https://github.com/Proyecto-IngSoftware/acopio/issues/48)) | Joseph | Arquitectura y modelo de datos | |
-| API de la etapa 2 del motor y simulador ([#46](https://github.com/Proyecto-IngSoftware/acopio/issues/46)) | Joseph | Arquitectura e integración | Michael, pruebas de integración |
-| Contrato OpenAPI sin arreglos en los nullable ([#38](https://github.com/Proyecto-IngSoftware/acopio/issues/38)) | Joseph | Integración entre la web y la API | Michael revisa |
-| Interfaz del motor en tres ciclos ([#35](https://github.com/Proyecto-IngSoftware/acopio/issues/35)) | Joseph | Liderazgo de integración | Brayan, maquetas; Michael, recorridos |
-| API e interfaz de la pieza C ([#48](https://github.com/Proyecto-IngSoftware/acopio/issues/48)) | Se reparte en el Planning | Desarrollo compartido | |
-| Pruebas y recorridos de punta a punta del motor y de la pieza C | Michael | Pruebas | |
-| Revisión de los pull requests | Michael | Revisión de calidad | Todos revisan al menos uno |
-| Servidor de pruebas, contenedores y runbook ([#26](https://github.com/Proyecto-IngSoftware/acopio/issues/26)) | Michael | Despliegue | Joseph, decisión de proveedor y dominio |
-| Planning, seguimientos semanales, tablero y cierre del sprint ([#47](https://github.com/Proyecto-IngSoftware/acopio/issues/47)) | Alejandra | Coordinación de Sprint | |
-| Registro del sprint, «Cambios al construir», pendientes, ADR nuevos y Word del avance | Alejandra | Documentación | Joseph genera el Word |
 
 Los roles no rotan en el Sprint 2: el equipo decidió el 2026-10-07 seguir con los del Sprint 0
 ([P-048](../../01-requerimientos/pendientes.md)).
@@ -337,7 +319,3 @@ verifica cuando el importador de la pieza E
 ([#49](https://github.com/Proyecto-IngSoftware/acopio/issues/49)) haya cargado esos acopios en
 el servidor de pruebas, antes del 15 de noviembre.
 
-## 4. Repositorio y servidor
-
-- Repositorio público: <https://github.com/Proyecto-IngSoftware/acopio>
-- Servidor de pruebas con la demo: <https://acopio.josephqaz.dev>

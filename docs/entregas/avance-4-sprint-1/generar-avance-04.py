@@ -16,6 +16,7 @@ Después se corre unificar-avances.py para el Word que va a OneDrive.
 import copy
 import re
 import struct
+import sys
 from pathlib import Path
 
 import docx
@@ -559,5 +560,9 @@ vols = tabla_contenedores()
 parrafo("Volúmenes donde persisten la base, los archivos y las llaves: " + ", ".join(f"`{v}`" for v in vols) + ".")
 doc.core_properties.title = "Avance de proyecto #4 — Sprint 1"
 doc.core_properties.subject = "Acopio · Ingeniería de Software I · ETITC"
+sys.path.insert(0, str(AQUI.parent / "herramientas"))
+from formato_avance6 import pulir  # noqa: E402
+
+pulir(doc)
 doc.save(str(SALIDA))
 print(f"ok: {SALIDA.name} · {n_figura} figuras · {len(doc.tables)} tablas · {len(doc.sections)} secciones")

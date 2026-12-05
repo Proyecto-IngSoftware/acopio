@@ -2,8 +2,8 @@
 title: "Avance 2 — Requisitos y planeación inicial"
 type: entrega
 tags: [entrega, is1]
-estado: borrador
-actualizado: 2026-09-28
+estado: vigente
+actualizado: 2026-12-04
 ---
 
 # Avance 2 — Requisitos y planeación inicial
@@ -13,6 +13,12 @@ actualizado: 2026-09-28
 
 **Dónde se entrega:** en el Word del proyecto, entre el Avance 1 y el Avance 3. No se
 crea un archivo nuevo.
+
+**Estado final.** Entregado y sustentado. El 2026-12-04 el Word se regeneró con el formato
+del Avance 6 y bajó de 19 a 17 páginas: la tabla de equivalencias con la bóveda salió del
+Word (sigue en esta nota, antes de §1), cada historia lleva su ficha en una línea en vez de
+una tabla y las secciones ya no empiezan en página nueva. El texto trae las correcciones que
+la nota recibió después de la entrega, como la división de HU-10 en HU-10a y HU-10b.
 
 > Esta nota es la fuente de trabajo del avance. El texto final va al Word. Cada
 > sección tiene su tarea en el
@@ -37,8 +43,8 @@ usuario. Este avance tiene que cumplir esa afirmación:
 
 - Cada RF-xx cae en una de las seis épicas, que son los seis módulos de
   [P-010](../../01-requerimientos/pendientes.md).
-- Cada RF-xx agrupa RF de la bóveda que ya están en el
-  [Anexo A del Avance 3](../../03-diseno/descomposicion-funcional/datos.json). Así la
+- Cada RF-xx agrupa RF de la bóveda que ya están en la
+  [descomposición funcional del Avance 3](../../03-diseno/descomposicion-funcional/datos.json). Así la
   cadena RF-xx → HU-xx → funcionalidad → módulo queda cerrada.
 
 | Épica | Módulo del Avance 3 | RF del curso |
@@ -53,48 +59,7 @@ usuario. Este avance tiene que cumplir esa afirmación:
 Las épicas se confirman al escribir las historias
 ([#12](https://github.com/Proyecto-IngSoftware/acopio/issues/12)).
 
----
-
-## 1. Requisitos funcionales
-
-Quince capacidades observables, una por requisito. Salen de los 75 RF de la bóveda,
-agrupados por la capacidad que le dan a un actor. Las condiciones de rol y permiso no
-van aquí: van a las reglas de negocio de la sección 3.
-
-| Código | Requisito funcional | Actor o usuario relacionado |
-|---|---|---|
-| RF-01 | El visitante podrá consultar en un mapa los centros de acopio, con lo que cada uno necesita y lo que ya no recibe. | Visitante (donante o voluntario, sin cuenta) |
-| RF-02 | El visitante podrá consultar el directorio de causas verificadas y el paso a paso para donar en el sitio oficial de cada entidad. | Visitante (sin cuenta) |
-| RF-03 | El voluntario podrá reservar un cupo en una jornada de voluntariado de un acopio, sin crear una cuenta. | Voluntario |
-| RF-04 | El operador podrá registrar la entrada de insumos a su acopio escaneando el código de barras o buscando la categoría por palabra clave. | Operador de acopio |
-| RF-05 | El operador podrá consultar el saldo de cada categoría de su acopio, con su nivel de abastecimiento y la antigüedad del dato. | Operador de acopio |
-| RF-06 | El operador podrá marcar una categoría como «no recibir» en su acopio, para que se publique de inmediato en el mapa. | Operador de acopio |
-| RF-07 | El donador podrá preparar una donación escaneando sus productos y obtener un folio con código QR para presentarlo en el acopio. | Donador (cuenta propia) |
-| RF-08 | El auditor podrá conciliar cada donación recibida, comparando lo que declaró el donador con lo que se confirmó en el acopio. | Auditor |
-| RF-09 | Cualquier persona podrá consultar con un folio qué se donó y el recorrido de esa donación, sin crear una cuenta. | Cualquier persona (sin cuenta) |
-| RF-10 | El administrador podrá aprobar o descartar cada sugerencia de traslado del motor, viendo el déficit de la zona y el excedente del acopio que la justifican. | Administrador |
-| RF-11 | El operador podrá despachar una remisión desde su acopio hacia una zona afectada, con un documento imprimible con código QR. | Operador de acopio |
-| RF-12 | El receptor podrá confirmar la llegada de un envío a su zona adjuntando al menos una fotografía de evidencia. | Receptor |
-| RF-13 | El receptor podrá reportar las categorías de insumos que hacen falta en su zona. | Receptor |
-| RF-14 | El administrador podrá dar acceso a la consola interna mediante un enlace de invitación, con un rol y las ubicaciones asignadas. | Administrador |
-| RF-15 | El administrador podrá verificar una entidad con un documento soporte, para que sus causas se publiquen en el directorio. | Administrador |
-
-### Criterio de selección
-
-- **El vertical logístico completo** —acopio → inventario → comprobante → motor →
-  zona— queda cubierto de punta a punta: RF-04 a RF-13.
-- **Cada problema del [Avance 1](../avance-1-sprint-0/avance-01-sprint0.md#problema) tiene al menos un
-  requisito:** ayuda concentrada en una causa → RF-02; voluntarios que viajan en vano
-  → RF-03; acopios saturados → RF-01, RF-06; reparto sin medir → RF-10, RF-13; sin
-  trazabilidad → RF-07 a RF-09, RF-12.
-- **Los siete actores con acceso aparecen**: visitante, voluntario, donador, operador,
-  receptor, auditor y administrador.
-- **Ningún requisito dice «gestionar»** ni describe una tarea técnica. Las cuatro
-  reglas del sistema que el Avance 3 deja fuera del diagrama (RF-IDE-005,
-  RF-INV-011, RF-CMP-002, RF-TUR-006) pasan como reglas de negocio o como requisitos
-  no funcionales.
-
-### Equivalencia con la bóveda
+## Equivalencia con la bóveda
 
 Los códigos RF-01 a RF-15 son del curso. Los de la bóveda (`RF-INV-001`…) no se
 renumeran: detallan cada requisito del curso con sus criterios de aceptación. Es el
@@ -140,6 +105,49 @@ de la sección 5 tiene que mostrarlo:
 Verificado con un script contra
 [datos.json](../../03-diseno/descomposicion-funcional/datos.json): 75 asignados, 75
 únicos, ninguno sin asignar.
+
+No va al Word: es la correspondencia interna entre los códigos del curso y los de la bóveda.
+
+---
+
+## 1. Requisitos funcionales
+
+Quince capacidades observables, una por requisito. Salen de los 75 RF de la bóveda,
+agrupados por la capacidad que le dan a un actor. Las condiciones de rol y permiso no
+van aquí: van a las reglas de negocio de la sección 3.
+
+| Código | Requisito funcional | Actor o usuario relacionado |
+|---|---|---|
+| RF-01 | El visitante podrá consultar en un mapa los centros de acopio, con lo que cada uno necesita y lo que ya no recibe. | Visitante (donante o voluntario, sin cuenta) |
+| RF-02 | El visitante podrá consultar el directorio de causas verificadas y el paso a paso para donar en el sitio oficial de cada entidad. | Visitante (sin cuenta) |
+| RF-03 | El voluntario podrá reservar un cupo en una jornada de voluntariado de un acopio, sin crear una cuenta. | Voluntario |
+| RF-04 | El operador podrá registrar la entrada de insumos a su acopio escaneando el código de barras o buscando la categoría por palabra clave. | Operador de acopio |
+| RF-05 | El operador podrá consultar el saldo de cada categoría de su acopio, con su nivel de abastecimiento y la antigüedad del dato. | Operador de acopio |
+| RF-06 | El operador podrá marcar una categoría como «no recibir» en su acopio, para que se publique de inmediato en el mapa. | Operador de acopio |
+| RF-07 | El donador podrá preparar una donación escaneando sus productos y obtener un folio con código QR para presentarlo en el acopio. | Donador (cuenta propia) |
+| RF-08 | El auditor podrá conciliar cada donación recibida, comparando lo que declaró el donador con lo que se confirmó en el acopio. | Auditor |
+| RF-09 | Cualquier persona podrá consultar con un folio qué se donó y el recorrido de esa donación, sin crear una cuenta. | Cualquier persona (sin cuenta) |
+| RF-10 | El administrador podrá aprobar o descartar cada sugerencia de traslado del motor, viendo el déficit de la zona y el excedente del acopio que la justifican. | Administrador |
+| RF-11 | El operador podrá despachar una remisión desde su acopio hacia una zona afectada, con un documento imprimible con código QR. | Operador de acopio |
+| RF-12 | El receptor podrá confirmar la llegada de un envío a su zona adjuntando al menos una fotografía de evidencia. | Receptor |
+| RF-13 | El receptor podrá reportar las categorías de insumos que hacen falta en su zona. | Receptor |
+| RF-14 | El administrador podrá dar acceso a la consola interna mediante un enlace de invitación, con un rol y las ubicaciones asignadas. | Administrador |
+| RF-15 | El administrador podrá verificar una entidad con un documento soporte, para que sus causas se publiquen en el directorio. | Administrador |
+
+### Criterio de selección
+
+- **El vertical logístico completo** —acopio → inventario → comprobante → motor →
+  zona— queda cubierto de punta a punta: RF-04 a RF-13.
+- **Cada problema del Avance 1 tiene al menos un requisito**
+  ([problemas](../avance-1-sprint-0/avance-01-sprint0.md#problema)): ayuda concentrada en una causa → RF-02; voluntarios que viajan en vano
+  → RF-03; acopios saturados → RF-01, RF-06; reparto sin medir → RF-10, RF-13; sin
+  trazabilidad → RF-07 a RF-09, RF-12.
+- **Los siete actores con acceso aparecen**: visitante, voluntario, donador, operador,
+  receptor, auditor y administrador.
+- **Ningún requisito dice «gestionar»** ni describe una tarea técnica. Las cuatro
+  reglas del sistema que el Avance 3 deja fuera del diagrama (RF-IDE-005,
+  RF-INV-011, RF-CMP-002, RF-TUR-006) pasan como reglas de negocio o como requisitos
+  no funcionales.
 
 ---
 
@@ -290,9 +298,7 @@ recorte de la especificación.
 
 #### HU-01 · Saber qué comprar antes de salir
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-01 Portal público | RF-01 | 8 | Must |
+*EP-01 Portal público · RF-01 · tamaño 8 · Must*
 
 **Como** donante en especie, **quiero** ver en el mapa qué necesita y qué ya no recibe
 cada acopio, **para** no comprar justo lo que ya les sobra.
@@ -308,9 +314,7 @@ cada acopio, **para** no comprar justo lo que ya les sobra.
 
 #### HU-02 · Donar a una causa real
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-01 Portal público | RF-02 | 3 | Must |
+*EP-01 Portal público · RF-02 · tamaño 3 · Must*
 
 **Como** donante remoto, **quiero** encontrar causas verificadas con su paso a paso,
 **para** donar a una entidad real sin miedo a caer en una estafa.
@@ -325,9 +329,7 @@ cada acopio, **para** no comprar justo lo que ya les sobra.
 
 #### HU-03 · No viajar en vano
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-02 Turnos de voluntariado | RF-03 | 5 | Should |
+*EP-02 Turnos de voluntariado · RF-03 · tamaño 5 · Should*
 
 **Como** voluntario, **quiero** reservar un cupo antes de desplazarme, **para** no
 cruzar la ciudad y que me devuelvan porque ya hay suficiente gente.
@@ -341,9 +343,7 @@ cruzar la ciudad y que me devuelvan porque ya hay suficiente gente.
 
 #### HU-04 · Registrar sin frenar la fila
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-03 Inventario | RF-04 | 8 | Must |
+*EP-03 Inventario · RF-04 · tamaño 8 · Must*
 
 **Como** operador de acopio, **quiero** registrar una entrada en menos de diez
 segundos, **para** no detener la descarga ni dejar de anotar por falta de tiempo.
@@ -358,9 +358,7 @@ segundos, **para** no detener la descarga ni dejar de anotar por falta de tiempo
 
 #### HU-05 · Ver qué sobra y qué falta
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-03 Inventario | RF-05 | 5 | Must |
+*EP-03 Inventario · RF-05 · tamaño 5 · Must*
 
 **Como** operador de acopio, **quiero** ver el saldo de cada categoría con su nivel y
 su antigüedad, **para** saber de un vistazo qué sobra y qué falta.
@@ -372,9 +370,7 @@ su antigüedad, **para** saber de un vistazo qué sobra y qué falta.
 
 #### HU-06 · Frenar lo que ya sobra
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-03 Inventario | RF-06 | 3 | Must |
+*EP-03 Inventario · RF-06 · tamaño 3 · Must*
 
 **Como** operador de acopio, **quiero** marcar una categoría como «no recibir» y que
 se vea en el mapa, **para** dejar de recibir agua cuando ya no me cabe.
@@ -388,9 +384,7 @@ se vea en el mapa, **para** dejar de recibir agua cuando ya no me cabe.
 
 #### HU-07 · Preparar una donación que pueda demostrar
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-04 Comprobantes y custodia | RF-07 | 8 | Must |
+*EP-04 Comprobantes y custodia · RF-07 · tamaño 8 · Must*
 
 **Como** Donador, **quiero** preparar mi donación escaneando los productos y obtener
 un folio con QR, **para** rendirle cuentas exactas a quienes me confiaron la
@@ -405,9 +399,7 @@ donación.
 
 #### HU-08 · Conciliar sin depender de una foto
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-04 Comprobantes y custodia | RF-08 | 5 | Must |
+*EP-04 Comprobantes y custodia · RF-08 · tamaño 5 · Must*
 
 **Como** auditor, **quiero** comparar lo que declaró el Donador con lo que confirmó
 el acopio, **para** conciliar cada donación con datos y no con una foto.
@@ -420,9 +412,7 @@ el acopio, **para** conciliar cada donación con datos y no con una foto.
 
 #### HU-09 · Comprobar que mi donación llegó
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-04 Comprobantes y custodia | RF-09 | 3 | Must |
+*EP-04 Comprobantes y custodia · RF-09 · tamaño 3 · Must*
 
 **Como** Donador, **quiero** compartir un folio que cualquiera pueda consultar,
 **para** que quienes me siguen verifiquen que la donación llegó.
@@ -436,9 +426,7 @@ el acopio, **para** conciliar cada donación con datos y no con una foto.
 
 #### HU-10a · Ver a dónde falta y de dónde sobra
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-05 Zonas y motor | RF-10 | 8 | Must |
+*EP-05 Zonas y motor · RF-10 · tamaño 8 · Must*
 
 **Como** administrador, **quiero** ver el ranking de sugerencias de traslado con su
 justificación, **para** decidir cada envío con un dato y no con una corazonada.
@@ -449,9 +437,7 @@ justificación, **para** decidir cada envío con un dato y no con una corazonada
 
 #### HU-10b · Aprobar o descartar un traslado
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-05 Zonas y motor | RF-10 | 5 | Must |
+*EP-05 Zonas y motor · RF-10 · tamaño 5 · Must*
 
 **Como** administrador, **quiero** aprobar o descartar cada sugerencia de traslado,
 **para** que ningún envío salga sin que alguien responda por él.
@@ -469,9 +455,7 @@ reutiliza.
 
 #### HU-11 · Despachar con un documento verificable
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-05 Zonas y motor | RF-11 | 5 | Must |
+*EP-05 Zonas y motor · RF-11 · tamaño 5 · Must*
 
 **Como** operador de acopio, **quiero** despachar una remisión con código QR,
 **para** que el camión salga con un documento que cualquiera en destino pueda
@@ -485,9 +469,7 @@ verificar.
 
 #### HU-12 · Confirmar la llegada sin contar unidad por unidad
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-05 Zonas y motor | RF-12 | 3 | Must |
+*EP-05 Zonas y motor · RF-12 · tamaño 3 · Must*
 
 **Como** receptor, **quiero** confirmar que llegó un envío con un botón y una foto,
 **para** no tener que contar unidad por unidad en plena urgencia.
@@ -499,9 +481,7 @@ verificar.
 
 #### HU-13 · Contar lo que la fórmula no ve
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-05 Zonas y motor | RF-13 | 3 | Must |
+*EP-05 Zonas y motor · RF-13 · tamaño 3 · Must*
 
 **Como** receptor, **quiero** reportar lo que hace falta en mi zona, **para** que
 donantes y administración sepan lo que el cálculo no puede anticipar.
@@ -514,9 +494,7 @@ donantes y administración sepan lo que el cálculo no puede anticipar.
 
 #### HU-14 · Dar acceso sin conocer contraseñas
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-06 Administración y acceso | RF-14 | 8 | Must |
+*EP-06 Administración y acceso · RF-14 · tamaño 8 · Must*
 
 **Como** administrador, **quiero** crear un usuario y enviarle un enlace para que él
 defina su contraseña, **para** darle acceso sin quedar en posición de conocer su
@@ -531,9 +509,7 @@ clave.
 
 #### HU-15 · No dirigir donantes a una estafa
 
-| Épica | RF | Tamaño | Prioridad |
-|---|---|:-:|:-:|
-| EP-06 Administración y acceso | RF-15 | 3 | Must |
+*EP-06 Administración y acceso · RF-15 · tamaño 3 · Must*
 
 **Como** administrador, **quiero** verificar cada entidad con un documento soporte,
 **para** no dirigir a los donantes hacia una estafa.
@@ -595,9 +571,6 @@ Progress · Review · Done, responsables, etiquetas y lista de tareas en cada ta
 <https://github.com/orgs/Proyecto-IngSoftware/projects/1>
 
 ![Tablero del proyecto, 2026-09-14](../../assets/github/backlog1.png)
-
-*Captura del 2026-09-14 en vista de tabla. Para el Word conviene la vista de tablero
-agrupada por Status, con las cinco columnas de la guía.*
 
 ---
 

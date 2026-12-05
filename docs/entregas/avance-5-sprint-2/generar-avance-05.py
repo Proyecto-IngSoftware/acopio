@@ -16,6 +16,7 @@ Después se corre unificar-avances.py para el Word que va a OneDrive.
 import copy
 import re
 import struct
+import sys
 from pathlib import Path
 
 import docx
@@ -429,10 +430,10 @@ metadato("Repositorio", REPO)
 salto_pagina()
 
 # 1. Incremento funcional y 2. Patrones de diseño
-volcar_md(parte("## 1. Incremento funcional", "### 1d. Diagramas"))
+volcar_md(parte("## 1. Incremento funcional", "### 1c. Diagramas"))
 # Los diagramas son anchos: van en una sección horizontal, como en el Avance 4
 nueva_seccion(True)
-volcar_md(parte("### 1d. Diagramas", "## 2. Patrones de diseño"))
+volcar_md(parte("### 1c. Diagramas", "## 2. Patrones de diseño"))
 nueva_seccion(False)
 volcar_md(parte("## 2. Patrones de diseño", "## 3. Registro documental del Sprint"))
 
@@ -452,12 +453,13 @@ parrafo("Salida de `docker ps` en el equipo de desarrollo: los cuatro servicios 
         "estado «healthy».")
 vols = tabla_contenedores()
 parrafo("Volúmenes donde persisten la base, los archivos y las llaves: " + ", ".join(f"`{v}`" for v in vols) + ".")
-volcar_md(parte("#### Retrospectiva", "## 4. Repositorio y servidor"), nivel_base=1)
-
-# 4. Repositorio y servidor
-volcar_md(parte("## 4. Repositorio y servidor"))
+volcar_md(parte("#### Retrospectiva"), nivel_base=1)
 
 doc.core_properties.title = "Avance de proyecto #5 — Sprint 2"
 doc.core_properties.subject = "Acopio · Ingeniería de Software I · ETITC"
+sys.path.insert(0, str(AQUI.parent / "herramientas"))
+from formato_avance6 import pulir  # noqa: E402
+
+pulir(doc)
 doc.save(str(SALIDA))
 print(f"ok: {SALIDA.name} · {n_figura} figuras · {len(doc.tables)} tablas · {len(doc.sections)} secciones")

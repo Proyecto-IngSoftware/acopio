@@ -2,8 +2,8 @@
 title: "Avance 3 — Arquitectura inicial: faltantes y tareas"
 type: entrega
 tags: [entrega, is1]
-estado: borrador
-actualizado: 2026-09-12
+estado: vigente
+actualizado: 2026-12-04
 ---
 
 # Avance 3 — Arquitectura inicial: faltantes y tareas
@@ -35,88 +35,15 @@ proveedor del VPS y el dominio (P-005).
 
 ---
 
-## Lo que falta
+## Estado final
 
-Estado frente a lo que pide la guía. ✅ existe · ⚠️ existe a medias · ❌ no existe.
-
-### 1. Vista de descomposición funcional
-
-| Pide la guía | Estado | Fuente en la bóveda |
-|---|---|---|
-| Diagrama gráfico con el nombre del sistema | ❌ | — |
-| Entre 3 y 6 módulos | ⚠️ Hay 7 (M1–M7); propuesta de 6 grupos lista. [P-010](../../01-requerimientos/pendientes.md) | [Especificación §3](../../superpowers/specs/2026-08-20-acopio-design.md) |
-| Funcionalidades agrupadas por módulo o submódulo | ⚠️ El contenido está en los RF, sin diagrama | [funcionales/](../../01-requerimientos/funcionales/README.md) |
-| Derivada de las épicas del Avance 2 | ❌ No hay Avance 2. Ver [P-012](../../01-requerimientos/pendientes.md) | [historias/](../../01-requerimientos/historias/README.md) |
-
-### 2. Vista del modelo de datos
-
-| Pide la guía | Estado | Fuente en la bóveda |
-|---|---|---|
-| Entidades y atributos principales | ✅ | [modelo-datos.md](../../02-arquitectura/modelo-datos.md) |
-| Diagrama entidad-relación | ✅ En Mermaid, 7 diagramas por clúster (20 entidades en total) — uno solo era ilegible | [modelo-datos.md § Diagrama entidad-relación](../../02-arquitectura/modelo-datos.md#diagrama-entidad-relación-avance-3) |
-| Llaves primarias y foráneas | ✅ Marcadas en cada entidad del diagrama | [modelo-datos.md](../../02-arquitectura/modelo-datos.md#diagrama-entidad-relación-avance-3) |
-| Relaciones y cardinalidades | ✅ | [modelo-datos.md](../../02-arquitectura/modelo-datos.md#diagrama-entidad-relación-avance-3) |
-| Restricciones de integridad | ✅ Nota junto al diagrama que remite a la tabla de invariantes | [modelo-datos.md § Invariantes](../../02-arquitectura/modelo-datos.md#invariantes) |
-| Solo las entidades del alcance | ✅ Las 20 se justifican: cada una responde a un RF. `saldo` se excluye por ser vista, no tabla | [modelo-datos.md](../../02-arquitectura/modelo-datos.md#diagrama-entidad-relación-avance-3) |
-
-**Punto que el docente puede preguntar — ya resuelto:** `movimiento`, `umbral` y
-`usuario_asignacion` usan `ubicacion_tipo` + `ubicacion_id`, que apunta a un acopio o
-a una zona sin llave foránea real. El diagrama la dibuja como dos relaciones posibles
-y la nota debajo explica por qué PostgreSQL no puede expresarla como una sola FK. Ver
-[modelo-datos.md](../../02-arquitectura/modelo-datos.md#diagrama-entidad-relación-avance-3).
-
-### 3. ADR-001: Arquitectura y selección tecnológica inicial
-
-Los [ADR-0001 a 0006](../../02-arquitectura/adr/README.md) son decisiones de detalle.
-**Ninguno es el ADR global que pide la guía.** Numeración: ver [P-011](../../01-requerimientos/pendientes.md).
-
-| Campo | Estado |
-|---|---|
-| Estado y fecha | ❌ |
-| Contexto: tipo de solución, requisitos, restricciones, atributos de calidad | ⚠️ Disperso en la especificación y los [RNF](../../01-requerimientos/no-funcionales.md) |
-| Decisión con tabla área / decisión preliminar | ⚠️ Las 13 filas tienen propuesta; 5 por confirmar en equipo. Ver el borrador abajo |
-| Enfoque arquitectónico con nombre | ⚠️ Propuesto: cliente-servidor, monolito modular en capas. Falta confirmarlo en equipo |
-| Alternativas consideradas (mínimo dos) | ⚠️ Hay alternativas por pieza en ADR-0001 y 0004; faltan las del enfoque completo |
-| Justificación | ❌ |
-| Consecuencias positivas | ⚠️ Repartidas en los ADR de detalle |
-| Matriz de riesgos RTA, cinco o más | ⚠️ La [especificación §12](../../superpowers/specs/2026-08-20-acopio-design.md) tiene 7 riesgos, sin ID, impacto ni probabilidad, y no todos son técnicos |
-
-La guía advierte **no elegir tecnologías por tendencia**. El stack es grande —NestJS,
-Prisma, PostgreSQL, MinIO, Supabase, Lovable, nginx, Docker—, así que la justificación
-tiene que atar cada pieza a un requisito concreto.
-
-#### Borrador de la tabla de decisión
-
-De partida, sacado de la [especificación §4](../../superpowers/specs/2026-08-20-acopio-design.md).
-Se confirma en equipo antes de pasarlo al Word.
-
-| Área | Decisión preliminar | Estado |
-|---|---|---|
-| Tipo de solución | Web responsive, móvil primero, dos superficies: portal público y consola interna | Decidido |
-| Enfoque arquitectónico | Cliente-servidor; backend como monolito modular en capas | Por confirmar — propuesto por Joseph |
-| Lenguaje | TypeScript en frontend y backend | Decidido |
-| Framework o librería principal | NestJS en la API · React + Vite en el cliente | Decidido |
-| Interfaz o cliente | SPA React con Tailwind y shadcn/ui, generada con Lovable · mapa con Leaflet y OpenStreetMap | Decidido |
-| Backend o API | API REST en NestJS, un módulo por límite de dominio | Decidido |
-| Persistencia | SQL con ORM Prisma y migraciones versionadas | Decidido |
-| Motor de base de datos | PostgreSQL 16 | Decidido |
-| Contenerización | Docker Compose con cinco servicios: db, api, storage, web, proxy | Decidido |
-| Gestión de trabajo | GitHub Projects | Por confirmar — [P-007](../../01-requerimientos/pendientes.md) |
-| Herramientas de modelado y documentación | Obsidian para la documentación · Mermaid para los diagramas | Por confirmar — [P-008](../../01-requerimientos/pendientes.md) |
-| Pruebas previstas | Jest, unitarias e integración | Por confirmar — [P-009](../../01-requerimientos/pendientes.md) |
-| Despliegue previsto | Docker Compose en local para desarrollo · VPS con [Dokploy](https://dokploy.com) (Docker + Traefik) para producción | Falta proveedor y dominio — [P-005](../../01-requerimientos/pendientes.md) |
-
-Filas adicionales que conviene agregar: autenticación (Supabase Auth, solo emite el
-token) y almacenamiento de archivos (MinIO con buckets privados).
-
-### 4. Diagrama de arquitectura
-
-| Pide la guía | Estado |
-|---|---|
-| Actores, interfaces, backend y módulos, base de datos, servicios externos, contenedores | ✅ | [vista-general.md](../../02-arquitectura/vista-general.md#c4-nivel-2--contenedores) |
-| Representación gráfica | ✅ Dos diagramas Mermaid: contexto y contenedores, con VPS y Dokploy | [vista-general.md](../../02-arquitectura/vista-general.md) |
-| Párrafo que lo explique | ✅ | [vista-general.md](../../02-arquitectura/vista-general.md) |
-
+Entregado el 2026-09-14 y sustentado. El 2026-12-04 el Word se regeneró con el formato del
+Avance 6 y quedó en 32 páginas (33 el entregado). Como el script lee la bóveda, el texto
+trae lo que cambió después de la entrega: 76 requerimientos y 68 funcionalidades, el grupo
+Notificaciones del modelo de datos, las invariantes nuevas y Garage en lugar de MinIO. Sale
+el Anexo A de trazabilidad, porque cada funcionalidad del diagrama ya lleva sus RF. El resto
+de las páginas son los 18 diagramas y el ADR-001 completo que pide la guía, y por eso no
+baja más.
 ---
 
 ## Tareas

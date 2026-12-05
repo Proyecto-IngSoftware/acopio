@@ -2,8 +2,8 @@
 title: "Avance 4 — Sprint 1: incremento funcional y arquitectura de desarrollo"
 type: entrega
 tags: [entrega, is1, sprint-1]
-estado: borrador
-actualizado: 2026-10-18
+estado: vigente
+actualizado: 2026-12-04
 ---
 
 # Avance 4 — Sprint 1: incremento funcional y arquitectura de desarrollo
@@ -25,20 +25,13 @@ y después se une a los anteriores con [unificar-avances.py](../herramientas/uni
 Esta nota es a la vez el tablero de trabajo del avance y la fuente del texto del Word.
 Lo que todavía depende de una reunión del equipo está marcado como pendiente.
 
-## Lo que falta
+## Estado final
 
-| Pide la guía | Estado | Qué falta |
-|---|---|---|
-| 1. Incremento funcional mínimo | ✅ | Nada. Evidencia en [§1](#1-incremento-funcional) |
-| Repositorio público | ✅ | Se publicó el 2026-10-07 |
-| 2. Diagrama de paquetes | ✅ | Dos vistas en [vista-general.md](../../02-arquitectura/vista-general.md#diagrama-de-paquetes) |
-| 3a. Tabla del Sprint Planning | ✅ | |
-| 3a. Captura del tablero con las historias del Sprint 1 | ✅ | Vista [«Sprint 1»](https://github.com/orgs/Proyecto-IngSoftware/projects/1/views/2) en [tablero.png](evidencia/tablero.png), desde el 2026-10-16 |
-| 3b. Evidencia del seguimiento (captura o foto) | ❌ | Seguimiento del viernes 9 de octubre |
-| 3b. Tabla del seguimiento | ⚠️ | Falta la fila de Brayan, Alejandra y Michael |
-| 3c. Evidencia de la revisión | ✅ | [Pruebas con curl](evidencia/pruebas-api.txt) y [contenedores](evidencia/contenedores.txt) |
-| 3c. Tabla del Sprint Review | ✅ | |
-| 3c. Retrospectiva | ⚠️ | Borrador; el equipo la confirma en el seguimiento del 9 de octubre |
+Entregado y sustentado. El 2026-12-04 el Word tomó el formato del Avance 6 (fuente Arial,
+tablas con filas que no se parten y sin los comentarios del docente sobre el Avance 1, que
+venían de la plantilla) y quedó en 13 páginas. El texto no cambió. Las filas del seguimiento
+de Brayan, Alejandra y Michael están en [§3b](#3b-seguimiento-del-equipo-daily-scrum); la
+captura de esa reunión nunca se tomó.
 
 ## 1. Incremento funcional
 
