@@ -2,7 +2,7 @@
 title: "Avance 6 · Sprint 3: pruebas, entrega y despliegue"
 type: entrega
 tags: [entrega, is1, sprint-3]
-estado: borrador
+estado: vigente
 actualizado: 2026-12-04
 ---
 
@@ -15,14 +15,12 @@ despliegue de la versión entregada. La sustentación es el viernes 4 de diciemb
 la fuente del Word: lo que va desde «## 1. Incremento funcional» lo vuelca
 [generar-avance-06.py](generar-avance-06.py), y lo de antes es el tablero de trabajo.
 
-## Lo que falta
+## Estado final
 
-Cada punto dice quién lo hace y dónde queda.
-
-- **Joseph y el equipo:** reunión de seguimiento antes del 4 de diciembre. Se llena la tabla de
-  3b con lo que diga cada uno y se guarda la captura en `evidencia/seguimiento.png`. En la misma
-  reunión se ajusta la retrospectiva.
-- Al final, `generar-avance-06.py`, `unificar-avances.py` y subir el Word a OneDrive.
+Sustentado el 2026-12-04. El Word entregado es el que Joseph guardó ese día, con dos saltos
+de página puestos a mano. Sirvió de modelo para el formato y el largo de los demás avances.
+Quedaron sin llenar las filas de Brayan, Alejandra y Michael en §3b, y no hay captura de la
+reunión de seguimiento.
 
 ## Qué pide la guía y dónde está
 

@@ -2,9 +2,9 @@
 title: "Bloque 4 · Motor: API, etapa 2 · plan"
 type: plan
 tags: [plan, bloque-4]
-estado: aprobado
+estado: cerrado
 bloque: 4
-actualizado: 2026-10-14
+actualizado: 2026-12-04
 ---
 
 # Bloque 4 · Motor: API, etapa 2 · plan de implementación

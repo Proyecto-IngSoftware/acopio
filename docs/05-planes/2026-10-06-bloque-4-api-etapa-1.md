@@ -2,9 +2,9 @@
 title: "Bloque 4 · Motor: API, etapa 1 · plan"
 type: plan
 tags: [plan, bloque-4]
-estado: aprobado
+estado: cerrado
 bloque: 4
-actualizado: 2026-10-07
+actualizado: 2026-12-04
 ---
 
 # Bloque 4 · Motor: API, etapa 1 · plan de implementación
@@ -964,7 +964,7 @@ En `apps/api/src/seed/sembrar.ts`, importar `CANTIDAD_MINIMA_POR_DEFECTO` y
 En el §13 de `2026-10-06-bloque-4-motor-design.md`, reemplazar «(vacío)» por:
 
 ```markdown
-**2026-10-06 · API, etapa 1.** Según el [plan](../../05-planes/2026-10-06-bloque-4-api-etapa-1.md).
+**2026-10-06 · API, etapa 1.** Según el [plan](2026-10-06-bloque-4-api-etapa-1.md).
 
 | Qué | Por qué |
 |---|---|
