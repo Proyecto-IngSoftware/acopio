@@ -12,6 +12,7 @@ Después se corre unificar-avances.py para el Word que va a OneDrive.
 import copy
 import re
 import struct
+import sys
 from pathlib import Path
 
 import docx
@@ -454,5 +455,9 @@ volcar_md(cuerpo[fin:])
 
 doc.core_properties.title = "Complemento de la sustentación del segundo corte"
 doc.core_properties.subject = "Acopio · Ingeniería de Software I · ETITC"
+sys.path.insert(0, str(AQUI.parent / "herramientas"))
+from formato_avance6 import pulir  # noqa: E402
+
+pulir(doc)
 doc.save(str(SALIDA))
 print(f"ok: {SALIDA.name} · {n_figura} figuras · {len(doc.tables)} tablas · {len(doc.sections)} secciones")

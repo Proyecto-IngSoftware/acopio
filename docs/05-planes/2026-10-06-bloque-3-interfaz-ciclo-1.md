@@ -2,9 +2,9 @@
 title: "Bloque 3 · interfaz, ciclo 1: el Donador · plan"
 type: plan
 tags: [plan, bloque-3, web, donador]
-estado: aprobado
+estado: cerrado
 bloque: 3
-actualizado: 2026-10-06
+actualizado: 2026-12-04
 ---
 
 # Bloque 3 · interfaz, ciclo 1: el Donador · plan de implementación

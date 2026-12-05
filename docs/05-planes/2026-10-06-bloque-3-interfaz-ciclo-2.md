@@ -2,9 +2,9 @@
 title: "Bloque 3 · interfaz, ciclo 2: la consola · plan"
 type: plan
 tags: [plan, bloque-3, web, consola, custodia]
-estado: aprobado
+estado: cerrado
 bloque: 3
-actualizado: 2026-10-06
+actualizado: 2026-12-04
 ---
 
 # Bloque 3 · interfaz, ciclo 2: la consola · plan de implementación

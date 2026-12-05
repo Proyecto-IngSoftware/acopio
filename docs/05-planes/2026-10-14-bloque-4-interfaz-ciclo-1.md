@@ -2,9 +2,9 @@
 title: "Bloque 4 · interfaz, ciclo 1: el motor para el Administrador · plan"
 type: plan
 tags: [plan, bloque-4, web, consola, motor]
-estado: aprobado
+estado: cerrado
 bloque: 4
-actualizado: 2026-10-14
+actualizado: 2026-12-04
 ---
 
 # Bloque 4 · interfaz, ciclo 1: el motor para el Administrador · plan de implementación

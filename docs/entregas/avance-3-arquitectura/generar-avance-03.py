@@ -20,6 +20,7 @@ import copy
 import json
 import re
 import struct
+import sys
 from pathlib import Path
 
 import docx
@@ -378,7 +379,7 @@ for m in DESC["MODULOS"]:
 titulo("Requerimientos que no aparecen en el diagrama", 2)
 parrafo(f"De los {T['rf']} requerimientos, {T['rf'] - T['dentro']} no son funcionalidades que alguien "
         "use: son reglas o propiedades que el sistema cumple en todas partes. Por eso no se dibujan "
-        "como nodos, y la trazabilidad completa del Anexo A los registra aparte.")
+        "como nodos; son estos:")
 for rf, motivo in DESC["FUERA"].items():
     vineta(f"**RF-{rf} · {DESC['RF'][rf]}.** {motivo}.")
 
@@ -456,26 +457,6 @@ for c in DIAG["c4"]:
     volcar_md(md)
 
 # ═════════════════════════════════════════════════════════════════════════════
-# Anexo A. Trazabilidad
-# ═════════════════════════════════════════════════════════════════════════════
-nueva_seccion(False)
-titulo("Anexo A. Trazabilidad de requerimientos", 1)
-parrafo("Cada requerimiento funcional activo, con la funcionalidad, el submódulo y el módulo donde vive "
-        "en la vista de descomposición. Al final, sombreados, los que quedan fuera del diagrama por ser "
-        "reglas del sistema.")
-filas = [["RF", "Requerimiento", "Funcionalidad", "Submódulo", "Módulo", "CRUD"]]
-for m in DESC["MODULOS"]:
-    for sub, fs in m["sub"]:
-        for f, crud, rfs in fs:
-            for rf in rfs:
-                filas.append([f"RF-{rf}", DESC["RF"][rf], f, sub, m["nombre"], crud])
-n_dentro = len(filas)
-for rf, motivo in DESC["FUERA"].items():
-    filas.append([f"RF-{rf}", DESC["RF"][rf], "Fuera del diagrama", motivo, "—", "—"])
-tabla(filas, [2.4, 3.8, 3.7, 2.6, 2.7, 1.0], centradas={5}, tam=8,
-      relleno_fila=lambda i: i >= n_dentro)
-
-# ═════════════════════════════════════════════════════════════════════════════
 # Anexo B. Referencias al repositorio — un resumen por cada código citado
 # ═════════════════════════════════════════════════════════════════════════════
 RESUMEN = {
@@ -532,7 +513,7 @@ for c in codigos:
         faltan.append(c)
 if faltan:
     print("AVISO · códigos citados sin resumen:", ", ".join(faltan))
-salto_pagina()
+nueva_seccion(False)
 titulo("Anexo B. Referencias al repositorio del proyecto", 1)
 parrafo("Resumen de cada código citado en este documento. El detalle completo —contexto, "
         "alternativas y fuentes— vive en el repositorio del proyecto.")
@@ -540,5 +521,9 @@ tabla(filas_b, [2.4, util(doc.sections[-1])[0] - 2.4], tam=8.5)
 
 doc.core_properties.title = "Avance de proyecto #3 — Arquitectura inicial"
 doc.core_properties.subject = "Acopio · Ingeniería de Software I · ETITC"
+sys.path.insert(0, str(AQUI.parent / "herramientas"))
+from formato_avance6 import pulir  # noqa: E402
+
+pulir(doc)
 doc.save(str(SALIDA))
 print(f"ok: {SALIDA.name} · {n_figura} figuras · {len(doc.tables)} tablas · {len(doc.sections)} secciones")

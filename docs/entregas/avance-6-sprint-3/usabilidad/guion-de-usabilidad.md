@@ -2,7 +2,7 @@
 title: "Prueba de usabilidad con personas · Sprint 3"
 type: entrega
 tags: [entregas, pruebas, usabilidad]
-estado: borrador
+estado: vigente
 actualizado: 2026-12-04
 ---
 

@@ -16,6 +16,7 @@ campos → toda la tabla), o en Windows sin abrirlo, con PowerShell:
 import copy
 import re
 import struct
+import sys
 from pathlib import Path
 
 import docx
@@ -177,20 +178,14 @@ def anchos_para(filas):
     cab = " | ".join(filas[0]).lower()
     if n == 4 and "atributo" in cab:                       # RNF
         return [1.7, w - 1.7 - 3.4 - 3.9, 3.4, 3.9]
-    if n == 4 and "tamaño" in cab and "prioridad" in cab:   # ficha de cada historia
-        return [6.2, 2.2, 2.0, 2.4]
     if n == 4 and "qué agrupa" in cab:                     # épicas
         return [4.4, w - 4.4 - 3.0 - 2.0, 3.0, 2.0]
-    if n == 4 and "por qué" in cab:                        # cruces de módulo
-        return [3.0, 2.4, 3.4, w - 8.8]
     if n == 3 and "restricción" in cab:
         return [1.7, w - 1.7 - 2.8, 2.8]
     if n == 3 and "regla de negocio" in cab:
         return [1.7, w - 1.7 - 3.4, 3.4]
     if n == 3 and "actor o usuario" in cab:                # RF
         return [1.7, w - 1.7 - 4.4, 4.4]
-    if n == 3 and "cant." in cab:                          # equivalencia con la bóveda
-        return [2.4, w - 2.4 - 1.4, 1.4]
     if n == 3 and "prioridad" in cab:                      # MoSCoW
         return [2.6, 4.8, w - 7.4]
     if n == 3 and "stakeholder" in cab:
@@ -355,13 +350,14 @@ salto_pagina()
 # ═════════════════════════════════════════════════════════════════════════════
 cuerpo = NOTA[NOTA.index("## 1. Requisitos funcionales"):]
 cuerpo = re.sub(r"<(https?://[^>]+)>", r"\1", cuerpo)       # enlaces sueltos → texto
-secciones = re.split(r"(?m)^(?=## \d\. )", cuerpo)
-for k, seccion in enumerate(s for s in secciones if s.strip()):
-    if k:
-        salto_pagina()
-    volcar_md(seccion)
+# Las secciones siguen sin salto de página, como en el Avance 6
+volcar_md(cuerpo)
 
 doc.core_properties.title = "Avance de proyecto #2 — Requisitos y planeación inicial"
 doc.core_properties.subject = "Acopio · Ingeniería de Software I · ETITC"
+sys.path.insert(0, str(AQUI.parent / "herramientas"))
+from formato_avance6 import pulir  # noqa: E402
+
+pulir(doc)
 doc.save(str(SALIDA))
 print(f"ok: {SALIDA.name} · {n_figura} figuras · {len(doc.tables)} tablas")
