@@ -92,6 +92,17 @@ se exportó a PDF y se miraron páginas de los avances 2, 3 y 5.
 
 ## Errores y correcciones
 
+La revisión del PR con el agente code-reviewer encontró tres defectos, corregidos en el mismo
+PR. `pulir()` ponía el marco del Avance 6 a las 11 fichas de prueba del Avance 4, cuyo
+encabezado es una celda combinada, y les dejaba una rejilla de una columna; ahora las salta.
+Los elementos de `tblPr` quedaban fuera del orden del esquema (`tblLook` antes de `tblW`);
+ahora se ordenan. Una comprobación de las dos cosas dio 29 problemas en el Avance 4 antes del
+arreglo y 0 después en todos los Word, y 0 en el del Avance 6, que sirve de referencia. La
+nota del Avance 5 decía que esas piezas solo salían del Word, cuando también salieron de la
+nota. El revisor señaló además dos enlaces con un ancla que no existía, en `calendario.md` y
+en la nota del Avance 4, que venían de antes y se corrigieron. La auditoría de la bóveda no
+revisa anclas.
+
 El índice de entregas llegó a tener una fila para `lab-joseph/` antes de comprobar que la
 carpeta está en `.gitignore`. Se quitó. La ayuda interna de la Entrega 2 tampoco se toca:
 está en `.git/info/exclude` y su texto dice que no se sube.

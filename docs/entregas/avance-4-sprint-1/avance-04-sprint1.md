@@ -107,7 +107,7 @@ terminó siendo el Sprint 1, no solo lo previsto el 28 de septiembre.
 El equipo no se reúne a diario: hace un seguimiento por semana, el miércoles o el
 viernes ([calendario](../calendario.md#seguimiento-del-equipo)). El del Sprint 1 es el
 **viernes 9 de octubre**, al terminar la clase virtual de las 6:30 p. m.
-([agenda](../avance-5-sprint-2/avance-05-sprint2.md#reunión-del-viernes-9-de-octubre-después-de-la-clase)). Se toma una captura de la videollamada o una foto y cada
+([agenda](../avance-5-sprint-2/avance-05-sprint2.md#reunión-del-viernes-9-de-octubre)). Se toma una captura de la videollamada o una foto y cada
 integrante llena su fila.
 
 | Integrante | ¿Qué terminé desde el último seguimiento? | ¿Qué haré a continuación? | ¿Qué bloqueo o ayuda necesito? |

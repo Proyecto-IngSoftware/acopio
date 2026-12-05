@@ -15,6 +15,8 @@ from docx.text.paragraph import Paragraph
 MARCA = "0F6E6E"
 RECUADRO = "FFF4E5"
 ESTILOS_ARIAL = ("Normal", "Title", "Heading 1", "Heading 2", "Heading 3", "Vineta", "Metadatos")
+ORDEN_TBLPR = ["tblStyle", "tblpPr", "tblOverlap", "bidiVisual", "tblStyleRowBandSize", "tblStyleColBandSize",
+               "tblW", "jc", "tblCellSpacing", "tblInd", "tblBorders", "shd", "tblLayout", "tblCellMar", "tblLook"]
 COMENTARIOS = ("/comments", "/commentsExtended", "/commentsIds", "/commentsExtensible", "/people")
 
 
@@ -75,6 +77,10 @@ def _marco(tbl):
         mar.append(m)
     for el in (tblW, layout, bordes, mar):
         tblPr.append(el)
+    # Word exige el orden del esquema dentro de tblPr: tblW antes de jc, tblLook al final
+    hijos = sorted(tblPr, key=lambda e: ORDEN_TBLPR.index(e.tag.split("}")[1]) if e.tag.split("}")[1] in ORDEN_TBLPR else 99)
+    for e in hijos:
+        tblPr.append(e)
     for viejo in list(tbl.tblGrid):
         tbl.tblGrid.remove(viejo)
     for w in anchos:
@@ -90,8 +96,8 @@ def _tablas(doc):
         if len(filas) == 1 and len(primera) == 1 and _relleno(primera[0]) == RECUADRO:
             _marco(t._tbl)
             continue
-        if not all(_relleno(tc) == MARCA for tc in primera):
-            continue  # galerías de figuras y fichas propias de cada script: se dejan
+        if not all(_relleno(tc) == MARCA for tc in primera) or filas[0].find(".//" + qn("w:gridSpan")) is not None:
+            continue  # galerías de figuras y fichas con encabezado combinado: las arma cada script
         _marco(t._tbl)
         for i, tr in enumerate(filas):
             trPr = tr.get_or_add_trPr()

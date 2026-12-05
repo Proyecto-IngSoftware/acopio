@@ -18,11 +18,11 @@ que va desde «## 1. Incremento funcional» lo vuelca
 ## Estado final
 
 Entregado y sustentado el 2026-10-30. El 2026-12-04 el Word tomó el formato del Avance 6 y
-bajó de 16 a 14 páginas. Salieron del Word, no de esta nota, las pantallas que no son de los
-dos flujos (ahora en «Otras pantallas del incremento», más abajo), la tabla de tareas del
-Planning, que repetía la fila «Responsables iniciales», los modelos de datos de la red y de
-turnos, que están en la bóveda, y la sección «4. Repositorio y servidor», cuyas dos
-direcciones ya están en la portada y en §1.
+bajó de 16 a 14 páginas. Las pantallas que no son de los dos flujos salieron del Word y
+siguen en esta nota, en «Otras pantallas del incremento», más abajo. De la nota y del Word
+salieron la tabla de tareas del Planning, que repetía la fila «Responsables iniciales», los
+modelos de datos de la red y de turnos, que están en la bóveda, y la sección «4. Repositorio
+y servidor», cuyas dos direcciones ya están en la portada y en §1.
 
 ## Qué pide la guía y dónde está
 
